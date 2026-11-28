@@ -4760,7 +4760,182 @@
       "image": ""
     }
   ],
-  "brands": [],
+  "brands": [
+    {
+      "name": "ALPHA MIND GLOBAL",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "ANIMAL",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "APS Nutrition",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "Bio-Quest Pharma",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "BPI Sports",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "Bull Pharm",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "Cellucor",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "Cloma Pharma",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "CON-CRĒT",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "Cutler Nutrition",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "Dream Tan",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "Dymatize Nutrition",
+      "logo": "images/brand1795881257091c288.jpg",
+      "banner": "",
+      "line": "Dymatize is in pursuit of creating supplements that work as hard as you. By focusing on what they're good at. And being the damn best at it. Because it’s not enough to taste the best. It needs to fuel your best."
+    },
+    {
+      "name": "GAT Sport",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "Innovative Labs",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "Isopure",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "Kevin Levrone Signature Series",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "Labrada Nutrition",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "Maximum Human Performance",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "Musclesport",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "Muscletech",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "Nutrex Research",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "PR Supplements",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "ProTan",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "Redcon1",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "Rule One Proteins",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "Saber Nutrition",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "Sunline",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "Ultimate Nutrition",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "Wellcore",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    }
+  ],
   "ingredients": [],
   "sections": {}
 }
