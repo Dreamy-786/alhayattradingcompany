@@ -4358,6 +4358,46 @@
         }
       ],
       "id": "100"
+    },
+    {
+      "name": "Nutrex Research Outlift Clinical Pre Workout, Energy, Performance, Pump Preworkout",
+      "brand": "Nutrex Research",
+      "category": "Pre-Workout",
+      "subcategory": "High Stim Pre-Workout",
+      "sku": "",
+      "rating": 5,
+      "featured": "yes",
+      "description": "Outlift contains science backed ingredients at full effective doses to provide real results with every workout. All ingredients are fully disclosed with a non proprietary blend that’s manufactured in FDA registered lab & third party tested for purity. This all-in-one pre workout powerhouse provides maximum dosed ingredients of L-Citrulline, Creatine, Beta-Alanine, Aminos and Caffeine to power you through your workouts, boost nitric oxide (NO) levels for maximum, long lasting muscle pumps, and fuel your muscles for more reps and strength. To take full advantage of Outlift Pre Powder, we included Astragin. A researched backed compound shown to help enhance nutrient absorption. Our focus is on premium products for bodybuilders, weight lifters, die hard gym enthusiasts, and pro athletes. We don’t give you gimmicks, just quality well balanced ingredients and only the thing you need to improve your workout, or fitness goals and perform at your best.",
+      "images": [
+        "images/p1795879326257dso2.jpg",
+        "images/p17958793328916gou.jpg",
+        "images/p1795879339205a6o2.jpg",
+        "images/p1795879344185d6bm.jpg",
+        "images/p1795879349352aurf.jpg"
+      ],
+      "variants": [
+        {
+          "vid": "0",
+          "size": "",
+          "flavour": "Blueberry Lemonade",
+          "servings": "22",
+          "price": 3999,
+          "mrp": 5999,
+          "stock": "yes",
+          "image": "images/p1795879255620dybn.jpg"
+        },
+        {
+          "vid": "1",
+          "size": "",
+          "flavour": "Fruit Punch",
+          "servings": "22",
+          "price": 3999,
+          "mrp": 5999,
+          "stock": "yes",
+          "image": ""
+        }
+      ],
+      "id": "101"
     }
   ],
   "reviews": [
