@@ -4328,6 +4328,36 @@
         }
       ],
       "id": "99"
+    },
+    {
+      "name": "Nutrex NIOX Nitric Oxide & Pump Support Formula",
+      "brand": "Nutrex Research",
+      "category": "Pre-Workout",
+      "subcategory": "Pump & Nitric Oxide Boosters",
+      "sku": "",
+      "rating": 5,
+      "featured": "yes",
+      "description": "Get Max Pumps & Performance\nUnmatched Muscle Pumps and Blood Flow\nNIOX is designed to elevate nitric oxide production, which dramatically enhances blood flow to working muscles. This leads to incredible muscle pumps, improved oxygen delivery, and faster nutrient transport, ensuring your muscles receive everything they need for peak performance and growth.\nIncreases Endurance and Power Output. By optimizing the nitrate-nitrite-nitric oxide pathway, NIOX helps delay fatigue and increase time to exhaustion. This allows you to push harder and longer during workouts, resulting in greater overall endurance and peak power output—crucial for achieving superior performance.",
+      "images": [
+        "images/p1795878975297oxk1.jpg",
+        "images/p1795878984951fufd.jpg",
+        "images/p17958789916946ymk.jpg",
+        "images/p1795879000984jt64.jpg",
+        "images/p1795879007030jasn.jpg"
+      ],
+      "variants": [
+        {
+          "vid": "0",
+          "size": "90 Capsules",
+          "flavour": "",
+          "servings": "30",
+          "price": 2099,
+          "mrp": 2099,
+          "stock": "yes",
+          "image": ""
+        }
+      ],
+      "id": "100"
     }
   ],
   "reviews": [
