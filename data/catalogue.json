@@ -1,0 +1,194 @@
+{
+ "settings": {
+  "title": "Wholesale Catalogue",
+  "subtitle": "Sports nutrition and fitness products for retailers, gyms and resellers",
+  "tagline": "REAL BRANDS. REAL NUTRITION. REAL TRUST.",
+  "intro": "AL HAYAT TRADING COMPANY is a supplement and fitness products trading business. This catalogue lists the brands and products we supply to retailers, gyms and resellers.\n\nProduct availability changes from time to time, so please contact us for current stock, bulk quantities and trade pricing.",
+  "coverImage": "",
+  "introImage": "",
+  "closingTitle": "Let's work together",
+  "closingText": "Contact us for current availability, bulk orders and trade pricing.",
+  "closingImage": "",
+  "orientation": "portrait",
+  "theme": "noir",
+  "toc": true,
+  "directory": true,
+  "pageNumbers": true,
+  "show": {
+   "description": true,
+   "sizes": true,
+   "flavours": true,
+   "category": true,
+   "sku": false,
+   "availability": true,
+   "price": false
+  },
+  "hideOut": false,
+  "onlyInStockFlavours": true,
+  "contact": {
+   "phone": "7710077786",
+   "whatsapp": "7710077786",
+   "email": "alhayattrading786@gmail.com",
+   "address": "",
+   "website": "",
+   "instagram": ""
+  }
+ },
+ "brands": {
+  "alpha mind global": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "animal": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "aps nutrition": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "bio-quest pharma": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "bpi sports": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "bull pharm": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "cellucor": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "cloma pharma": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "con-crēt": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "cutler nutrition": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "dream tan": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "dymatize nutrition": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "gat sport": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "innovative labs": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "isopure": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "kevin levrone signature series": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "labrada nutrition": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "maximum human performance": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "musclesport": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "muscletech": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "nutrex research": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "optimum nutrition": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "pr supplements": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "protan": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "redcon1": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "rule one proteins": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "saber nutrition": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "steelfit": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "sunline": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "ultimate nutrition": {
+   "off": {},
+   "ov": {},
+   "order": []
+  },
+  "wellcore": {
+   "off": {},
+   "ov": {},
+   "order": []
+  }
+ }
+}
