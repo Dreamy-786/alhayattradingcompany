@@ -4686,31 +4686,50 @@
       "id": "featured",
       "title": "Featured offers",
       "enabled": true,
-      "products": []
+      "products": [
+        "52",
+        "69",
+        "60"
+      ]
     },
     {
       "id": "best",
       "title": "Best sellers",
       "enabled": true,
-      "products": []
+      "products": [
+        "51",
+        "9",
+        "85"
+      ]
     },
     {
       "id": "star",
       "title": "Star product",
       "enabled": true,
-      "products": []
+      "products": [
+        "84",
+        "79",
+        "14"
+      ]
     },
     {
       "id": "new",
       "title": "New arrivals",
       "enabled": true,
-      "products": []
+      "products": [
+        "102",
+        "73"
+      ]
     },
     {
       "id": "budget",
       "title": "Budget picks",
       "enabled": true,
-      "products": []
+      "products": [
+        "72",
+        "53",
+        "14"
+      ]
     }
   ],
   "posters": [],
