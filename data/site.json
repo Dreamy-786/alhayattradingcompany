@@ -4478,6 +4478,46 @@
         }
       ],
       "id": "103"
+    },
+    {
+      "name": "Quest Nutrition Protein Bar, High Quality Protein Bar, Soft and Chewy",
+      "brand": "Quest Nutrition",
+      "category": "Snacks",
+      "subcategory": "Protein Bars",
+      "sku": "",
+      "rating": 5,
+      "featured": "yes",
+      "description": "Quest Protein Bars are a high-protein, low-sugar snack made for busy days, workouts and cravings. Each soft and chewy bar has about 20g of protein from a blend of milk protein isolate and whey protein isolate, and only 1g of sugar. Net carbs are low, and the bars are high in fiber. They are gluten free and individually wrapped. That makes them easy to take to the gym, your desk, your car or your travel bag. Quest Protein Bars come in many dessert-inspired flavors, so you can satisfy a sweet tooth and still support your protein goals. They are available in multiple sizes and counts, including single bars, 4-count boxes, 12-count boxes and variety packs. Choose your favorite flavor and stock up on a tasty, protein-forward snack.",
+      "images": [
+        "images/p17959736005436ul3.jpg",
+        "images/p1795973604449xbsa.jpg",
+        "images/p17959736083033i9t.jpg",
+        "images/p179597361222462jh.jpg",
+        "images/p17959736179996tcc.jpg"
+      ],
+      "variants": [
+        {
+          "vid": "0",
+          "size": "",
+          "flavour": "Chocolate Brownie",
+          "servings": "12",
+          "price": 3999,
+          "mrp": 3999,
+          "stock": "yes",
+          "image": "images/p1795973596233ozcd.jpg"
+        },
+        {
+          "vid": "1",
+          "size": "",
+          "flavour": "Chocolate Chip Cookie Dough",
+          "servings": "12",
+          "price": 3999,
+          "mrp": 3999,
+          "stock": "yes",
+          "image": "images/p1795973687785q1x7.jpg"
+        }
+      ],
+      "id": "104"
     }
   ],
   "reviews": [
