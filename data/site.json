@@ -4583,7 +4583,7 @@
           "servings": "31",
           "price": 1799,
           "mrp": 1799,
-          "stock": "yes",
+          "stock": "no",
           "image": "images/p1795974341465mert.jpg"
         },
         {
@@ -4593,7 +4593,7 @@
           "servings": "31",
           "price": 1799,
           "mrp": 1799,
-          "stock": "yes",
+          "stock": "no",
           "image": "images/p1795974352896qgz9.jpg"
         },
         {
@@ -4613,7 +4613,7 @@
           "servings": "31",
           "price": 1799,
           "mrp": 1799,
-          "stock": "yes",
+          "stock": "no",
           "image": "images/p1795974372511jweh.jpg"
         }
       ],
