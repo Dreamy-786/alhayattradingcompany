@@ -4448,6 +4448,36 @@
         }
       ],
       "id": "102"
+    },
+    {
+      "name": "Quest Nutrition Overload Protein Bars, 20g Protein, 1g Sugar, 3g Net Carbs, Gluten Free, 12 Count",
+      "brand": "Quest Nutrition",
+      "category": "Snacks",
+      "subcategory": "Protein Bars",
+      "sku": "",
+      "rating": 5,
+      "featured": "yes",
+      "description": "Succumb to overloads of flavor. New Quest Overload Protein Bars are covered, delightfully drizzled, and packed with more of the chunks, chips & pieces you love without a ton of sugar. Our New Nutty by Nature flavor is loaded with tantalizing ingredients like peanut pieces, peanut buttery chips, chocolatey chunks, vanilla and chocolatey flavored cookie pieces, and toffee bits in a soft delicious peanut buttery bar. Then we top it off with a peanut buttery coating and chocolatey drizzle. And with 20g of protein, 3g of net carbs and 1g of sugar* it’s the high protein bar that’s made to dazzle your taste buds and support your nutritional goals. Keep a few in your gym bag, desk drawer, or pantry for any moment when you need a tasty protein boost. Stock up on these gluten free bars and all your other Quest favorites, from cookies and chips to shakes, muffins, and more. Surrender to satisfaction and set your taste buds free. It’s basically cheating.",
+      "images": [
+        "images/p1795973175709lko0.jpg",
+        "images/p1795973182247obz4.jpg",
+        "images/p17959731886807m2z.jpg",
+        "images/p1795973194311ncab.jpg",
+        "images/p1795973199683yxd7.jpg"
+      ],
+      "variants": [
+        {
+          "vid": "0",
+          "size": "",
+          "flavour": "Nutty By Nature",
+          "servings": "12",
+          "price": 4000,
+          "mrp": 4000,
+          "stock": "yes",
+          "image": "images/p1795973170200yehg.jpg"
+        }
+      ],
+      "id": "103"
     }
   ],
   "reviews": [
