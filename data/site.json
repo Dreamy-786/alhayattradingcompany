@@ -4518,6 +4518,106 @@
         }
       ],
       "id": "104"
+    },
+    {
+      "name": "Ronnie Coleman Signature Series L Carnitine XS 4000, Lean Muscle Strength Support, 16 oz",
+      "brand": "Ronnie Coleman Signature Series",
+      "category": "Fat Burners",
+      "subcategory": "Liquid Carnitine",
+      "sku": "",
+      "rating": 5,
+      "featured": "yes",
+      "description": "Ronnie Coleman Signature Series L-Carnitine XS 4000 Liquid is a versatile amino acid supplement designed to complement your active lifestyle. Known for its role in transporting long-chain fatty acids, L-Carnitine supports lean muscle strength and overall wellness. This Berry Blast flavored liquid offers a refreshing taste in an easy-to-use format, making it a practical addition to your daily routine. Crafted with zero stimulants, carbs, or sugar, this supplement aligns with a variety of lifestyle goals. The liquid form provides a convenient alternative to capsules or powders. Whether you’re hitting the gym or maintaining a busy schedule, Ronnie Coleman L-Carnitine XS 4000 fits seamlessly into your day. The formula is enriched with pantothenic acid, a nutrient that helps convert macronutrients into energy for your body's natural processes. This combination supports your body’s natural energy production without the need for artificial additives. Enjoy the crisp Apple Bomb flavor with the confidence of a product free from artificial colors. Each 16 oz bottle delivers a reliable source of L-Carnitine, providing flexibility and value in every serving. Perfect for fitness enthusiasts and anyone focused on an active lifestyle, this liquid supplement is designed to help you perform your best. With its clean formula and practical design, Ronnie Coleman Signature Series L-Carnitine XS 4000 Liquid is an easy way to prioritize your wellness journey.",
+      "images": [
+        "images/p17959743056829t7h.jpg",
+        "images/p17959743095803c92.jpg",
+        "images/p1795974315115zrzx.jpg",
+        "images/p1795974319543meo7.jpg",
+        "images/p17959743239227dgn.jpg"
+      ],
+      "variants": [
+        {
+          "vid": "0",
+          "size": "",
+          "flavour": "Apple Bomb",
+          "servings": "31",
+          "price": 1799,
+          "mrp": 1799,
+          "stock": "yes",
+          "image": "images/p1795974285010n1k4.jpg"
+        },
+        {
+          "vid": "1",
+          "size": "",
+          "flavour": "Berry Blast",
+          "servings": "31",
+          "price": 1799,
+          "mrp": 1799,
+          "stock": "yes",
+          "image": "images/p17959742914042nqn.jpg"
+        },
+        {
+          "vid": "2",
+          "size": "",
+          "flavour": "Cherry Rush",
+          "servings": "31",
+          "price": 1799,
+          "mrp": 1799,
+          "stock": "yes",
+          "image": "images/p1795974299468xqh9.jpg"
+        },
+        {
+          "vid": "3",
+          "size": "",
+          "flavour": "Cotton Candy",
+          "servings": "31",
+          "price": 1799,
+          "mrp": 1799,
+          "stock": "yes",
+          "image": "images/p1795974333485j27x.jpg"
+        },
+        {
+          "vid": "4",
+          "size": "",
+          "flavour": "Grape Nectar",
+          "servings": "31",
+          "price": 1799,
+          "mrp": 1799,
+          "stock": "yes",
+          "image": "images/p1795974341465mert.jpg"
+        },
+        {
+          "vid": "5",
+          "size": "",
+          "flavour": "Orange Creamsicle",
+          "servings": "31",
+          "price": 1799,
+          "mrp": 1799,
+          "stock": "yes",
+          "image": "images/p1795974352896qgz9.jpg"
+        },
+        {
+          "vid": "6",
+          "size": "",
+          "flavour": "Rainbow Candy",
+          "servings": "31",
+          "price": 1799,
+          "mrp": 1799,
+          "stock": "yes",
+          "image": "images/p179597436112766c6.jpg"
+        },
+        {
+          "vid": "7",
+          "size": "",
+          "flavour": "Tropical Passion Fruit",
+          "servings": "31",
+          "price": 1799,
+          "mrp": 1799,
+          "stock": "yes",
+          "image": "images/p1795974372511jweh.jpg"
+        }
+      ],
+      "id": "105"
     }
   ],
   "reviews": [
