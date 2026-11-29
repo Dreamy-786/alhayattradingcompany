@@ -4833,6 +4833,96 @@
         }
       ],
       "id": "107"
+    },
+    {
+      "name": "Rule 1 Essential Amino 9, Recovery & Hydration Support with 7.5g of Essential Amino Acids + Electrolytes",
+      "brand": "Rule One Proteins",
+      "category": "Amino Acids & Hydrations",
+      "subcategory": "EAA",
+      "sku": "",
+      "rating": 4.6,
+      "featured": "yes",
+      "description": "Rule 1 Proteins Essential Amino 9 is a stimulant-free, sugar-free amino acid powder that supplies all 9 essential amino acids, including 5g of BCAAs and 7.5g of total EAAs per serving, plus a 500mg electrolyte blend for hydration. Designed for muscle recovery and replenishment around training, it can be taken on training or non-training days, day or night, and fits carb-controlled eating plans. Made in GMP-certified facilities in the USA and banned-substance tested by Informed Choice, it mixes with one scoop in 8 to 12 oz of cold water or your favorite beverage.",
+      "images": [
+        "images/p1795976206915faun.jpg",
+        "images/p1795976210538qs1b.jpg",
+        "images/p1795976215859bkfw.jpg",
+        "images/p1795976224151qiyc.jpg",
+        "images/p1795976227724mxa1.jpg"
+      ],
+      "variants": [
+        {
+          "vid": "0",
+          "size": "",
+          "flavour": "Blue Razz Lemonade",
+          "servings": "30",
+          "price": 2499,
+          "mrp": 3999,
+          "stock": "no",
+          "image": "images/p1795976196545d3y7.jpg"
+        },
+        {
+          "vid": "1",
+          "size": "",
+          "flavour": "Grape",
+          "servings": "30",
+          "price": 2499,
+          "mrp": 3999,
+          "stock": "no",
+          "image": "images/p17959762364747r7m.jpg"
+        },
+        {
+          "vid": "2",
+          "size": "",
+          "flavour": "Fruit Punch",
+          "servings": "30",
+          "price": 2499,
+          "mrp": 3999,
+          "stock": "no",
+          "image": "images/p1795976284150v6a0.jpg"
+        },
+        {
+          "vid": "3",
+          "size": "",
+          "flavour": "Peach Mango",
+          "servings": "30",
+          "price": 2499,
+          "mrp": 3999,
+          "stock": "yes",
+          "image": "images/p1795976289745vp4n.jpg"
+        },
+        {
+          "vid": "4",
+          "size": "",
+          "flavour": "Rainbow Candy",
+          "servings": "30",
+          "price": 2499,
+          "mrp": 3999,
+          "stock": "yes",
+          "image": "images/p1795976340493oiuq.jpg"
+        },
+        {
+          "vid": "5",
+          "size": "",
+          "flavour": "Sour Watermelon",
+          "servings": "30",
+          "price": 2499,
+          "mrp": 3999,
+          "stock": "yes",
+          "image": "images/p1795976345933m2ar.jpg"
+        },
+        {
+          "vid": "6",
+          "size": "",
+          "flavour": "Cherry Limeade",
+          "servings": "30",
+          "price": 2499,
+          "mrp": 3999,
+          "stock": "no",
+          "image": "images/p17959763605963xya.jpg"
+        }
+      ],
+      "id": "108"
     }
   ],
   "reviews": [
