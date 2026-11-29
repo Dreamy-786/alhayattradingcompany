@@ -2710,6 +2710,7 @@
       "brand": "Rule One Proteins",
       "category": "Proteins",
       "subcategory": "Whey Protein Blend",
+      "sku": "",
       "rating": 4.8,
       "featured": "yes",
       "description": "Made with all-whey sources, Whey Protein delivers 24 grams of fast-acting protein and 11 grams of naturally occurring EAAs in every scoop. Factor in effortless mixability plus a variety of flavors and sizes and it’s easy to see why it’s an overachiever in every way.*\n\nWHAT'S WHEY PROTEIN?\n\nAll-Purpose, All-Whey*\n\nWhey Protein offers an exceptional combination of quality protein, simple preparation, and great taste to aid muscle recovery and rebuilding.◆",
@@ -2723,8 +2724,9 @@
       "variants": [
         {
           "vid": "0",
-          "size": "2 Pounds / 26 Servings",
+          "size": "2 Pounds",
           "flavour": "Cafe Mocha",
+          "servings": "26",
           "price": 5999,
           "mrp": 10999,
           "stock": "yes",
@@ -2732,8 +2734,9 @@
         },
         {
           "vid": "1",
-          "size": "2 Pounds / 26 Servings",
+          "size": "2 Pounds",
           "flavour": "Chocolate Fudge",
+          "servings": "26",
           "price": 5999,
           "mrp": 10999,
           "stock": "yes",
@@ -2741,8 +2744,9 @@
         },
         {
           "vid": "2",
-          "size": "2 Pounds / 25 Servings",
+          "size": "2 Pounds",
           "flavour": "Chocolate Peanut Butter",
+          "servings": "25",
           "price": 5999,
           "mrp": 10999,
           "stock": "yes",
@@ -2750,8 +2754,9 @@
         },
         {
           "vid": "3",
-          "size": "2 Pounds / 26 Servings",
+          "size": "2 Pounds",
           "flavour": "Cookies & Creme",
+          "servings": "26",
           "price": 5999,
           "mrp": 10999,
           "stock": "no",
@@ -2759,8 +2764,9 @@
         },
         {
           "vid": "4",
-          "size": "2 Pounds / 27 Servings",
+          "size": "2 Pounds",
           "flavour": "Strawberries & Creme",
+          "servings": "27",
           "price": 5999,
           "mrp": 10999,
           "stock": "yes",
@@ -2768,8 +2774,9 @@
         },
         {
           "vid": "5",
-          "size": "2 Pounds / 27 Servings",
+          "size": "2 Pounds",
           "flavour": "Vanilla Ice Cream",
+          "servings": "27",
           "price": 5999,
           "mrp": 10999,
           "stock": "yes",
@@ -2777,8 +2784,9 @@
         },
         {
           "vid": "6",
-          "size": "5 Pounds / 68 Servings",
+          "size": "5 Pounds",
           "flavour": "Birthday Cake",
+          "servings": "68",
           "price": 10699,
           "mrp": 14999,
           "stock": "yes",
@@ -2786,8 +2794,9 @@
         },
         {
           "vid": "7",
-          "size": "5 Pounds / 66 Servings",
+          "size": "5 Pounds",
           "flavour": "Cafe Mocha",
+          "servings": "66",
           "price": 10699,
           "mrp": 14999,
           "stock": "yes",
@@ -2795,8 +2804,9 @@
         },
         {
           "vid": "8",
-          "size": "5 Pounds / 67 Servings",
+          "size": "5 Pounds",
           "flavour": "Campfire Smores",
+          "servings": "67",
           "price": 10699,
           "mrp": 14999,
           "stock": "yes",
@@ -2804,8 +2814,9 @@
         },
         {
           "vid": "9",
-          "size": "5 Pounds / 65 Servings",
+          "size": "5 Pounds",
           "flavour": "Chocolate Fudge",
+          "servings": "65",
           "price": 10699,
           "mrp": 14999,
           "stock": "yes",
@@ -2813,8 +2824,9 @@
         },
         {
           "vid": "10",
-          "size": "5 Pounds / 66 Servings",
+          "size": "5 Pounds",
           "flavour": "Cookies & Creme",
+          "servings": "66",
           "price": 106999,
           "mrp": 106999,
           "stock": "yes",
@@ -2822,8 +2834,9 @@
         },
         {
           "vid": "11",
-          "size": "5 Pounds / 67 Servings",
+          "size": "5 Pounds",
           "flavour": "Pistachio Ice Cream",
+          "servings": "67",
           "price": 10699,
           "mrp": 14999,
           "stock": "yes",
@@ -2831,8 +2844,9 @@
         },
         {
           "vid": "12",
-          "size": "5 Pounds / 67 Servings",
+          "size": "5 Pounds",
           "flavour": "Strawberry Banana",
+          "servings": "67",
           "price": 10699,
           "mrp": 14999,
           "stock": "yes",
@@ -2840,12 +2854,43 @@
         },
         {
           "vid": "13",
-          "size": "5 Pounds / 68 Servings",
+          "size": "5 Pounds",
           "flavour": "Vanilla Ice Cream",
+          "servings": "68",
           "price": 10699,
           "mrp": 14999,
           "stock": "yes",
           "image": "images/p1794933217931aav3.jpg"
+        },
+        {
+          "vid": "14",
+          "size": "5 Pounds",
+          "flavour": "Banana Creme",
+          "servings": "68",
+          "price": 10699,
+          "mrp": 14999,
+          "stock": "yes",
+          "image": "images/p1795975232506sfpi.jpg"
+        },
+        {
+          "vid": "15",
+          "size": "5 Pounds",
+          "flavour": "Chocolate Peanut Butter",
+          "servings": "64",
+          "price": 10699,
+          "mrp": 14999,
+          "stock": "yes",
+          "image": "images/p179597524114945w2.jpg"
+        },
+        {
+          "vid": "16",
+          "size": "5 Pounds",
+          "flavour": "Salted Caramel",
+          "servings": "67",
+          "price": 10699,
+          "mrp": 14999,
+          "stock": "yes",
+          "image": "images/p1795975248409w608.jpg"
         }
       ],
       "id": "65"
