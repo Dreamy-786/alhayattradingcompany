@@ -5261,21 +5261,21 @@
   "brands": [
     {
       "name": "ALPHA MIND GLOBAL",
-      "logo": "",
+      "logo": "images/brand1795982703448t12a.jpg",
       "banner": "",
-      "line": ""
+      "line": "Alpha Mind offers sports nutrition and performance supplements designed for fitness enthusiasts and athletes focused on strength, training performance and recovery. Explore products developed to complement demanding workout routines and fitness goals."
     },
     {
       "name": "ANIMAL",
-      "logo": "",
+      "logo": "images/brand1795982720367mldl.jpg",
       "banner": "",
-      "line": ""
+      "line": "Animal is a globally recognised sports nutrition brand known for its supplements designed for serious athletes, bodybuilders and strength enthusiasts. Its range includes performance, muscle-building, recovery and everyday nutritional support products."
     },
     {
       "name": "APS Nutrition",
-      "logo": "",
+      "logo": "images/brand1795982737952oj58.jpg",
       "banner": "",
-      "line": ""
+      "line": "APS Nutrition develops sports supplements for athletes and fitness enthusiasts seeking support for muscle growth, strength, performance and recovery. Its product range includes pre-workouts, muscle-building formulas, proteins and performance supplements for demanding training routines."
     },
     {
       "name": "Bio-Quest Pharma",
@@ -5285,27 +5285,27 @@
     },
     {
       "name": "BPI Sports",
-      "logo": "",
+      "logo": "images/brand1795982752224dl4e.jpg",
       "banner": "",
-      "line": ""
+      "line": "BPI Sports offers a wide range of sports nutrition supplements designed to support training performance, muscle growth, recovery and fitness goals. From pre-workouts and amino acids to protein and everyday supplements, BPI Sports serves athletes and fitness enthusiasts across different training levels."
     },
     {
       "name": "Bull Pharm",
-      "logo": "",
+      "logo": "images/brand17959827702260xu1.jpg",
       "banner": "",
-      "line": ""
+      "line": "Bull Pharm offers sports nutrition and performance supplements designed for bodybuilders, athletes and fitness enthusiasts. Its range includes workout supplements, muscle-building formulas, recovery products and nutritional support for demanding training routines."
     },
     {
       "name": "Cellucor",
-      "logo": "",
+      "logo": "images/brand17959827825640xxi.jpg",
       "banner": "",
-      "line": ""
+      "line": "Cellucor is a popular sports nutrition brand known for its performance-driven supplements, particularly its C4 pre-workout range. The brand offers products designed to support workout energy, focus, performance, muscle recovery and fitness goals."
     },
     {
       "name": "Cloma Pharma",
-      "logo": "",
+      "logo": "images/brand179598279728020eh.jpg",
       "banner": "",
-      "line": ""
+      "line": "Cloma Pharma specialises in sports nutrition and performance supplements designed for athletes and fitness enthusiasts. Its range focuses on workout performance, strength, physique development and nutritional support for intense training."
     },
     {
       "name": "CON-CRĒT",
@@ -5386,6 +5386,12 @@
       "line": ""
     },
     {
+      "name": "Optimum Nutrition",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
       "name": "PR Supplements",
       "logo": "",
       "banner": "",
@@ -5398,7 +5404,19 @@
       "line": ""
     },
     {
+      "name": "Quest Nutrition",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
       "name": "Redcon1",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "Ronnie Coleman Signature Series",
       "logo": "",
       "banner": "",
       "line": ""
@@ -5411,6 +5429,12 @@
     },
     {
       "name": "Saber Nutrition",
+      "logo": "",
+      "banner": "",
+      "line": ""
+    },
+    {
+      "name": "Steelfit",
       "logo": "",
       "banner": "",
       "line": ""
