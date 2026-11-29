@@ -4618,6 +4618,36 @@
         }
       ],
       "id": "105"
+    },
+    {
+      "name": "Ronnie Coleman Signature Series Pro-Antium Whey Protein Powder, Creatine for Recovery and Lean Muscle Support, 30g Protein Per Serving,",
+      "brand": "Ronnie Coleman Signature Series",
+      "category": "Proteins",
+      "subcategory": "Whey Protein Blend + Added Creatine",
+      "sku": "",
+      "rating": 5,
+      "featured": "yes",
+      "description": "PRO-ANTIUM chocolate protein powder whey is a multifaceted protein blend intended for complete recovery. Contains a precise combination of fast, medium, and slow digesting proteins for optimal recovery providing you with continuous stream of protein long after your workout is complete. Ronnie's chocolate whey protein powder 5 lbs - go big or go home! Each serving of whey chocolate protein powder for men includes 30 grams of precision blended whey protein powder with each container containing 52 servings. Indulge with this whey protein chocolate milk powder that has real cookie pieces and only 1 gram of sugar. Easily mix chocolate whey protein powder for women & men into a protein shake, smoothie, oats, water, or with your favorite milk or nut milk. Each serving of bcca protein supplements for men also contains 13.5g of essential amino acids as well as 3.5g of branched chain amino acids. Also muscle sport lean whey protein powder for women contains 5g of creatine and 2.5g of betaine which may help increase strength, maximize muscle protein synthesis and athletic performance.",
+      "images": [
+        "images/p1795974861217mbqm.jpg",
+        "images/p17959748656502tag.jpg",
+        "images/p1795974870730getv.jpg",
+        "images/p1795974875600anor.jpg",
+        "images/p17959748819525ptw.jpg"
+      ],
+      "variants": [
+        {
+          "vid": "0",
+          "size": "5 Pounds",
+          "flavour": "Double Chocolate Cookie",
+          "servings": "52",
+          "price": 7499,
+          "mrp": 7499,
+          "stock": "yes",
+          "image": "images/p17959748563761cwu.jpg"
+        }
+      ],
+      "id": "106"
     }
   ],
   "reviews": [
