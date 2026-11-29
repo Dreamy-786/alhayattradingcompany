@@ -3795,8 +3795,9 @@
     {
       "name": "Black Spider Advanced Energy & Thermogenic Support Formula",
       "brand": "Cloma Pharma",
-      "category": "Fat Burner",
+      "category": "Fat Burners",
       "subcategory": "Thermogenic Fat Burners",
+      "sku": "",
       "rating": 4,
       "featured": "yes",
       "description": "Powerful performance formula designed to support energy and workout intensity. Helps promote focus, endurance, and active training performance. Ideal for athletes and fitness enthusiasts with demanding workout routines. Advanced supplement crafted for high-performance fitness goals",
@@ -3808,6 +3809,7 @@
           "vid": "0",
           "size": "",
           "flavour": "",
+          "servings": "",
           "price": 1999,
           "mrp": 1999,
           "stock": "yes",
