@@ -4974,6 +4974,55 @@
         }
       ],
       "id": "108"
+    },
+    {
+      "name": "Xtend BCAA Recovery & Hydration Support Formula",
+      "brand": "XTEND",
+      "category": "Amino Acids & Hydrations",
+      "subcategory": "BCAA",
+      "sku": "",
+      "rating": 5,
+      "featured": "yes",
+      "description": "Hydrate, repair, and recover with great-tasting amino acids and electrolytes. XTEND® Original BCAAs deliver the refreshing support your body craves before, during, or after training to help you push harder and bounce back faster. Trusted by athletes and fitness enthusiasts alike for more than a decade, it’s the go-to amino formula built to support optimal recovery — without the sugar or unnecessary fillers.* For greater GLP-1 support, consume 15-30 minutes before a meal.^ ^BCAA's have been shown to support natural GLP-1 production and reduce the loss of lean mass on a calorie restricted, low protein diet.",
+      "images": [
+        "images/p1796125541717a1mr.jpg",
+        "images/p1796125548212a02s.jpg",
+        "images/p1796125558077zijm.jpg",
+        "images/p1796125569560upsf.jpg"
+      ],
+      "variants": [
+        {
+          "vid": "0",
+          "size": "",
+          "flavour": "Italian Blood Orange",
+          "servings": "30",
+          "price": 1999,
+          "mrp": 1999,
+          "stock": "yes",
+          "image": "images/p1796125431259uukc.jpg"
+        },
+        {
+          "vid": "1",
+          "size": "",
+          "flavour": "Knockout Fruit Punch",
+          "servings": "30",
+          "price": 1999,
+          "mrp": 1999,
+          "stock": "yes",
+          "image": "images/p1796125463008pglx.jpg"
+        },
+        {
+          "vid": "2",
+          "size": "",
+          "flavour": "Smash Apple",
+          "servings": "30",
+          "price": 1999,
+          "mrp": 1999,
+          "stock": "yes",
+          "image": "images/p1796125493326g9uz.jpg"
+        }
+      ],
+      "id": "109"
     }
   ],
   "reviews": [
