@@ -316,6 +316,7 @@
       "brand": "BPI Sports",
       "category": "Weight Gainers",
       "subcategory": "Muscle Mass Gainer",
+      "sku": "",
       "rating": 4,
       "featured": "yes",
       "description": "Take your fitness journey to the next level with BPI Sports Bulk Muscle XL Advanced Mass Weight Gainer—a powerful formula designed for individuals who struggle to gain weight and build muscle mass. This high-calorie mass gainer provides a balanced combination of protein and carbohydrates to help you achieve your bulking goals faster. Whether you’re a beginner, athlete, or hard gainer, this formula supports muscle growth, strength, and recovery. With its smooth mixability and delicious chocolate flavour, it’s easy to consume daily—making it a convenient addition to your fitness routine. Use it post-workout or between meals to maximize calorie intake and support consistent muscle gains.",
@@ -327,8 +328,9 @@
       "variants": [
         {
           "vid": "0",
-          "size": "1 KG/ 4 Servings",
+          "size": "1 KG",
           "flavour": "Chocolate",
+          "servings": "4",
           "price": 999,
           "mrp": 1699,
           "stock": "yes",
@@ -336,8 +338,9 @@
         },
         {
           "vid": "1",
-          "size": "3 KG/ 14 Servings",
+          "size": "3 KG",
           "flavour": "Chocolate",
+          "servings": "14",
           "price": 2299,
           "mrp": 4599,
           "stock": "yes",
@@ -345,8 +348,9 @@
         },
         {
           "vid": "2",
-          "size": "5 KG/ 23 Servings",
+          "size": "5 KG",
           "flavour": "Chocolate",
+          "servings": "23",
           "price": 2999,
           "mrp": 7299,
           "stock": "yes",
