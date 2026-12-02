@@ -34,6 +34,8 @@ button{font:inherit;cursor:pointer}
 .qty{display:grid;grid-template-columns:56px 1fr 56px;gap:8px}
 .qty button{border:1.5px solid var(--line);background:#fff;border-radius:10px;font-size:26px;font-weight:700}
 .qty input{text-align:center;font-size:22px;font-weight:700}
+.pick{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px;margin-top:8px}.pick img{width:44px;height:44px;object-fit:contain;background:#eef0f5;border-radius:8px;flex:none}.pick span{font-size:14px;line-height:1.3}
+.bl{display:grid;grid-template-columns:44px 1fr auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.bl img{width:44px;height:44px;object-fit:contain;background:#eef0f5;border-radius:8px}.bl button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;color:#b3261e}
 .log{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}
 .log:last-child{border:0}
 .tag{font-weight:800;font-size:12px;padding:2px 8px;border-radius:99px;color:#fff;align-self:start}
@@ -65,17 +67,24 @@ button{font:inherit;cursor:pointer}
   <div class="top"><h1>Stock entry</h1><button class="btn alt" id="menuBtn" style="width:auto;padding:8px 14px;font-size:14px">Settings</button></div>
   <div class="mode"><button class="in on" id="mIn">STOCK IN</button><button class="out" id="mOut">STOCK OUT</button></div>
   <div class="card">
-    <label for="upc" style="margin-top:0">Scan or type the barcode</label>
-    <div class="row"><input id="upc" inputmode="numeric" autocomplete="off" autocapitalize="off" placeholder="Scan here"><button class="btn" id="camBtn" style="width:auto;padding:0 16px;font-size:15px">Camera</button></div>
+    <label for="upc" style="margin-top:0">Scan the barcode, or type the product name</label>
+    <div class="row"><input id="upc" autocomplete="off" autocapitalize="off" placeholder="Scan here or type a name"><button class="btn" id="camBtn" style="width:auto;padding:0 16px;font-size:15px">Camera</button></div>
     <div id="found"></div>
   </div>
   <div class="card" id="entry" hidden>
     <label style="margin-top:0">Quantity</label>
     <div class="qty"><button id="qMinus" aria-label="Less">−</button><input id="qty" type="number" inputmode="numeric" min="1" value="1"><button id="qPlus" aria-label="More">+</button></div>
     <label for="exp">Expiry date <span class="hint" id="expHint"></span></label><input id="exp" type="date">
-    <label for="party">Party name (optional)</label><input id="party" list="partyList" autocomplete="off"><datalist id="partyList"></datalist>
     <div id="msg"></div>
-    <p style="margin-bottom:0"><button class="btn" id="saveBtn">Save entry</button></p>
+    <p style="margin-bottom:0"><button class="btn" id="addBtn">Add to this bill</button></p>
+  </div>
+  <div class="card" id="billCard" hidden>
+    <b id="billTitle">This bill</b>
+    <div id="billLines"></div>
+    <label for="party">Party name (optional)</label><input id="party" list="partyList" autocomplete="off"><datalist id="partyList"></datalist>
+    <div id="msg2"></div>
+    <p style="margin-bottom:0"><button class="btn" id="saveBtn">Send this bill</button></p>
+    <p style="margin:8px 0 0"><button class="btn alt" id="clearBtn" style="padding:10px;font-size:14px">Clear bill</button></p>
   </div>
   <div class="card"><b>Your recent entries</b><div id="recent" class="hint" style="margin-top:6px"></div><div id="queueInfo"></div></div>
 </div>
@@ -115,7 +124,7 @@ function start(){
   CFG = ls('staffCfg');
   if(!CFG || !CFG.token){ show('setup'); return; }
   QUEUE = ls('staffQueue') || [];
-  show('app'); loadCatalog(); renderRecent(); drawParties(); flushQueue(); $('#upc').focus();
+  show('app'); loadCatalog(); var sb = ls('staffBill'); if(sb && sb.lines && sb.lines.length){ BILL = sb.lines; MODE = sb.mode || 'in'; } setMode(MODE, true); renderRecent(); drawParties(); flushQueue(); $('#upc').focus();
 }
 $('#setupBtn').onclick = function(){
   var c = {owner:$('#c_owner').value.trim(), repo:$('#c_repo').value.trim(), site:$('#c_site').value.trim(), token:$('#c_token').value.trim(), name:$('#c_name').value.trim()};
@@ -126,7 +135,7 @@ $('#setupBtn').onclick = function(){
     $('#setupMsg').innerHTML = '<div class="err">' + esc(e.status === 404 ? 'Could not find the product list. Check the repository name and token, and ask the owner to add barcodes to products first.' : e.status === 401 ? 'The token was not accepted.' : e.message) + '</div>';
   }).then(function(){ $('#setupBtn').disabled = false; });
 };
-$('#menuBtn').onclick = function(){ $('#whoami').textContent = 'Signed in as ' + CFG.name + ' · ' + CAT.length + ' products with barcodes'; show('settings'); };
+$('#menuBtn').onclick = function(){ $('#whoami').textContent = 'Signed in as ' + CFG.name + ' · ' + CAT.length + ' products'; show('settings'); };
 $('#backBtn').onclick = function(){ show('app'); };
 $('#logoutBtn').onclick = function(){ if(confirm('Sign out? Entries waiting to be sent will be lost.')){ try{ localStorage.removeItem('staffCfg'); localStorage.removeItem('staffQueue'); }catch(e){} location.reload(); } };
 $('#reloadCat').onclick = function(){ loadCatalog(true); show('app'); };
@@ -142,64 +151,96 @@ function loadCatalog(manual){
 function toast(t){ $('#msg').innerHTML = '<div class="ok">' + esc(t) + '</div>'; setTimeout(function(){ if($('#msg').firstChild && $('#msg').firstChild.className === 'ok') $('#msg').innerHTML = ''; }, 3000); }
 
 /* ---------- mode ---------- */
-function setMode(m){
+var BILL = [];
+function setMode(m, force){
+  if(!force && BILL.length && m !== MODE){ toast2('Send or clear the current bill before switching between IN and OUT.', true); return; }
   MODE = m; $('#mIn').className = 'in' + (m === 'in' ? ' on' : ''); $('#mOut').className = 'out' + (m === 'out' ? ' on' : '');
-  $('#expHint').textContent = m === 'in' ? '(required)' : '(optional)';
+  $('#expHint').textContent = m === 'in' ? '(required)' : '(optional)'; renderBill();
 }
 $('#mIn').onclick = function(){ setMode('in'); }; $('#mOut').onclick = function(){ setMode('out'); };
-setMode('in');
+function toast2(t, bad){ $('#msg2').innerHTML = '<div class="' + (bad ? 'err' : 'ok') + '">' + esc(t) + '</div>'; setTimeout(function(){ $('#msg2').innerHTML = ''; }, 3500); if(!bad) return; var m = $('#found'); m.innerHTML = '<div class="err">' + esc(t) + '</div>'; setTimeout(function(){ if(m.firstChild && m.firstChild.className === 'err') m.innerHTML = ''; }, 3500); }
+function imgOf(it){ return it.image ? (/^https?:/.test(it.image) ? it.image : (CFG.site || '') + it.image) : ''; }
+function detOf(it){ return [it.size, it.flavour].filter(Boolean).join(' · '); }
 
 /* ---------- find product ---------- */
-function find(){
-  var raw = $('#upc').value.trim(); ITEM = null; $('#entry').hidden = true;
-  if(!raw){ $('#found').innerHTML = ''; return; }
-  var n = normUpc(raw); ITEM = CAT.find(function(i){ return normUpc(i.upc) === n; }) || null;
-  if(!ITEM){ $('#found').innerHTML = '<div class="err">This barcode is not in the product list. Tell the owner.</div>'; return; }
-  var img = ITEM.image ? (/^https?:/.test(ITEM.image) ? ITEM.image : (CFG.site || '') + ITEM.image) : '';
-  var det = [ITEM.size, ITEM.flavour].filter(Boolean).join(' · ');
-  $('#found').innerHTML = '<div class="prod" style="margin-top:12px">' + (img ? '<img src="' + esc(img) + '" alt="" onerror="this.style.visibility=\'hidden\'">' : '<div></div>') + '<div><b>' + esc(ITEM.name) + '</b>' + (det ? '<span class="hint">' + esc(det) + '</span>' : '') + (ITEM.brand ? '<div class="hint">' + esc(ITEM.brand) + '</div>' : '') + '</div></div>';
-  $('#entry').hidden = false; $('#qty').value = 1; $('#msg').innerHTML = '';
+function showItem(it){
+  ITEM = it; var img = imgOf(it), det = detOf(it);
+  $('#found').innerHTML = '<div class="prod" style="margin-top:12px">' + (img ? '<img src="' + esc(img) + '" alt="" onerror="this.style.visibility=\'hidden\'">' : '<div></div>') + '<div><b>' + esc(it.name) + '</b>' + (det ? '<span class="hint">' + esc(det) + '</span>' : '') + (it.brand ? '<div class="hint">' + esc(it.brand) + '</div>' : '') + '</div></div>';
+  $('#entry').hidden = false; $('#qty').value = 1; $('#msg').innerHTML = ''; $('#exp').value = '';
   setTimeout(function(){ $('#qty').select(); }, 50);
 }
-$('#upc').addEventListener('input', function(){ clearTimeout(this._t); this._t = setTimeout(find, 250); });
+function pickList(items, title){
+  ITEM = null; $('#entry').hidden = true;
+  $('#found').innerHTML = '<div class="hint" style="margin-top:10px">' + esc(title) + '</div>' + items.slice(0, 15).map(function(it, i){ var img = imgOf(it);
+    return '<button class="pick" data-pi="' + i + '">' + (img ? '<img src="' + esc(img) + '" alt="" onerror="this.style.visibility=\'hidden\'">' : '<div style="width:44px"></div>') + '<span><b>' + esc(it.name) + '</b><br>' + esc(detOf(it)) + (it.brand ? ' · ' + esc(it.brand) : '') + (it.upc ? '' : ' · <i>no barcode</i>') + '</span></button>'; }).join('');
+  $('#found').onclick = function(e){ var b = e.target.closest('[data-pi]'); if(b){ showItem(items[+b.dataset.pi]); $('#found').onclick = null; } };
+}
+function find(){
+  var raw = $('#upc').value.trim(); ITEM = null; $('#entry').hidden = true; $('#found').onclick = null;
+  if(!raw){ $('#found').innerHTML = ''; return; }
+  var n = normUpc(raw), ex = n.length >= 4 ? CAT.filter(function(i){ return i.upc && normUpc(i.upc) === n; }) : [];
+  if(ex.length === 1){ showItem(ex[0]); return; }
+  if(ex.length > 1){ pickList(ex, 'This barcode is used by more than one product. Tap the right one:'); return; }
+  var words = raw.toLowerCase().split(/\s+/).filter(Boolean);
+  var res = CAT.filter(function(i){ var h = [i.name, i.brand, i.size, i.flavour, i.upc].join(' ').toLowerCase(); return words.every(function(w){ return h.indexOf(w) >= 0; }); });
+  if(res.length === 1 && /^[0-9]{6,}$/.test(raw) === false && words.length > 1 && false){ showItem(res[0]); return; }
+  if(res.length){ pickList(res, res.length > 15 ? 'Showing 15 matches. Type more to narrow down:' : 'Tap the product:'); return; }
+  $('#found').innerHTML = '<div class="err">Nothing found. Try the product name, or tell the owner this item is missing.</div>';
+}
+$('#upc').addEventListener('input', function(){ clearTimeout(this._t); this._t = setTimeout(find, 350); });
 $('#upc').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); clearTimeout(this._t); find(); } });
 $('#qMinus').onclick = function(){ $('#qty').value = Math.max(1, (parseInt($('#qty').value, 10) || 1) - 1); };
 $('#qPlus').onclick = function(){ $('#qty').value = (parseInt($('#qty').value, 10) || 0) + 1; };
 
-/* ---------- save ---------- */
+/* ---------- bill (many products) ---------- */
 function newId(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
-$('#saveBtn').onclick = function(){
+function saveBill(){ ls('staffBill', {mode:MODE, lines:BILL}); }
+$('#addBtn').onclick = function(){
   if(!ITEM) return;
-  var q = parseInt($('#qty').value, 10), exp = $('#exp').value, party = $('#party').value.trim();
+  var q = parseInt($('#qty').value, 10), exp = $('#exp').value;
   if(!(q >= 1 && q <= 99999)){ $('#msg').innerHTML = '<div class="err">Enter the quantity.</div>'; return; }
   if(MODE === 'in' && !exp){ $('#msg').innerHTML = '<div class="err">Enter the expiry date.</div>'; return; }
-  var tx = {id:newId(), ts:new Date().toISOString(), type:MODE, key:ITEM.key, upc:ITEM.upc, qty:q, expiry:exp || '', party:party, staff:CFG.name, name:ITEM.name, brand:ITEM.brand || '', size:ITEM.size || '', flavour:ITEM.flavour || ''};
+  var ex = BILL.find(function(l){ return l.key === ITEM.key && l.expiry === (exp || ''); });
+  if(ex) ex.qty += q; else BILL.push({key:ITEM.key, upc:ITEM.upc || '', qty:q, expiry:exp || '', name:ITEM.name, brand:ITEM.brand || '', size:ITEM.size || '', flavour:ITEM.flavour || '', image:ITEM.image || ''});
+  saveBill(); ITEM = null; $('#upc').value = ''; $('#found').innerHTML = ''; $('#entry').hidden = true; $('#exp').value = ''; renderBill(); $('#upc').focus();
+};
+function renderBill(){
+  $('#billCard').hidden = !BILL.length;
+  $('#billTitle').textContent = (MODE === 'in' ? 'STOCK IN' : 'STOCK OUT') + ' bill · ' + BILL.length + (BILL.length === 1 ? ' product' : ' products');
+  $('#billLines').innerHTML = BILL.map(function(l, i){ var img = imgOf(l);
+    return '<div class="bl">' + (img ? '<img src="' + esc(img) + '" alt="" onerror="this.style.visibility=\'hidden\'">' : '<div></div>') + '<div><b>' + esc(l.name) + '</b><div class="hint">' + esc(detOf(l)) + (l.expiry ? ' · exp ' + esc(l.expiry) : '') + '</div></div><b>×' + l.qty + '</b><button data-rm="' + i + '" aria-label="Remove">✕</button></div>'; }).join('');
+}
+$('#billLines').onclick = function(e){ var b = e.target.closest('[data-rm]'); if(!b) return; BILL.splice(+b.dataset.rm, 1); saveBill(); renderBill(); };
+$('#clearBtn').onclick = function(){ if(confirm('Clear this bill?')){ BILL = []; saveBill(); renderBill(); } };
+$('#saveBtn').onclick = function(){
+  if(!BILL.length) return;
+  var party = $('#party').value.trim();
+  var tx = {group:newId(), ts:new Date().toISOString(), type:MODE, party:party, staff:CFG.name, lines:BILL.map(function(l){ return {key:l.key, upc:l.upc, qty:l.qty, expiry:l.expiry, name:l.name, brand:l.brand, size:l.size, flavour:l.flavour}; })};
   if(party) rememberParty(party);
   $('#saveBtn').disabled = true;
   send(tx).then(function(){ done(tx, true); }, function(e){
-    if(e.status === 401 || e.status === 403 || e.status === 404){ $('#msg').innerHTML = '<div class="err">Could not save: ' + esc(e.status === 404 ? 'repository not found' : 'the token was not accepted') + '. Tell the owner.</div>'; return; }
+    if(e.status === 401 || e.status === 403 || e.status === 404){ $('#msg2').innerHTML = '<div class="err">Could not save: ' + esc(e.status === 404 ? 'repository not found' : 'the token was not accepted') + '. Tell the owner.</div>'; return; }
     QUEUE.push(tx); ls('staffQueue', QUEUE); done(tx, false);
   }).then(function(){ $('#saveBtn').disabled = false; });
 };
-function send(tx){ return gh(rp('tx/' + tx.id + '.json'), {method:'PUT', body:{message:'Stock ' + tx.type + ': ' + tx.name, content:enc(JSON.stringify(tx))}}); }
+function send(tx){ return gh(rp('tx/' + tx.group + '.json'), {method:'PUT', body:{message:'Stock ' + tx.type + ': bill of ' + tx.lines.length, content:enc(JSON.stringify(tx))}}); }
 function done(tx, sent){
-  var log = ls('staffLog') || []; log.unshift({id:tx.id, ts:tx.ts, type:tx.type, name:tx.name, size:tx.size, flavour:tx.flavour, qty:tx.qty, sent:sent}); log = log.slice(0, 15); ls('staffLog', log);
-  $('#upc').value = ''; $('#found').innerHTML = ''; $('#entry').hidden = true; ITEM = null; $('#exp').value = ''; $('#party').value = '';
-  renderRecent(); $('#upc').focus();
-  var d = document.createElement('div'); d.className = sent ? 'ok' : 'err'; d.textContent = sent ? 'Saved' : 'No internet. Saved on this phone and will send automatically.'; $('#found').appendChild(d); setTimeout(function(){ if(d.parentNode) d.remove(); }, 2500);
+  var log = ls('staffLog') || []; log.unshift({id:tx.group, ts:tx.ts, type:tx.type, lines:tx.lines.map(function(l){ return {name:l.name, size:l.size, flavour:l.flavour, qty:l.qty}; }), party:tx.party, sent:sent}); log = log.slice(0, 15); ls('staffLog', log);
+  BILL = []; saveBill(); $('#party').value = ''; renderBill(); renderRecent(); $('#upc').focus();
+  var d = document.createElement('div'); d.className = sent ? 'ok' : 'err'; d.textContent = sent ? 'Bill saved' : 'No internet. Saved on this phone and will send automatically.'; $('#found').innerHTML = ''; $('#found').appendChild(d); setTimeout(function(){ if(d.parentNode) d.remove(); }, 2500);
 }
 function flushQueue(){
   if(!QUEUE.length){ $('#queueInfo').innerHTML = ''; return; }
-  $('#queueInfo').innerHTML = '<div class="err">' + QUEUE.length + ' entries waiting to be sent.</div>';
+  $('#queueInfo').innerHTML = '<div class="err">' + QUEUE.length + ' bills waiting to be sent.</div>';
   var tx = QUEUE[0];
-  send(tx).then(function(){ QUEUE.shift(); ls('staffQueue', QUEUE); var log = ls('staffLog') || []; log.forEach(function(l){ if(l.id === tx.id) l.sent = true; }); ls('staffLog', log); renderRecent(); flushQueue(); }, function(){});
+  send(tx).then(function(){ QUEUE.shift(); ls('staffQueue', QUEUE); var log = ls('staffLog') || []; log.forEach(function(l){ if(l.id === tx.group) l.sent = true; }); ls('staffLog', log); renderRecent(); flushQueue(); }, function(){});
 }
 window.addEventListener('online', flushQueue); setInterval(function(){ if(CFG && QUEUE.length) flushQueue(); }, 30000);
 function renderRecent(){
   var log = ls('staffLog') || [];
   $('#recent').innerHTML = log.length ? log.map(function(l){
-    var t = new Date(l.ts).toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'});
-    return '<div class="log"><div><span class="tag ' + l.type + '">' + l.type.toUpperCase() + '</span> ' + esc(l.name) + ' <span class="hint">' + esc([l.size, l.flavour].filter(Boolean).join(' · ')) + '</span></div><div style="text-align:right"><b>×' + l.qty + '</b><div class="hint">' + t + (l.sent ? '' : ' · waiting') + '</div></div></div>';
+    var t = new Date(l.ts).toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'}), ls2 = l.lines || [{name:l.name, size:l.size, flavour:l.flavour, qty:l.qty}];
+    return '<div class="log"><div><span class="tag ' + l.type + '">' + l.type.toUpperCase() + '</span> ' + ls2.map(function(x){ return esc(x.name) + ' <span class="hint">' + esc([x.size, x.flavour].filter(Boolean).join(' · ')) + '</span> ×' + x.qty; }).join('<br>') + (l.party ? '<div class="hint">Party: ' + esc(l.party) + '</div>' : '') + '</div><div style="text-align:right" class="hint">' + t + (l.sent ? '' : ' · waiting') + '</div></div>';
   }).join('') : 'Nothing yet.';
 }
 function rememberParty(p){ var l = ls('staffParties') || []; l = [p].concat(l.filter(function(x){ return x.toLowerCase() !== p.toLowerCase(); })).slice(0, 30); ls('staffParties', l); drawParties(); }
