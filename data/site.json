@@ -5105,6 +5105,34 @@
         }
       ],
       "id": "110"
+    },
+    {
+      "name": "PR Supplements \"L-Citrulline\", Supports Muscle Pumps, Blood Flow, Endurance & Exercise Performance",
+      "brand": "PR Supplements",
+      "category": "Pre-Workout",
+      "subcategory": "Pump & Nitric Oxide Boosters",
+      "sku": "",
+      "rating": 5,
+      "featured": "yes",
+      "description": "Maximize every workout with PR Supplements L-Citrulline DL-Malate, an advanced nitric oxide support formula designed for athletes, bodybuilders, powerlifters and fitness enthusiasts. Each serving provides 2000mg of L-Citrulline DL-Malate to help support nitric oxide production, muscle pumps, blood circulation and exercise performance. L-Citrulline is a popular pre-workout amino acid known for supporting blood flow to working muscles, allowing better nutrient delivery during training. Whether you're lifting heavy, training for endurance or pushing high-intensity workouts, this formula helps you perform at your best. Its unflavoured formula mixes easily with water or your favorite pre-workout, BCAA or whey protein without altering taste.",
+      "images": [
+        "images/p17963161364405f4u.jpg",
+        "images/p17963161437991ei7.jpg",
+        "images/p1796316150310eou5.jpg"
+      ],
+      "variants": [
+        {
+          "vid": "0",
+          "size": "180 Grams",
+          "flavour": "Unflavoured",
+          "servings": "90",
+          "price": 1099,
+          "mrp": 2099,
+          "stock": "yes",
+          "image": ""
+        }
+      ],
+      "id": "111"
     }
   ],
   "reviews": [
