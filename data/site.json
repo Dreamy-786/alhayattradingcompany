@@ -3851,7 +3851,7 @@
           "flavour": "Blue Raspberry",
           "price": 2299,
           "mrp": 5499,
-          "stock": "yes",
+          "stock": "no",
           "image": "images/p17951052794055kn1.jpg"
         },
         {
@@ -3860,7 +3860,7 @@
           "flavour": "Fruit Punch",
           "price": 2299,
           "mrp": 5499,
-          "stock": "yes",
+          "stock": "no",
           "image": "images/p1795105298654lk65.jpg"
         },
         {
@@ -3869,7 +3869,7 @@
           "flavour": "Grape",
           "price": 2299,
           "mrp": 5499,
-          "stock": "yes",
+          "stock": "no",
           "image": ""
         },
         {
@@ -3878,7 +3878,7 @@
           "flavour": "Green Apple",
           "price": 2299,
           "mrp": 5499,
-          "stock": "yes",
+          "stock": "no",
           "image": "images/p1795105314392be5s.jpg"
         },
         {
@@ -3887,7 +3887,7 @@
           "flavour": "Watermelon",
           "price": 22999,
           "mrp": 22999,
-          "stock": "yes",
+          "stock": "no",
           "image": "images/p1795105323252ipif.jpg"
         }
       ],
