@@ -5075,6 +5075,36 @@
         }
       ],
       "id": "109"
+    },
+    {
+      "name": "PR Supplements \"L-Glutamine\", Supports Muscle Recovery, Lean Muscle Growth & Workout Recovery",
+      "brand": "PR Supplements",
+      "category": "Amino Acids & Hydrations",
+      "subcategory": "Glutamine",
+      "sku": "",
+      "rating": 3.9,
+      "featured": "yes",
+      "description": "Support faster recovery with PR Supplements L-Glutamine Powder, delivering 5000mg of pure L-Glutamine per serving. L-Glutamine is one of the most abundant amino acids found in muscle tissue and is widely used by athletes and fitness enthusiasts to support post-workout recovery and muscle maintenance. Whether your goal is muscle building, strength training or improving recovery after intense workouts, this unflavoured glutamine powder mixes easily with water, protein shakes or post-workout drinks. Suitable for bodybuilders, athletes, runners, cyclists and active individuals seeking consistent recovery support.",
+      "images": [
+        "images/p17962990912496ax1.jpg",
+        "images/p1796299097934dilk.jpg",
+        "images/p17962991032558ro2.jpg",
+        "images/p1796299112657eovo.jpg",
+        "images/p1796299118993tklo.jpg"
+      ],
+      "variants": [
+        {
+          "vid": "0",
+          "size": "",
+          "flavour": "Unflavoured",
+          "servings": "50",
+          "price": 999,
+          "mrp": 1999,
+          "stock": "yes",
+          "image": ""
+        }
+      ],
+      "id": "110"
     }
   ],
   "reviews": [
