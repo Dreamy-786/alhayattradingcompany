@@ -4,48 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Stock Entry</title>
 <style>
 :root{--bg:#f2f3f6;--card:#fff;--ink:#14161f;--muted:#5d6479;--line:#dcdfe8;--in:#1c8a5a;--out:#e4572e;--acc:#14161f}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:40px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:30px}
 .wrap{max-width:520px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-left)) 14px max(14px,env(safe-area-inset-right))}
-h1{font-size:20px;margin:0}
+h1{font-size:22px;margin:0}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-label{display:block;font-weight:600;font-size:13px;margin:10px 0 4px}
-input,select{width:100%;padding:13px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
-input:focus{outline:2px solid #5b8def;outline-offset:1px}
+label{display:block;font-weight:700;font-size:15px;margin:12px 0 5px}
+input,select{width:100%;padding:14px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid #5b8def;outline-offset:1px}
 button{font:inherit;cursor:pointer}
-.btn{width:100%;padding:15px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:700;font-size:17px}
+.btn{width:100%;padding:16px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:700;font-size:18px}
 .btn.alt{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .btn:disabled{opacity:.5}
 .mode{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.mode button{padding:18px 8px;border-radius:14px;border:3px solid var(--line);background:#fff;font-weight:800;font-size:20px;letter-spacing:.04em;color:var(--muted)}
+.mode button{padding:16px 8px;border-radius:14px;border:3px solid var(--line);background:#fff;font-weight:800;font-size:19px;color:var(--muted);line-height:1.2}
+.mode button small{display:block;font-size:13px;font-weight:600}
 .mode button.in.on{background:var(--in);border-color:var(--in);color:#fff}
 .mode button.out.on{background:var(--out);border-color:var(--out);color:#fff}
 .row{display:grid;grid-template-columns:1fr auto;gap:8px}
-.prod{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center}
-.prod img{width:72px;height:72px;object-fit:contain;background:#eef0f5;border-radius:10px}
-.prod b{font-size:18px;line-height:1.25;display:block}
-.hint{color:var(--muted);font-size:13px}
-.err{background:#fbe9e7;color:#b3261e;border-radius:10px;padding:10px 12px;margin:10px 0}
-.ok{background:#e6f4ec;color:#14633f;border-radius:10px;padding:10px 12px;margin:10px 0}
-.qty{display:grid;grid-template-columns:56px 1fr 56px;gap:8px}
-.qty button{border:1.5px solid var(--line);background:#fff;border-radius:10px;font-size:26px;font-weight:700}
-.qty input{text-align:center;font-size:22px;font-weight:700}
-.fixb{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 8px;font-size:12px;margin-top:4px}
-.pick{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px;margin-top:8px}.pick img{width:44px;height:44px;object-fit:contain;background:#eef0f5;border-radius:8px;flex:none}.pick span{font-size:14px;line-height:1.3}
-.bl{display:grid;grid-template-columns:44px 1fr auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.bl img{width:44px;height:44px;object-fit:contain;background:#eef0f5;border-radius:8px}.bl button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;color:#b3261e}
-.log{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}
+.hint{color:var(--muted);font-size:14px}
+.err{background:#fbe9e7;color:#b3261e;border-radius:10px;padding:11px 12px;margin:10px 0;font-weight:600}
+.ok{background:#e6f4ec;color:#14633f;border-radius:10px;padding:11px 12px;margin:10px 0;font-weight:600}
+.pick{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px;margin-top:8px}
+.pick img{width:52px;height:52px;object-fit:contain;background:#eef0f5;border-radius:8px;flex:none}
+.pick span{font-size:16px;line-height:1.3}
+.bl{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;background:#fff}
+.bl.bad{border-color:#b3261e;background:#fff6f5}
+.bl .top2{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:start}
+.bl img{width:64px;height:64px;object-fit:contain;background:#eef0f5;border-radius:10px}
+.bl .nm{font-size:18px;font-weight:800;line-height:1.25}
+.bl .dt{font-size:16px;margin-top:3px}
+.bl .dt b{color:var(--muted);font-weight:600}
+.bl .rm{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;color:#b3261e;font-weight:700;font-size:14px}
+.qtyrow{display:grid;grid-template-columns:1fr 64px 90px 64px;gap:8px;align-items:center;margin-top:10px}
+.qtyrow span{font-weight:700;font-size:15px}
+.qtyrow button{height:56px;border:2px solid var(--line);background:#fff;border-radius:12px;font-size:30px;font-weight:700}
+.qtyrow input{height:56px;text-align:center;font-size:24px;font-weight:800;padding:0}
+.bl .ex{margin-top:10px}
+.bl .ex label{margin:0 0 4px}
+.tot{font-size:19px;font-weight:800;margin-top:12px}
+.log{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:9px 0;font-size:15px}
 .log:last-child{border:0}
 .tag{font-weight:800;font-size:12px;padding:2px 8px;border-radius:99px;color:#fff;align-self:start}
 .tag.in{background:var(--in)}.tag.out{background:var(--out)}
+.fixb{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 9px;font-size:13px;margin-top:4px}
+.added{position:sticky;top:6px;z-index:5;background:#14633f;color:#fff;border-radius:12px;padding:12px 14px;font-weight:700;font-size:17px;margin-bottom:10px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 #cam{position:fixed;inset:0;background:#000;z-index:50;display:none;flex-direction:column}
 #cam.on{display:flex}
-#cam video,#camlib{flex:1;width:100%;object-fit:cover;min-height:0}
-#cam .bar{padding:14px;display:flex;gap:10px;justify-content:space-between;align-items:center;color:#fff}
-#cam .bar button{background:#fff;color:#000;border:0;border-radius:10px;padding:12px 18px;font-weight:700}
+#cam video,#camlib{flex:1;width:100%;object-fit:cover;min-height:0;overflow:hidden}
+#cam .bar{padding:12px;color:#fff}
+#cam .msgc{font-size:18px;font-weight:700;padding:10px 12px;border-radius:10px;background:#222;margin-bottom:10px;min-height:46px}
+#cam .msgc.ok{background:#14633f;color:#fff}#cam .msgc.bad{background:#b3261e;color:#fff}
+#cam .btns{display:flex;gap:10px}
+#cam .btns button,#cam .btns label{flex:1;background:#fff;color:#000;border:0;border-radius:12px;padding:15px 10px;font-weight:800;font-size:16px;text-align:center;margin:0}
+.foot{text-align:center;color:var(--muted);font-size:12px;padding:18px 10px 0}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -54,61 +71,61 @@ button{font:inherit;cursor:pointer}
 
 <div id="setup" class="card" hidden>
   <h1>Stock entry</h1>
-  <p class="hint">One time setup on this phone. Ask the owner for the details.</p>
+  <p class="hint">One time setup on the shop phone. The owner gives these details.</p>
   <label for="c_owner">GitHub username</label><input id="c_owner" autocomplete="off" autocapitalize="off">
   <label for="c_repo">Stock repository name</label><input id="c_repo" autocomplete="off" autocapitalize="off" placeholder="alhayat-stock">
   <label for="c_site">Website address (so product pictures show)</label><input id="c_site" autocomplete="off" autocapitalize="off" placeholder="https://username.github.io/shop/">
   <label for="c_token">Staff access token</label><input id="c_token" type="password" autocomplete="off" placeholder="github_pat_...">
-  <label for="c_name">Your name</label><input id="c_name" autocomplete="off">
   <div id="setupMsg"></div>
   <p><button class="btn" id="setupBtn">Save and start</button></p>
 </div>
 
 <div id="app" hidden>
   <div class="top"><h1>Stock entry</h1><button class="btn alt" id="menuBtn" style="width:auto;padding:8px 14px;font-size:14px">Settings</button></div>
-  <div class="mode"><button class="in on" id="mIn">STOCK IN</button><button class="out" id="mOut">STOCK OUT</button></div>
+  <div class="mode"><button class="in on" id="mIn">STOCK IN<small>Goods coming in</small></button><button class="out" id="mOut">STOCK OUT<small>Goods going out / sold</small></button></div>
   <div class="card">
-    <label for="upc" style="margin-top:0">Scan the barcode, or type the product name</label>
-    <div class="row"><input id="upc" autocomplete="off" autocapitalize="off" placeholder="Scan here or type a name"><button class="btn" id="camBtn" style="width:auto;padding:0 16px;font-size:15px">Camera</button></div>
+    <label for="upc" style="margin-top:0">Scan the barcode. Or type the product name.</label>
+    <div class="row"><input id="upc" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="search" placeholder="Scan here or type name"><button class="btn" id="camBtn" style="width:auto;padding:0 18px;font-size:16px">Camera</button></div>
     <div id="found"></div>
   </div>
-  <div class="card" id="entry" hidden>
-    <label style="margin-top:0">Quantity</label>
-    <div class="qty"><button id="qMinus" aria-label="Less">−</button><input id="qty" type="number" inputmode="numeric" min="1" value="1"><button id="qPlus" aria-label="More">+</button></div>
-    <label for="exp">Expiry date <span class="hint" id="expHint"></span></label><input id="exp" type="date">
-    <div id="msg"></div>
-    <p style="margin-bottom:0"><button class="btn" id="addBtn">Add to this bill</button></p>
-  </div>
   <div class="card" id="billCard" hidden>
-    <b id="billTitle">This bill</b>
+    <b style="font-size:20px" id="billTitle">This bill</b>
+    <div id="added"></div>
     <div id="billLines"></div>
+    <div class="tot" id="billTot"></div>
+    <label for="who">Who is making this entry?</label>
+    <select id="who"></select>
+    <div id="pinWrap" hidden><label for="pin">Your password</label><input id="pin" type="password" inputmode="numeric" autocomplete="off"></div>
     <label for="party">Party name (optional)</label><input id="party" list="partyList" autocomplete="off"><datalist id="partyList"></datalist>
     <div id="msg2"></div>
     <p style="margin-bottom:0"><button class="btn" id="saveBtn">Send this bill</button></p>
-    <p style="margin:8px 0 0"><button class="btn alt" id="clearBtn" style="padding:10px;font-size:14px">Clear bill</button></p>
+    <p style="margin:10px 0 0"><button class="btn alt" id="clearBtn" style="padding:12px;font-size:15px">Clear bill and start again</button></p>
   </div>
-  <div class="card"><b>Your recent entries</b><div id="recent" class="hint" style="margin-top:6px"></div><div id="queueInfo"></div></div>
+  <div class="card"><b>Recent bills</b><div id="recent" class="hint" style="margin-top:6px"></div><div id="queueInfo"></div></div>
 </div>
 
 <div id="settings" class="card" hidden>
   <h1>Settings</h1>
   <p class="hint" id="whoami"></p>
-  <p><button class="btn alt" id="reloadCat">Refresh product list</button></p>
+  <p><button class="btn alt" id="reloadCat">Refresh product list and staff names</button></p>
   <p><button class="btn alt" id="backBtn">Back</button></p>
   <p><button class="btn alt" id="logoutBtn" style="color:#b3261e">Sign out of this phone</button></p>
 </div>
+<div class="foot">© 2026 AL HAYAT TRADING COMPANY. All rights reserved. For Educational Purposes.</div>
 </div>
 
-<div id="cam"><video id="camv" playsinline muted></video><div id="camlib"></div><div class="bar"><span id="camTxt">Point the camera at the barcode</span><button id="camClose">Close</button></div></div>
+<div id="cam"><video id="camv" playsinline muted autoplay></video><div id="camlib"></div><div class="bar"><div class="msgc" id="camTxt">Point the camera at the barcode</div><div class="btns"><label id="photoLbl" hidden>Take a photo instead<input id="photoIn" type="file" accept="image/*" capture="environment" hidden></label><button id="camClose">Done</button></div></div></div>
+<div id="scanTmp" hidden></div>
 
 <script>
-var CFG = null, CAT = [], MODE = 'in', ITEM = null, QUEUE = [];
+var CFG = null, CAT = [], STAFFL = [], MODE = 'in', QUEUE = [], BILL = [];
 function $(s){ return document.querySelector(s); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function ls(k, v){ try{ if(v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); }catch(e){ return null; } }
 function normUpc(x){ x = String(x || '').replace(/[^0-9A-Za-z]/g, '').toUpperCase(); if(/^0\d{12}$/.test(x)) x = x.slice(1); return x; }
 function dec(b64){ var bin = atob(b64.replace(/\s/g, '')), a = new Uint8Array(bin.length); for(var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return new TextDecoder().decode(a); }
 function enc(str){ var b = new TextEncoder().encode(str), bin = ''; b.forEach(function(x){ bin += String.fromCharCode(x); }); return btoa(bin); }
+function sha256(t){ return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function(b){ return Array.prototype.map.call(new Uint8Array(b), function(x){ return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 function gh(path, opts){
   opts = opts || {};
   return fetch('https://api.github.com' + path, {method:opts.method || 'GET', body:opts.body ? JSON.stringify(opts.body) : undefined, cache:'no-store',
@@ -119,120 +136,149 @@ function gh(path, opts){
 }
 function rp(p){ return '/repos/' + encodeURIComponent(CFG.owner) + '/' + encodeURIComponent(CFG.repo) + '/contents/' + p.split('/').map(encodeURIComponent).join('/'); }
 function show(id){ ['setup', 'app', 'settings'].forEach(function(x){ $('#' + x).hidden = x !== id; }); }
+function imgOf(it){ return it.image ? (/^https?:/.test(it.image) ? it.image : (CFG.site || '') + it.image) : ''; }
+function newId(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function pcs(n){ return n + (n === 1 ? ' piece' : ' pieces'); }
 
 /* ---------- setup ---------- */
 function start(){
   CFG = ls('staffCfg');
   if(!CFG || !CFG.token){ show('setup'); return; }
-  QUEUE = ls('staffQueue') || [];
-  show('app'); loadCatalog(); var sb = ls('staffBill'); if(sb && sb.lines && sb.lines.length){ BILL = sb.lines; MODE = sb.mode || 'in'; } setMode(MODE, true); renderRecent(); drawParties(); flushQueue(); $('#upc').focus();
+  QUEUE = ls('staffQueue') || []; CAT = ls('staffCat') || []; STAFFL = ls('staffNames') || [];
+  show('app'); loadAll();
+  var sb = ls('staffBill'); if(sb && sb.lines && sb.lines.length){ BILL = sb.lines; MODE = sb.mode || 'in'; }
+  setMode(MODE, true); renderRecent(); drawParties(); flushQueue();
+  if(!('BarcodeDetector' in window)) preloadLib();
 }
 $('#setupBtn').onclick = function(){
-  var c = {owner:$('#c_owner').value.trim(), repo:$('#c_repo').value.trim(), site:$('#c_site').value.trim(), token:$('#c_token').value.trim(), name:$('#c_name').value.trim()};
-  if(!c.owner || !c.repo || !c.token || !c.name){ $('#setupMsg').innerHTML = '<div class="err">Fill in username, repository, token and your name.</div>'; return; }
+  var c = {owner:$('#c_owner').value.trim(), repo:$('#c_repo').value.trim(), site:$('#c_site').value.trim(), token:$('#c_token').value.trim()};
+  if(!c.owner || !c.repo || !c.token){ $('#setupMsg').innerHTML = '<div class="err">Fill in the username, repository and token.</div>'; return; }
   if(c.site && !c.site.endsWith('/')) c.site += '/';
   CFG = c; $('#setupBtn').disabled = true;
   gh(rp('data/catalog.json')).then(function(){ ls('staffCfg', c); start(); }, function(e){
-    $('#setupMsg').innerHTML = '<div class="err">' + esc(e.status === 404 ? 'Could not find the product list. Check the repository name and token, and ask the owner to add barcodes to products first.' : e.status === 401 ? 'The token was not accepted.' : e.message) + '</div>';
+    $('#setupMsg').innerHTML = '<div class="err">' + esc(e.status === 404 ? 'Could not find the product list. Check the repository name and token, and ask the owner to add products first.' : e.status === 401 ? 'The token was not accepted.' : e.message) + '</div>';
   }).then(function(){ $('#setupBtn').disabled = false; });
 };
-$('#menuBtn').onclick = function(){ $('#whoami').textContent = 'Signed in as ' + CFG.name + ' · ' + CAT.length + ' products'; show('settings'); };
+$('#menuBtn').onclick = function(){ $('#whoami').textContent = CAT.length + ' products · ' + STAFFL.length + ' staff names'; show('settings'); };
 $('#backBtn').onclick = function(){ show('app'); };
-$('#logoutBtn').onclick = function(){ if(confirm('Sign out? Entries waiting to be sent will be lost.')){ try{ localStorage.removeItem('staffCfg'); localStorage.removeItem('staffQueue'); }catch(e){} location.reload(); } };
-$('#reloadCat').onclick = function(){ loadCatalog(true); show('app'); };
+$('#logoutBtn').onclick = function(){ if(confirm('Sign out of this phone? Bills waiting to be sent will be lost.')){ try{ localStorage.removeItem('staffCfg'); localStorage.removeItem('staffQueue'); localStorage.removeItem('staffBill'); }catch(e){} location.reload(); } };
+$('#reloadCat').onclick = function(){ loadAll(true); show('app'); };
 
-/* ---------- product list ---------- */
-function loadCatalog(manual){
+/* ---------- product list and staff names ---------- */
+function loadAll(manual){
   gh(rp('data/catalog.json')).then(function(f){
     var j = JSON.parse(dec(f.content)); CAT = j.items || []; if(!CFG.site && j.site){ CFG.site = j.site; ls('staffCfg', CFG); }
-    ls('staffCat', CAT);
-    if(manual) toast('Product list refreshed');
-  }).catch(function(){ CAT = ls('staffCat') || CAT; if(manual) toast('Could not refresh. Using the saved list.'); });
+    ls('staffCat', CAT); renderBill();
+  }).catch(function(){ if(manual) say('Could not refresh. Using the saved list.', true); });
+  gh(rp('data/staff.json')).then(function(f){ var j = JSON.parse(dec(f.content)); STAFFL = j.staff || []; ls('staffNames', STAFFL); drawWho(); }, function(e){ if(e.status === 404){ STAFFL = []; ls('staffNames', STAFFL); } drawWho(); });
+  if(manual) say('List refreshed');
 }
-function toast(t){ $('#msg').innerHTML = '<div class="ok">' + esc(t) + '</div>'; setTimeout(function(){ if($('#msg').firstChild && $('#msg').firstChild.className === 'ok') $('#msg').innerHTML = ''; }, 3000); }
+function say(t, bad){ var m = $('#found'); m.innerHTML = '<div class="' + (bad ? 'err' : 'ok') + '">' + esc(t) + '</div>'; setTimeout(function(){ if(m.firstChild && /ok|err/.test(m.firstChild.className)) m.innerHTML = ''; }, 3500); }
+function drawWho(){
+  var cur = $('#who').value;
+  $('#who').innerHTML = '<option value="">Tap here and choose your name</option>' + STAFFL.map(function(s){ return '<option value="' + esc(s.id) + '">' + esc(s.name) + '</option>'; }).join('');
+  $('#who').value = cur; whoChanged();
+}
+function whoChanged(){ var s = STAFFL.find(function(x){ return x.id === $('#who').value; }); $('#pinWrap').hidden = !(s && s.hash); if($('#pinWrap').hidden) $('#pin').value = ''; }
+$('#who').onchange = whoChanged;
 
 /* ---------- mode ---------- */
-var BILL = [];
 function setMode(m, force){
-  if(!force && BILL.length && m !== MODE){ toast2('Send or clear the current bill before switching between IN and OUT.', true); return; }
+  if(!force && BILL.length && m !== MODE){ say('First send or clear this bill. You cannot mix IN and OUT in one bill.', true); return; }
   MODE = m; $('#mIn').className = 'in' + (m === 'in' ? ' on' : ''); $('#mOut').className = 'out' + (m === 'out' ? ' on' : '');
-  $('#expHint').textContent = m === 'in' ? '(required)' : '(optional)'; renderBill();
+  renderBill();
 }
 $('#mIn').onclick = function(){ setMode('in'); }; $('#mOut').onclick = function(){ setMode('out'); };
-function toast2(t, bad){ $('#msg2').innerHTML = '<div class="' + (bad ? 'err' : 'ok') + '">' + esc(t) + '</div>'; setTimeout(function(){ $('#msg2').innerHTML = ''; }, 3500); if(!bad) return; var m = $('#found'); m.innerHTML = '<div class="err">' + esc(t) + '</div>'; setTimeout(function(){ if(m.firstChild && m.firstChild.className === 'err') m.innerHTML = ''; }, 3500); }
-function imgOf(it){ return it.image ? (/^https?:/.test(it.image) ? it.image : (CFG.site || '') + it.image) : ''; }
-function detOf(it){ return [it.size, it.flavour].filter(Boolean).join(' · '); }
 
-/* ---------- find product ---------- */
-function showItem(it){
-  ITEM = it; var img = imgOf(it), det = detOf(it);
-  $('#found').innerHTML = '<div class="prod" style="margin-top:12px">' + (img ? '<img src="' + esc(img) + '" alt="" onerror="this.style.visibility=\'hidden\'">' : '<div></div>') + '<div><b>' + esc(it.name) + '</b>' + (det ? '<span class="hint">' + esc(det) + '</span>' : '') + (it.brand ? '<div class="hint">' + esc(it.brand) + '</div>' : '') + '</div></div>';
-  $('#entry').hidden = false; $('#qty').value = 1; $('#msg').innerHTML = ''; $('#exp').value = '';
-  setTimeout(function(){ $('#qty').select(); }, 50);
+/* ---------- find and add ---------- */
+function detOf(it){ var a = []; if(it.size) a.push('Size: ' + it.size); if(it.flavour) a.push('Flavour: ' + it.flavour); return a; }
+function lookup(raw){ var n = normUpc(raw); return n.length >= 4 ? CAT.filter(function(i){ return i.upc && normUpc(i.upc) === n; }) : []; }
+function addItem(it){
+  var l = BILL.find(function(x){ return x.key === it.key; }), msg;
+  if(l){ l.qty++; msg = it.name + ' · now ' + pcs(l.qty); }
+  else { BILL.unshift({key:it.key, upc:it.upc || '', qty:1, expiry:'', name:it.name, brand:it.brand || '', size:it.size || '', flavour:it.flavour || '', image:it.image || ''}); msg = it.name + ' · added'; }
+  saveBill(); renderBill(); beep();
+  $('#added').innerHTML = '<div class="added">✔ ' + esc(msg) + '</div>'; clearTimeout(addItem._t); addItem._t = setTimeout(function(){ $('#added').innerHTML = ''; }, 3000);
+  return msg;
 }
 function pickList(items, title){
-  ITEM = null; $('#entry').hidden = true;
-  $('#found').innerHTML = '<div class="hint" style="margin-top:10px">' + esc(title) + '</div>' + items.slice(0, 15).map(function(it, i){ var img = imgOf(it);
-    return '<button class="pick" data-pi="' + i + '">' + (img ? '<img src="' + esc(img) + '" alt="" onerror="this.style.visibility=\'hidden\'">' : '<div style="width:44px"></div>') + '<span><b>' + esc(it.name) + '</b><br>' + esc(detOf(it)) + (it.brand ? ' · ' + esc(it.brand) : '') + (it.upc ? '' : ' · <i>no barcode</i>') + '</span></button>'; }).join('');
-  $('#found').onclick = function(e){ var b = e.target.closest('[data-pi]'); if(b){ showItem(items[+b.dataset.pi]); $('#found').onclick = null; } };
+  $('#found').innerHTML = '<div class="hint" style="margin-top:10px;font-size:16px"><b>' + esc(title) + '</b></div>' + items.slice(0, 15).map(function(it, i){ var img = imgOf(it);
+    return '<button class="pick" data-pi="' + i + '">' + (img ? '<img src="' + esc(img) + '" alt="" onerror="this.style.visibility=\'hidden\'">' : '<div style="width:52px"></div>') + '<span><b>' + esc(it.name) + '</b><br>' + detOf(it).map(esc).join(' · ') + (it.brand ? '<br>' + esc(it.brand) : '') + '</span></button>'; }).join('');
+  $('#found').onclick = function(e){ var b = e.target.closest('[data-pi]'); if(b){ $('#found').onclick = null; $('#found').innerHTML = ''; $('#upc').value = ''; addItem(items[+b.dataset.pi]); $('#upc').focus(); } };
 }
 function find(){
-  var raw = $('#upc').value.trim(); ITEM = null; $('#entry').hidden = true; $('#found').onclick = null;
+  var raw = $('#upc').value.trim(); $('#found').onclick = null;
   if(!raw){ $('#found').innerHTML = ''; return; }
-  var n = normUpc(raw), ex = n.length >= 4 ? CAT.filter(function(i){ return i.upc && normUpc(i.upc) === n; }) : [];
-  if(ex.length === 1){ showItem(ex[0]); return; }
-  if(ex.length > 1){ pickList(ex, 'This barcode is used by more than one product. Tap the right one:'); return; }
+  var ex = lookup(raw);
+  if(ex.length === 1){ $('#upc').value = ''; $('#found').innerHTML = ''; addItem(ex[0]); $('#upc').focus(); return; }
+  if(ex.length > 1){ pickList(ex, 'More than one product has this barcode. Tap the correct one:'); return; }
   var words = raw.toLowerCase().split(/\s+/).filter(Boolean);
   var res = CAT.filter(function(i){ var h = [i.name, i.brand, i.size, i.flavour, i.upc].join(' ').toLowerCase(); return words.every(function(w){ return h.indexOf(w) >= 0; }); });
-  if(res.length === 1 && /^[0-9]{6,}$/.test(raw) === false && words.length > 1 && false){ showItem(res[0]); return; }
-  if(res.length){ pickList(res, res.length > 15 ? 'Showing 15 matches. Type more to narrow down:' : 'Tap the product:'); return; }
-  $('#found').innerHTML = '<div class="err">Nothing found. Try the product name, or tell the owner this item is missing.</div>';
+  if(res.length){ pickList(res, res.length > 15 ? 'Many products found. Type more letters to find yours:' : 'Tap the product:'); return; }
+  $('#found').innerHTML = '<div class="err">Product not found. Check the name, or tell the owner this product is missing.</div>';
 }
-$('#upc').addEventListener('input', function(){ clearTimeout(this._t); this._t = setTimeout(find, 350); });
+$('#upc').addEventListener('input', function(){ clearTimeout(this._t); var v = this.value.trim(); this._t = setTimeout(find, /^[0-9]{8,}$/.test(v) ? 120 : 600); });
 $('#upc').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); clearTimeout(this._t); find(); } });
-$('#qMinus').onclick = function(){ $('#qty').value = Math.max(1, (parseInt($('#qty').value, 10) || 1) - 1); };
-$('#qPlus').onclick = function(){ $('#qty').value = (parseInt($('#qty').value, 10) || 0) + 1; };
+var audioCtx = null;
+function beep(){ try{ audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); var o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.frequency.value = 880; g.gain.value = .15; o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + .12); }catch(e){} try{ if(navigator.vibrate) navigator.vibrate(60); }catch(e){} }
 
-/* ---------- bill (many products) ---------- */
-function newId(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+/* ---------- the bill ---------- */
 function saveBill(){ ls('staffBill', {mode:MODE, lines:BILL}); }
-$('#addBtn').onclick = function(){
-  if(!ITEM) return;
-  var q = parseInt($('#qty').value, 10), exp = $('#exp').value;
-  if(!(q >= 1 && q <= 99999)){ $('#msg').innerHTML = '<div class="err">Enter the quantity.</div>'; return; }
-  if(MODE === 'in' && !exp){ $('#msg').innerHTML = '<div class="err">Enter the expiry date.</div>'; return; }
-  var ex = BILL.find(function(l){ return l.key === ITEM.key && l.expiry === (exp || ''); });
-  if(ex) ex.qty += q; else BILL.push({key:ITEM.key, upc:ITEM.upc || '', qty:q, expiry:exp || '', name:ITEM.name, brand:ITEM.brand || '', size:ITEM.size || '', flavour:ITEM.flavour || '', image:ITEM.image || ''});
-  saveBill(); ITEM = null; $('#upc').value = ''; $('#found').innerHTML = ''; $('#entry').hidden = true; $('#exp').value = ''; renderBill(); $('#upc').focus();
-};
 function renderBill(){
   $('#billCard').hidden = !BILL.length;
-  $('#billTitle').textContent = (MODE === 'in' ? 'STOCK IN' : 'STOCK OUT') + ' bill · ' + BILL.length + (BILL.length === 1 ? ' product' : ' products');
-  $('#billLines').innerHTML = BILL.map(function(l, i){ var img = imgOf(l);
-    return '<div class="bl">' + (img ? '<img src="' + esc(img) + '" alt="" onerror="this.style.visibility=\'hidden\'">' : '<div></div>') + '<div><b>' + esc(l.name) + '</b><div class="hint">' + esc(detOf(l)) + (l.expiry ? ' · exp ' + esc(l.expiry) : '') + '</div></div><b>×' + l.qty + '</b><button data-rm="' + i + '" aria-label="Remove">✕</button></div>'; }).join('');
+  var tot = BILL.reduce(function(a, l){ return a + (Number(l.qty) || 0); }, 0);
+  $('#billTitle').textContent = (MODE === 'in' ? 'STOCK IN bill' : 'STOCK OUT bill');
+  $('#billTot').textContent = 'Total: ' + BILL.length + (BILL.length === 1 ? ' product' : ' products') + ' · ' + pcs(tot);
+  $('#billLines').innerHTML = BILL.map(function(l, i){
+    var c = CAT.find(function(x){ return x.key === l.key; }) || l, img = imgOf(c.image ? c : l), bad = MODE === 'in' && !l.expiry && l._chk;
+    return '<div class="bl' + (bad ? ' bad' : '') + '"><div class="top2">' + (img ? '<img src="' + esc(img) + '" alt="" onerror="this.style.visibility=\'hidden\'">' : '<div></div>') +
+      '<div><div class="nm">' + esc(l.name) + '</div>' + (l.brand ? '<div class="dt"><b>Brand:</b> ' + esc(l.brand) + '</div>' : '') + (l.size ? '<div class="dt"><b>Size:</b> ' + esc(l.size) + '</div>' : '') + (l.flavour ? '<div class="dt"><b>Flavour:</b> ' + esc(l.flavour) + '</div>' : '') + '</div>' +
+      '<button class="rm" data-rm="' + i + '">Remove</button></div>' +
+      '<div class="qtyrow"><span>How many pieces?</span><button data-m="' + i + '" aria-label="One less">−</button><input type="number" inputmode="numeric" min="1" data-q="' + i + '" value="' + esc(l.qty) + '"><button data-p="' + i + '" aria-label="One more">+</button></div>' +
+      (MODE === 'in' ? '<div class="ex"><label>Expiry date (must fill)</label><input type="date" data-e="' + i + '" value="' + esc(l.expiry || '') + '"></div>' : '') + '</div>';
+  }).join('');
 }
-$('#billLines').onclick = function(e){ var b = e.target.closest('[data-rm]'); if(!b) return; BILL.splice(+b.dataset.rm, 1); saveBill(); renderBill(); };
-$('#clearBtn').onclick = function(){ if(confirm('Clear this bill?')){ BILL = []; saveBill(); renderBill(); } };
+$('#billLines').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if(!b) return; var d = b.dataset;
+  if(d.rm !== undefined){ if(confirm('Remove ' + BILL[+d.rm].name + ' from this bill?')){ BILL.splice(+d.rm, 1); saveBill(); renderBill(); } return; }
+  if(d.m !== undefined){ var l = BILL[+d.m]; l.qty = Math.max(1, (parseInt(l.qty, 10) || 1) - 1); saveBill(); renderBill(); return; }
+  if(d.p !== undefined){ var l2 = BILL[+d.p]; l2.qty = (parseInt(l2.qty, 10) || 0) + 1; saveBill(); renderBill(); }
+});
+$('#billLines').addEventListener('change', function(e){
+  var t = e.target;
+  if(t.dataset.q !== undefined){ var q = parseInt(t.value, 10); BILL[+t.dataset.q].qty = q >= 1 ? q : 1; saveBill(); renderBill(); }
+  if(t.dataset.e !== undefined){ BILL[+t.dataset.e].expiry = t.value; saveBill(); renderBill(); }
+});
+$('#clearBtn').onclick = function(){ if(confirm('Clear the whole bill and start again?')){ BILL = []; saveBill(); renderBill(); } };
 $('#saveBtn').onclick = function(){
   if(!BILL.length) return;
-  var party = $('#party').value.trim();
-  var tx = {group:newId(), ts:new Date().toISOString(), type:MODE, party:party, staff:CFG.name, lines:BILL.map(function(l){ return {key:l.key, upc:l.upc, qty:l.qty, expiry:l.expiry, name:l.name, brand:l.brand, size:l.size, flavour:l.flavour}; })};
-  if(party) rememberParty(party);
-  $('#saveBtn').disabled = true;
-  send(tx).then(function(){ done(tx, true); }, function(e){
-    if(e.status === 401 || e.status === 403 || e.status === 404){ $('#msg2').innerHTML = '<div class="err">Could not save: ' + esc(e.status === 404 ? 'repository not found' : 'the token was not accepted') + '. Tell the owner.</div>'; return; }
-    QUEUE.push(tx); ls('staffQueue', QUEUE); done(tx, false);
-  }).then(function(){ $('#saveBtn').disabled = false; });
+  var out = function(t){ $('#msg2').innerHTML = '<div class="err">' + esc(t) + '</div>'; $('#msg2').scrollIntoView({block:'center'}); };
+  if(!STAFFL.length){ out('No staff names yet. Ask the owner to add names in the admin page.'); return; }
+  var bad = BILL.filter(function(l){ return MODE === 'in' && !l.expiry; });
+  if(bad.length){ BILL.forEach(function(l){ l._chk = true; }); renderBill(); out('Fill the expiry date for: ' + bad.map(function(l){ return l.name; }).join(', ')); return; }
+  var s = STAFFL.find(function(x){ return x.id === $('#who').value; });
+  if(!s){ out('Choose your name from the list.'); return; }
+  $('#msg2').innerHTML = ''; $('#saveBtn').disabled = true;
+  var okPin = s.hash ? sha256((s.salt || '') + $('#pin').value).then(function(h){ if(h !== s.hash) throw new Error('PIN'); }) : Promise.resolve();
+  okPin.then(function(){
+    var party = $('#party').value.trim();
+    var tx = {group:newId(), ts:new Date().toISOString(), type:MODE, party:party, staff:s.name, lines:BILL.map(function(l){ return {key:l.key, upc:l.upc, qty:Number(l.qty), expiry:l.expiry, name:l.name, brand:l.brand, size:l.size, flavour:l.flavour}; })};
+    if(party) rememberParty(party);
+    return send(tx).then(function(){ done(tx, true); }, function(e){
+      if(e.status === 401 || e.status === 403 || e.status === 404){ out('Could not save: ' + (e.status === 404 ? 'repository not found' : 'the token was not accepted') + '. Tell the owner.'); return; }
+      QUEUE.push(tx); ls('staffQueue', QUEUE); done(tx, false);
+    });
+  }, function(){ out('Wrong password. Try again.'); }).then(function(){ $('#saveBtn').disabled = false; });
 };
 function send(tx){ return gh(rp('tx/' + tx.group + '.json'), {method:'PUT', body:{message:'Stock ' + tx.type + ': bill of ' + tx.lines.length, content:enc(JSON.stringify(tx))}}); }
 function done(tx, sent){
-  var log = ls('staffLog') || []; log.unshift({id:tx.group, ts:tx.ts, type:tx.type, lines:tx.lines.map(function(l){ return {name:l.name, size:l.size, flavour:l.flavour, qty:l.qty}; }), party:tx.party, sent:sent}); log = log.slice(0, 15); ls('staffLog', log);
-  BILL = []; saveBill(); $('#party').value = ''; renderBill(); renderRecent(); $('#upc').focus();
-  var d = document.createElement('div'); d.className = sent ? 'ok' : 'err'; d.textContent = sent ? 'Bill saved' : 'No internet. Saved on this phone and will send automatically.'; $('#found').innerHTML = ''; $('#found').appendChild(d); setTimeout(function(){ if(d.parentNode) d.remove(); }, 2500);
+  var log = ls('staffLog') || []; log.unshift({id:tx.group, ts:tx.ts, type:tx.type, staff:tx.staff, lines:tx.lines.map(function(l){ return {name:l.name, size:l.size, flavour:l.flavour, qty:l.qty}; }), party:tx.party, sent:sent}); log = log.slice(0, 15); ls('staffLog', log);
+  BILL = []; saveBill(); $('#party').value = ''; $('#who').value = ''; $('#pin').value = ''; whoChanged(); renderBill(); renderRecent(); window.scrollTo(0, 0); $('#upc').focus();
+  say(sent ? 'Bill saved. Thank you!' : 'No internet. The bill is saved on this phone and will be sent automatically.', !sent);
 }
 function flushQueue(){
   if(!QUEUE.length){ $('#queueInfo').innerHTML = ''; return; }
-  $('#queueInfo').innerHTML = '<div class="err">' + QUEUE.length + ' bills waiting to be sent.</div>';
+  $('#queueInfo').innerHTML = '<div class="err">' + QUEUE.length + ' bills are waiting for internet.</div>';
   var tx = QUEUE[0];
   send(tx).then(function(){ QUEUE.shift(); ls('staffQueue', QUEUE); var log = ls('staffLog') || []; log.forEach(function(l){ if(l.id === tx.group) l.sent = true; }); ls('staffLog', log); renderRecent(); flushQueue(); }, function(){});
 }
@@ -240,62 +286,87 @@ window.addEventListener('online', flushQueue); setInterval(function(){ if(CFG &&
 function renderRecent(){
   var log = ls('staffLog') || [];
   $('#recent').innerHTML = log.length ? log.map(function(l){
-    var t = new Date(l.ts).toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'}), ls2 = l.lines || [{name:l.name, size:l.size, flavour:l.flavour, qty:l.qty}];
-    return '<div class="log"><div><span class="tag ' + l.type + '">' + l.type.toUpperCase() + '</span> ' + ls2.map(function(x){ return esc(x.name) + ' <span class="hint">' + esc([x.size, x.flavour].filter(Boolean).join(' · ')) + '</span> ×' + x.qty; }).join('<br>') + (l.party ? '<div class="hint">Party: ' + esc(l.party) + '</div>' : '') + '</div><div style="text-align:right" class="hint">' + t + (l.sent ? '' : ' · waiting') + '<br><button class="fixb" data-fix="' + esc(l.id) + '">Fix this</button></div></div>';
+    var t = new Date(l.ts).toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'}), ls2 = l.lines || [];
+    return '<div class="log"><div><span class="tag ' + l.type + '">' + (l.type === 'in' ? 'IN' : 'OUT') + '</span> <span class="hint">' + esc(l.staff || '') + '</span><br>' + ls2.map(function(x){ return esc(x.name) + ' <span class="hint">' + esc([x.size, x.flavour].filter(Boolean).join(' · ')) + '</span> ×' + x.qty; }).join('<br>') + (l.party ? '<div class="hint">Party: ' + esc(l.party) + '</div>' : '') + '</div><div style="text-align:right" class="hint">' + t + (l.sent ? '' : ' · waiting') + '<br><button class="fixb" data-fix="' + esc(l.id) + '">Fix this</button></div></div>';
   }).join('') : 'Nothing yet.';
 }
 function loadBack(tx){
   BILL = tx.lines.map(function(l){ return {key:l.key, upc:l.upc || '', qty:l.qty, expiry:l.expiry || '', name:l.name, brand:l.brand || '', size:l.size || '', flavour:l.flavour || '', image:(CAT.find(function(c){ return c.key === l.key; }) || {}).image || ''}; });
   saveBill(); setMode(tx.type, true); $('#party').value = tx.party || '';
   var log = (ls('staffLog') || []).filter(function(x){ return x.id !== tx.group; }); ls('staffLog', log); renderBill(); renderRecent(); window.scrollTo(0, 0);
-  toast2('The bill is open again. Change it and press Send this bill.');
+  say('The bill is open again. Change it and press Send this bill.');
 }
 $('#recent').onclick = function(e){
   var b = e.target.closest('[data-fix]'); if(!b) return; var id = b.dataset.fix;
-  if(BILL.length){ toast2('Send or clear the bill you are making first.', true); return; }
+  if(BILL.length){ say('First send or clear the bill you are making now.', true); window.scrollTo(0, 0); return; }
   var qi = QUEUE.findIndex(function(x){ return x.group === id; });
   if(qi >= 0){ var tx = QUEUE.splice(qi, 1)[0]; ls('staffQueue', QUEUE); flushQueue(); loadBack(tx); return; }
   b.disabled = true;
   gh(rp('tx/' + id + '.json')).then(function(f){
-    var tx = JSON.parse(decodeURIComponent(escape(atob(f.content.replace(/\s/g, '')))));
+    var tx = JSON.parse(dec(f.content));
     return gh(rp('tx/' + id + '.json'), {method:'DELETE', body:{message:'Withdraw bill for correction', sha:f.sha}}).then(function(){ loadBack(tx); });
   }).catch(function(er){
-    b.disabled = false;
-    toast2(er.status === 404 ? 'The owner has already received this bill. Please tell the owner what to correct. They can edit it in the admin page.' : 'Could not open it: ' + er.message, true);
+    b.disabled = false; window.scrollTo(0, 0);
+    say(er.status === 404 ? 'The owner has already received this bill. Please tell the owner what to correct. They can change it in the admin page.' : 'Could not open it: ' + er.message, true);
   });
 };
 function rememberParty(p){ var l = ls('staffParties') || []; l = [p].concat(l.filter(function(x){ return x.toLowerCase() !== p.toLowerCase(); })).slice(0, 30); ls('staffParties', l); drawParties(); }
 function drawParties(){ $('#partyList').innerHTML = (ls('staffParties') || []).map(function(p){ return '<option value="' + esc(p) + '">'; }).join(''); }
 
-/* ---------- camera scanning ---------- */
-var camStream = null, camTimer = null, h5 = null;
+/* ---------- camera: stays open and adds every scanned product ---------- */
+var camStream = null, camTimer = null, h5 = null, camLast = '', camLastT = 0;
+var FORMATS = ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'itf'];
+function preloadLib(){ if(window.Html5Qrcode || document.getElementById('h5lib')) return; var sc = document.createElement('script'); sc.id = 'h5lib'; sc.src = 'https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js'; document.head.appendChild(sc); }
+function camMsg(t, kind){ var m = $('#camTxt'); m.textContent = t; m.className = 'msgc ' + (kind || ''); }
 function camStop(){
   clearInterval(camTimer); camTimer = null;
   if(camStream){ camStream.getTracks().forEach(function(t){ t.stop(); }); camStream = null; }
-  if(h5){ try{ h5.stop().catch(function(){}); }catch(e){} h5 = null; }
+  if(h5){ var x = h5; h5 = null; try{ x.stop().then(function(){ try{ x.clear(); }catch(e){} }, function(){}); }catch(e){} }
   $('#cam').className = '';
 }
-function gotCode(code){ camStop(); $('#upc').value = code; find(); }
+function camHandle(code){
+  var now = Date.now(); code = String(code || '').trim(); if(!code) return;
+  if(code === camLast && now - camLastT < 2500) return; if(now - camLastT < 900) return;
+  camLast = code; camLastT = now;
+  var r = lookup(code);
+  if(r.length === 1){ camMsg('✔ ' + addItem(r[0]), 'ok'); }
+  else if(r.length > 1){ camStop(); pickList(r, 'More than one product has this barcode. Tap the correct one:'); }
+  else camMsg('Not in the list: ' + code, 'bad');
+}
 $('#camClose').onclick = camStop;
+function camFail(){ camStop(); alert('The camera could not be opened. Allow the camera for this website in your phone settings, or type the product name.'); }
 $('#camBtn').onclick = function(){
-  $('#cam').className = 'on';
+  $('#cam').className = 'on'; camMsg('Hold the barcode inside the camera view', ''); camLast = ''; camLastT = 0;
+  beep();
   if('BarcodeDetector' in window){
-    $('#camv').style.display = 'block'; $('#camlib').style.display = 'none';
-    var det = new BarcodeDetector({formats:['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'itf']});
-    navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}, audio:false}).then(function(st){
+    $('#camv').style.display = 'block'; $('#camlib').style.display = 'none'; $('#photoLbl').hidden = true;
+    var det = new BarcodeDetector({formats:FORMATS});
+    navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}, width:{ideal:1280}, height:{ideal:720}}, audio:false}).then(function(st){
       camStream = st; var v = $('#camv'); v.srcObject = st; return v.play();
     }).then(function(){
-      camTimer = setInterval(function(){ det.detect($('#camv')).then(function(r){ if(r && r.length) gotCode(r[0].rawValue); }).catch(function(){}); }, 300);
-    }).catch(function(){ camStop(); alert('The camera could not be opened. Allow camera access, or type the barcode.'); });
+      camTimer = setInterval(function(){ det.detect($('#camv')).then(function(r){ if(r && r.length) camHandle(r[0].rawValue); }).catch(function(){}); }, 250);
+    }).catch(camFail);
   } else {
-    $('#camv').style.display = 'none'; $('#camlib').style.display = 'block';
-    function run(){
-      h5 = new Html5Qrcode('camlib');
-      h5.start({facingMode:'environment'}, {fps:10, qrbox:{width:280, height:140}}, function(txt){ gotCode(txt); }, function(){}).catch(function(){ camStop(); alert('The camera could not be opened. Allow camera access, or type the barcode.'); });
-    }
+    $('#camv').style.display = 'none'; $('#camlib').style.display = 'block'; $('#photoLbl').hidden = false;
+    var run = function(){
+      var F = window.Html5QrcodeSupportedFormats, fm = [F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E, F.CODE_128, F.CODE_39, F.ITF];
+      h5 = new Html5Qrcode('camlib', {formatsToSupport:fm, verbose:false, useBarCodeDetectorIfSupported:true});
+      var okcb = function(txt){ camHandle(txt); }, nocb = function(){};
+      var cfg = {fps:12, qrbox:{width:300, height:150}, videoConstraints:{facingMode:'environment', width:{ideal:1280}, height:{ideal:720}}};
+      h5.start({facingMode:'environment'}, cfg, okcb, nocb).catch(function(){
+        if(!h5) return; delete cfg.videoConstraints;
+        h5.start({facingMode:'environment'}, cfg, okcb, nocb).catch(camFail);
+      });
+    };
     if(window.Html5Qrcode) run();
-    else { var sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js'; sc.onload = run; sc.onerror = function(){ camStop(); alert('The camera scanner could not load. Type the barcode instead, or use a barcode scanner device.'); }; document.head.appendChild(sc); }
+    else { preloadLib(); var sc = document.getElementById('h5lib'); var tries = 0, w = setInterval(function(){ tries++; if(window.Html5Qrcode){ clearInterval(w); run(); } else if(tries > 40){ clearInterval(w); camStop(); alert('The camera scanner could not load. Check the internet, or type the product name.'); } }, 250); }
   }
+};
+$('#photoIn').onchange = function(){
+  var f = this.files[0]; this.value = ''; if(!f || !window.Html5Qrcode) return;
+  camMsg('Reading the photo...', '');
+  var p = new Html5Qrcode('scanTmp', {formatsToSupport:[Html5QrcodeSupportedFormats.EAN_13, Html5QrcodeSupportedFormats.EAN_8, Html5QrcodeSupportedFormats.UPC_A, Html5QrcodeSupportedFormats.UPC_E, Html5QrcodeSupportedFormats.CODE_128, Html5QrcodeSupportedFormats.CODE_39, Html5QrcodeSupportedFormats.ITF], verbose:false});
+  p.scanFile(f, false).then(function(t){ camLast = ''; camLastT = 0; camHandle(t); }, function(){ camMsg('Could not read the barcode in that photo. Try again closer and in good light.', 'bad'); });
 };
 start();
 </script>
