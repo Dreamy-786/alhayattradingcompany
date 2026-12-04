@@ -1129,8 +1129,8 @@
         {
           "vid": "0",
           "size": "90 Grams",
-          "flavour": "",
-          "servings": "",
+          "flavour": "Unflavored",
+          "servings": "45",
           "price": 599,
           "mrp": 1099,
           "stock": "no",
@@ -1139,8 +1139,8 @@
         {
           "vid": "1",
           "size": "180 Grams",
-          "flavour": "",
-          "servings": "",
+          "flavour": "Unflavored",
+          "servings": "90",
           "price": 1198,
           "mrp": 2199,
           "stock": "yes",
