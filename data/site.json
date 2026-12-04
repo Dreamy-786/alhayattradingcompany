@@ -3583,7 +3583,7 @@
           "vid": "0",
           "size": "2 Pounds",
           "flavour": "Rich Chocolate",
-          "price": 5699,
+          "price": 5999,
           "mrp": 9999,
           "stock": "yes",
           "image": "images/p1795019905100btrt.jpg"
@@ -3592,7 +3592,7 @@
           "vid": "1",
           "size": "2 Pounds",
           "flavour": "Gourmet Vanilla",
-          "price": 5699,
+          "price": 5999,
           "mrp": 9999,
           "stock": "no",
           "image": "images/p1795019914549q9qp.jpg"
@@ -3601,7 +3601,7 @@
           "vid": "2",
           "size": "2 Pounds",
           "flavour": "Cookies & Cream",
-          "price": 5699,
+          "price": 5999,
           "mrp": 9999,
           "stock": "yes",
           "image": "images/p1795019927040ibu9.jpg"
