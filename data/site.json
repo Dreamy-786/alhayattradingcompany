@@ -498,7 +498,7 @@
           "servings": "",
           "price": 1349,
           "mrp": 2899,
-          "stock": "no",
+          "stock": "yes",
           "image": "images/p1794670920475g9vu.jpg"
         },
         {
@@ -2535,7 +2535,7 @@
           "flavour": "Bounty Chocolate",
           "price": 7199,
           "mrp": 13999,
-          "stock": "no",
+          "stock": "yes",
           "image": "images/p1794911751993jnu4.jpg"
         },
         {
