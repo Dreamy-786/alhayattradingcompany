@@ -1335,7 +1335,7 @@ function applyConfig(){
   if(!src) document.querySelector(".contact").style.gridTemplateColumns = "1fr";
   $("#fAbout").textContent = C.tagline;
   $("#fContact").innerHTML = [C.phone && `<p>${esc(C.phone)}</p>`, C.email && `<p>${esc(C.email)}</p>`, C.address && `<p>${esc(C.address)}</p>`, ig && `<p><a href="${esc(ig)}" target="_blank" rel="noopener">${esc(igName(C.instagram))}</a></p>`].filter(Boolean).join("");
-  $("#copy").textContent = "© " + new Date().getFullYear() + " " + C.firmName + ". All rights reserved.";
+  $("#copy").textContent = "© " + new Date().getFullYear() + " " + C.firmName + ". All rights reserved. For Educational Purposes Only.";
 }
 
 /* ================= sections, menu, posters, categories, brands, ingredients ================= */
