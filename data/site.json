@@ -2859,6 +2859,7 @@
       "brand": "Rule One Proteins",
       "category": "Proteins",
       "subcategory": "Casein",
+      "sku": "",
       "rating": 4.5,
       "featured": "yes",
       "description": "We utilize 25g per serving of Micellar Casein in this protein formula, so it keeps working long after you've left the gym. It's slow-release formulation is designed for occasions when you want a protein that takes its time and delivers its amino acids benefits over several hours.\n\nWHAT'S Casein Protein?\n\nGradual Release\nCasein Protein is a complete dairy protein with a thick creamy texture and all nine essential amino acids (EAAs). Compared with other high-quality protein sources, casein is broken down into its amino acid components at a more prolonged rate, which makes it ideal for nighttime use.",
@@ -2870,8 +2871,9 @@
       "variants": [
         {
           "vid": "0",
-          "size": "4 Pounds / 52 Servings",
+          "size": "4 Pounds",
           "flavour": "Chocolate Fudge",
+          "servings": "52",
           "price": 8499,
           "mrp": 11999,
           "stock": "yes",
