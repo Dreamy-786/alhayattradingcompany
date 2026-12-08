@@ -9,7 +9,7 @@
 <style>
 :root{--bg:#f2f3f6;--card:#fff;--ink:#14161f;--muted:#5d6479;--line:#dcdfe8;--in:#1c8a5a;--out:#e4572e;--acc:#14161f}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:30px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:90px}
 .wrap{max-width:520px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-left)) 14px max(14px,env(safe-area-inset-right))}
 h1{font-size:22px;margin:0}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
@@ -62,6 +62,19 @@ button{font:inherit;cursor:pointer}
 #cam .msgc.ok{background:#14633f;color:#fff}#cam .msgc.bad{background:#b3261e;color:#fff}
 #cam .btns{display:flex;gap:10px}
 #cam .btns button,#cam .btns label{flex:1;background:#fff;color:#000;border:0;border-radius:12px;padding:15px 10px;font-weight:800;font-size:16px;text-align:center;margin:0}
+.bl .no{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;min-width:28px;height:28px;line-height:28px;text-align:center;font-weight:800;font-size:15px;margin-right:6px}
+.bl .qbig{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;background:#f4f5f9;border-radius:12px;padding:8px 10px}
+.bl .qbig>span{font-weight:800;font-size:16px}
+.sumt{width:100%;border-collapse:collapse;font-size:16px;margin-top:6px}
+.sumt th{text-align:left;font-size:13px;color:var(--muted);border-bottom:2px solid var(--ink);padding:4px 4px}
+.sumt td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.sumt td.q,.sumt th.q{text-align:right;font-weight:800;white-space:nowrap}.sumt td.q{font-size:19px}
+.sumt tr.t td{border-bottom:0;border-top:3px solid var(--ink);font-weight:800;font-size:19px}
+.totbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ink);color:#fff;padding:10px max(14px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-right));display:flex;align-items:center;gap:10px;justify-content:space-between}
+.totbar b{font-size:20px}.totbar small{display:block;font-size:13px;opacity:.85}
+.totbar button{background:#fff;color:var(--ink);border:0;border-radius:10px;padding:12px 16px;font-weight:800;font-size:16px}
+.unsent{background:#b3261e;color:#fff;border-radius:12px;padding:12px 14px;font-weight:700;margin-bottom:12px}
+.rc{font-weight:800;font-size:13px}.rc.ok2{color:#14633f}.rc.wt{color:#b36b00}.rc.no{color:#b3261e}
 .foot{text-align:center;color:var(--muted);font-size:12px;padding:18px 10px 0}
 [hidden]{display:none!important}
 </style>
@@ -81,6 +94,7 @@ button{font:inherit;cursor:pointer}
 </div>
 
 <div id="app" hidden>
+  <div id="unsent"></div>
   <div class="top"><h1>Stock entry</h1><button class="btn alt" id="menuBtn" style="width:auto;padding:8px 14px;font-size:14px">Settings</button></div>
   <div class="mode"><button class="in on" id="mIn">STOCK IN<small>Goods coming in</small></button><button class="out" id="mOut">STOCK OUT<small>Goods going out / sold</small></button></div>
   <div class="card">
@@ -92,7 +106,8 @@ button{font:inherit;cursor:pointer}
     <b style="font-size:20px" id="billTitle">This bill</b>
     <div id="added"></div>
     <div id="billLines"></div>
-    <div class="tot" id="billTot"></div>
+    <div class="tot" id="billTot" hidden></div>
+    <div id="sumBox" style="margin-top:14px"></div>
     <label for="who">Who is making this entry?</label>
     <select id="who"></select>
     <div id="pinWrap" hidden><label for="pin">Your password</label><input id="pin" type="password" inputmode="numeric" autocomplete="off"></div>
@@ -104,6 +119,7 @@ button{font:inherit;cursor:pointer}
   <div class="card"><b>Recent bills</b><div id="recent" class="hint" style="margin-top:6px"></div><div id="queueInfo"></div></div>
 </div>
 
+<div class="totbar" id="totbar" hidden><div><b id="tbMain"></b><small id="tbSub"></small></div><button id="tbGo">Check &amp; send ▸</button></div>
 <div id="settings" class="card" hidden>
   <h1>Settings</h1>
   <p class="hint" id="whoami"></p>
@@ -135,7 +151,7 @@ function gh(path, opts){
   });
 }
 function rp(p){ return '/repos/' + encodeURIComponent(CFG.owner) + '/' + encodeURIComponent(CFG.repo) + '/contents/' + p.split('/').map(encodeURIComponent).join('/'); }
-function show(id){ ['setup', 'app', 'settings'].forEach(function(x){ $('#' + x).hidden = x !== id; }); }
+function show(id){ ['setup', 'app', 'settings'].forEach(function(x){ $('#' + x).hidden = x !== id; }); if(id !== 'app') $('#totbar').hidden = true; else if(typeof renderBill === 'function' && typeof BILL !== 'undefined') renderBill(); }
 function imgOf(it){ return it.image ? (/^https?:/.test(it.image) ? it.image : (CFG.site || '') + it.image) : ''; }
 function newId(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 function pcs(n){ return n + (n === 1 ? ' piece' : ' pieces'); }
@@ -226,18 +242,24 @@ function beep(){ try{ audioCtx = audioCtx || new (window.AudioContext || window.
 function saveBill(){ ls('staffBill', {mode:MODE, lines:BILL}); }
 function renderBill(){
   $('#billCard').hidden = !BILL.length;
-  var tot = BILL.reduce(function(a, l){ return a + (Number(l.qty) || 0); }, 0);
-  $('#billTitle').textContent = (MODE === 'in' ? 'STOCK IN bill' : 'STOCK OUT bill');
-  $('#billTot').textContent = 'Total: ' + BILL.length + (BILL.length === 1 ? ' product' : ' products') + ' · ' + pcs(tot);
+  var tot = BILL.reduce(function(a, l){ return a + (Number(l.qty) || 0); }, 0), word = MODE === 'in' ? 'IN' : 'OUT';
+  $('#billTitle').textContent = (MODE === 'in' ? 'STOCK IN' : 'STOCK OUT') + ' bill';
+  $('#totbar').hidden = !BILL.length || !$('#app') || $('#app').hidden;
+  $('#tbMain').textContent = BILL.length + (BILL.length === 1 ? ' product' : ' products') + ' · ' + tot + (tot === 1 ? ' PIECE' : ' PIECES');
+  $('#tbSub').textContent = 'STOCK ' + word;
   $('#billLines').innerHTML = BILL.map(function(l, i){
     var c = CAT.find(function(x){ return x.key === l.key; }) || l, img = imgOf(c.image ? c : l), bad = MODE === 'in' && !l.expiry && l._chk;
     return '<div class="bl' + (bad ? ' bad' : '') + '"><div class="top2">' + (img ? '<img src="' + esc(img) + '" alt="" onerror="this.style.visibility=\'hidden\'">' : '<div></div>') +
-      '<div><div class="nm">' + esc(l.name) + '</div>' + (l.brand ? '<div class="dt"><b>Brand:</b> ' + esc(l.brand) + '</div>' : '') + (l.size ? '<div class="dt"><b>Size:</b> ' + esc(l.size) + '</div>' : '') + (l.flavour ? '<div class="dt"><b>Flavour:</b> ' + esc(l.flavour) + '</div>' : '') + '</div>' +
+      '<div><div class="nm"><span class="no">' + (i + 1) + '</span>' + esc(l.name) + '</div>' + (l.brand ? '<div class="dt"><b>Brand:</b> ' + esc(l.brand) + '</div>' : '') + (l.size ? '<div class="dt"><b>Size:</b> ' + esc(l.size) + '</div>' : '') + (l.flavour ? '<div class="dt"><b>Flavour:</b> ' + esc(l.flavour) + '</div>' : '') + '</div>' +
       '<button class="rm" data-rm="' + i + '">Remove</button></div>' +
-      '<div class="qtyrow"><span>How many pieces?</span><button data-m="' + i + '" aria-label="One less">−</button><input type="number" inputmode="numeric" min="1" data-q="' + i + '" value="' + esc(l.qty) + '"><button data-p="' + i + '" aria-label="One more">+</button></div>' +
+      '<div class="qbig"><span>PIECES</span><div class="qtyrow" style="grid-template-columns:60px 86px 60px;margin:0"><button data-m="' + i + '" aria-label="One less">−</button><input type="number" inputmode="numeric" min="1" data-q="' + i + '" value="' + esc(l.qty) + '"><button data-p="' + i + '" aria-label="One more">+</button></div></div>' +
       (MODE === 'in' ? '<div class="ex"><label>Expiry date (must fill)</label><input type="date" data-e="' + i + '" value="' + esc(l.expiry || '') + '"></div>' : '') + '</div>';
   }).join('');
+  $('#sumBox').innerHTML = BILL.length ? '<b>Check your bill (tally with the goods):</b><table class="sumt"><tr><th>#</th><th>Product</th><th class="q">Pieces</th></tr>' + BILL.map(function(l, i){
+    return '<tr><td>' + (i + 1) + '</td><td>' + esc(l.name) + '<div class="hint">' + esc([l.size, l.flavour].filter(Boolean).join(' · ')) + (MODE === 'in' && l.expiry ? ' · Exp ' + esc(l.expiry) : '') + '</div></td><td class="q">' + esc(l.qty) + '</td></tr>';
+  }).join('') + '<tr class="t"><td></td><td>TOTAL · ' + BILL.length + (BILL.length === 1 ? ' product' : ' products') + '</td><td class="q">' + tot + '</td></tr></table>' : '';
 }
+$('#tbGo').onclick = function(){ $('#sumBox').scrollIntoView({behavior:'smooth', block:'start'}); };
 $('#billLines').addEventListener('click', function(e){
   var b = e.target.closest('button'); if(!b) return; var d = b.dataset;
   if(d.rm !== undefined){ if(confirm('Remove ' + BILL[+d.rm].name + ' from this bill?')){ BILL.splice(+d.rm, 1); saveBill(); renderBill(); } return; }
@@ -271,11 +293,24 @@ $('#saveBtn').onclick = function(){
   }, function(){ out('Wrong password. Try again.'); }).then(function(){ $('#saveBtn').disabled = false; });
 };
 function send(tx){ return gh(rp('tx/' + tx.group + '.json'), {method:'PUT', body:{message:'Stock ' + tx.type + ': bill of ' + tx.lines.length, content:enc(JSON.stringify(tx))}}); }
+function refNo(g){ return String(g).slice(-5).toUpperCase(); }
 function done(tx, sent){
   var log = ls('staffLog') || []; log.unshift({id:tx.group, ts:tx.ts, type:tx.type, staff:tx.staff, lines:tx.lines.map(function(l){ return {name:l.name, size:l.size, flavour:l.flavour, qty:l.qty}; }), party:tx.party, sent:sent}); log = log.slice(0, 15); ls('staffLog', log);
   BILL = []; saveBill(); $('#party').value = ''; $('#who').value = ''; $('#pin').value = ''; whoChanged(); renderBill(); renderRecent(); window.scrollTo(0, 0); $('#upc').focus();
-  say(sent ? 'Bill saved. Thank you!' : 'No internet. The bill is saved on this phone and will be sent automatically.', !sent);
+  say(sent ? 'Bill sent. Bill no. ' + refNo(tx.group) + '. Thank you!' : 'No internet. The bill is saved on this phone and will be sent automatically.', !sent);
 }
+function checkReceipts(){
+  if(!CFG) return; var log = ls('staffLog') || [], pend = log.filter(function(l){ return l.sent && !l.got; }).slice(0, 5);
+  pend.forEach(function(l){ gh(rp('tx/' + l.id + '.json')).then(function(){}, function(e){ if(e.status === 404){ var lg = ls('staffLog') || []; lg.forEach(function(x){ if(x.id === l.id) x.got = true; }); ls('staffLog', lg); renderRecent(); } }); });
+}
+setInterval(checkReceipts, 45000);
+function drawUnsent(){
+  var n = QUEUE.length, old = (ls('staffLog') || []).filter(function(l){ return l.sent && !l.got && Date.now() - new Date(l.ts).getTime() > 15 * 60000; }).length, h = '';
+  if(n) h += '<div class="unsent">⚠ ' + n + (n === 1 ? ' bill is' : ' bills are') + ' NOT SENT to the owner yet. Keep this page open with internet on.</div>';
+  if(old) h += '<div class="unsent" style="background:#b36b00">' + old + (old === 1 ? ' bill was' : ' bills were') + ' sent but the owner has not opened it yet. Tell the owner.</div>';
+  $('#unsent').innerHTML = h;
+}
+setInterval(drawUnsent, 10000);
 function flushQueue(){
   if(!QUEUE.length){ $('#queueInfo').innerHTML = ''; return; }
   $('#queueInfo').innerHTML = '<div class="err">' + QUEUE.length + ' bills are waiting for internet.</div>';
@@ -284,10 +319,11 @@ function flushQueue(){
 }
 window.addEventListener('online', flushQueue); setInterval(function(){ if(CFG && QUEUE.length) flushQueue(); }, 30000);
 function renderRecent(){
+  drawUnsent();
   var log = ls('staffLog') || [];
   $('#recent').innerHTML = log.length ? log.map(function(l){
-    var t = new Date(l.ts).toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'}), ls2 = l.lines || [];
-    return '<div class="log"><div><span class="tag ' + l.type + '">' + (l.type === 'in' ? 'IN' : 'OUT') + '</span> <span class="hint">' + esc(l.staff || '') + '</span><br>' + ls2.map(function(x){ return esc(x.name) + ' <span class="hint">' + esc([x.size, x.flavour].filter(Boolean).join(' · ')) + '</span> ×' + x.qty; }).join('<br>') + (l.party ? '<div class="hint">Party: ' + esc(l.party) + '</div>' : '') + '</div><div style="text-align:right" class="hint">' + t + (l.sent ? '' : ' · waiting') + '<br><button class="fixb" data-fix="' + esc(l.id) + '">Fix this</button></div></div>';
+    var t = new Date(l.ts).toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'}), ls2 = l.lines || [], pc = ls2.reduce(function(a, x){ return a + (Number(x.qty) || 0); }, 0), rc = !l.sent ? '<span class="rc no">NOT SENT YET</span>' : l.got ? '<span class="rc ok2">✔ Owner received</span>' : '<span class="rc wt">Sent · waiting for owner</span>';
+    return '<div class="log"><div><span class="tag ' + l.type + '">' + (l.type === 'in' ? 'IN' : 'OUT') + '</span> <span class="hint">' + esc(l.staff || '') + '</span><br>' + ls2.map(function(x){ return esc(x.name) + ' <span class="hint">' + esc([x.size, x.flavour].filter(Boolean).join(' · ')) + '</span> ×' + x.qty; }).join('<br>') + (l.party ? '<div class="hint">Party: ' + esc(l.party) + '</div>' : '') + '<div class="hint"><b>' + pc + ' pieces</b> · Bill no. ' + esc(refNo(l.id)) + '</div></div><div style="text-align:right" class="hint">' + t + '<br>' + rc + '<br><button class="fixb" data-fix="' + esc(l.id) + '">Fix this</button></div></div>';
   }).join('') : 'Nothing yet.';
 }
 function loadBack(tx){
