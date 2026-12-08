@@ -934,7 +934,7 @@
           "flavour": "",
           "price": 899,
           "mrp": 1699,
-          "stock": "yes",
+          "stock": "no",
           "image": ""
         }
       ],
@@ -5093,7 +5093,7 @@
           "servings": "30",
           "price": 2499,
           "mrp": 3999,
-          "stock": "yes",
+          "stock": "no",
           "image": "images/p1795976289745vp4n.jpg"
         },
         {
