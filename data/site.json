@@ -5471,57 +5471,29 @@
   "shelves": [
     {
       "id": "featured",
-      "title": "Featured offers",
+      "title": "Crowd Favourites – Most Loved",
+      "type": "best",
       "enabled": true,
       "products": [
-        "69",
-        "68",
-        "21",
-        "57",
-        "19",
-        "25",
-        "13",
-        "8"
+        "109",
+        "94",
+        "6",
+        "93",
+        "66",
+        "9",
+        "97",
+        "10"
       ]
     },
     {
       "id": "best",
-      "title": "Best sellers",
+      "title": "Fresh Drops – Just Landed",
+      "type": "new",
       "enabled": true,
       "products": [
-        "79",
-        "47",
-        "101",
-        "107",
-        "66",
-        "103",
-        "76",
-        "83"
-      ]
-    },
-    {
-      "id": "star",
-      "title": "Star product",
-      "enabled": true,
-      "products": [
-        "47",
-        "66",
-        "76",
-        "79",
-        "83",
-        "84",
-        "94",
-        "97"
-      ]
-    },
-    {
-      "id": "new",
-      "title": "New arrivals",
-      "enabled": true,
-      "products": [
+        "110",
         "109",
         "108",
-        "107",
         "106",
         "105",
         "104",
@@ -5530,18 +5502,51 @@
       ]
     },
     {
+      "id": "star",
+      "title": "Star Picks – 5★ Nutrition",
+      "type": "rated",
+      "enabled": true,
+      "products": [
+        "109",
+        "66",
+        "97",
+        "111",
+        "47",
+        "103",
+        "76",
+        "79"
+      ]
+    },
+    {
+      "id": "new",
+      "title": "New Arrivals: Fuel Your Next PR",
+      "type": "new",
+      "enabled": true,
+      "products": [
+        "111",
+        "110",
+        "109",
+        "108",
+        "107",
+        "105",
+        "104",
+        "103"
+      ]
+    },
+    {
       "id": "budget",
-      "title": "Budget picks",
+      "title": "Smart Buys Under Budget",
+      "type": "budget",
       "enabled": true,
       "products": [
         "33",
         "12",
-        "21",
-        "23",
         "69",
         "19",
         "25",
-        "72"
+        "20",
+        "68",
+        "18"
       ]
     }
   ],
