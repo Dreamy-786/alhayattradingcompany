@@ -73,6 +73,17 @@ details ol{padding-left:18px;margin:8px 0}
 .chip.g{background:#e6f4ec;color:#14633f}.chip.r{background:#fbe9e7;color:#b3261e}.chip.a{background:#fff1d6;color:#8a5a00}.chip.b{background:#e8eefc;color:#27468f}
 .savebar{position:sticky;bottom:0;background:#161a2e;color:#fff;border-radius:10px;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:10px;z-index:5}
 .smb{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fff;overflow:hidden}.smbh,.smph{display:flex;justify-content:space-between;gap:8px;padding:11px 12px;cursor:pointer}.smbh{background:#f4f5f9;font-size:15px}.smp{border-top:1px solid var(--line)}.smph{padding-left:22px}.smv{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:7px 12px 7px 36px;font-size:14px;border-top:1px dashed var(--line)}.smh{padding:6px 12px 10px 36px;overflow-x:auto}
+.dayh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin:18px 0 8px;font-weight:800;font-size:16px;border-bottom:2px solid var(--ink);padding-bottom:4px}.dayh span{font-weight:600;font-size:12.5px;color:var(--muted)}
+.txc{border:1px solid var(--line);border-left:6px solid var(--ink);border-radius:10px;background:#fff;margin-bottom:10px;overflow:hidden}
+.txc.in{border-left-color:#1c8a5a}.txc.out{border-left-color:#e4572e}.txc.adj{border-left-color:#27468f}.txc.opening{border-left-color:#8a8fa3}
+.txc-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:9px 12px;background:#fafbfd;border-bottom:1px solid var(--line);font-size:13.5px}
+.txc-h .tp{margin-left:auto;font-weight:800;font-size:15px}
+.txc-l{display:grid;grid-template-columns:1fr auto;gap:10px;padding:8px 12px;border-bottom:1px dashed var(--line);align-items:center}
+.txc-l .n b{font-size:15px}.txc-l .n span{display:block;color:var(--muted);font-size:13px}
+.txc-l .q{font-size:20px;font-weight:800;min-width:56px;text-align:right}
+.txc-f{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:9px 12px}
+.txc-m{padding:8px 12px 12px;background:#f7f8fb;border-top:1px solid var(--line)}
+.txc-m .ml{padding:8px 0;border-bottom:1px dashed var(--line)}
 .tx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff}
 .tx .txh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tx .txm{color:var(--muted);font-size:12.5px;margin-top:4px}
@@ -262,7 +273,7 @@ details ol{padding-left:18px;margin:8px 0}
             <select id="tf_days" aria-label="Period"><option value="1">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="0" selected>All time</option></select>
             <input id="tf_q" placeholder="Search product, party, staff, barcode" aria-label="Search">
           </div>
-          <div class="bar" style="margin-bottom:8px"><span class="hint" id="txCount"></span><button class="btn alt sm" id="csvBtn">Download as spreadsheet (CSV)</button></div>
+          <div class="bar" style="margin-bottom:8px"><span class="hint" id="txCount"></span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt sm" id="csvBtn">Download as spreadsheet (CSV)</button><button class="btn alt sm" id="cleanBtn" style="color:#b3261e">Delete entries older than 1 month</button></span></div>
           <div id="txList"></div><p><button class="btn alt sm" id="txMore" hidden>Show more</button></p><div id="txTrash"></div>
         </div>
         <div id="paneSm" hidden><div class="filters"><input id="sq" placeholder="Search brand or product" aria-label="Search"></div><div id="smList"></div></div>
@@ -883,34 +894,70 @@ $('#saveSettingsBtn').onclick = function(){
 
 /* ---------- home page rows ---------- */
 var SHELF_DEFAULTS = [['featured','Hot Offers Right Now'],['best','Crowd Favourites'],['star','Star Picks'],['new','Fresh Drops'],['budget','Smart Savings']];
+var SHELF_TYPES = [['auto','Automatic (understand my row title)'],['new','Newest products'],['best','Best sellers (most sold)'],['rated','Top rated'],['deals','Biggest discounts'],['budget','Lowest price'],['premium','Premium (highest price)'],['match','Products matching words in the title'],['mix','Surprise mix']];
+var SHELF_IDEAS = [['Fresh Drops – Just Landed','new'],['New Arrivals: Fuel Your Next PR','new'],['Best Sellers: Gym Favourites','best'],['Crowd Favourites – Most Loved','best'],['Top Rated Supplements','rated'],['Star Picks – 5★ Nutrition','rated'],['Hot Deals: Save More Today','deals'],['Mega Savings on Nutrition','deals'],['Smart Buys Under Budget','budget'],['Pocket-Friendly Protein','budget'],['Premium Performance Picks','premium'],['Protein Powders','match'],['Pre-Workout Power','match'],['Creatine & Strength','match'],['Mass Gainers','match'],['Vitamins & Wellness','match'],['Staff Picks – Try Something New','mix']];
+function shelfType(sh){
+  if(sh.type && sh.type !== 'auto') return sh.type;
+  var t = String(sh.title || '').toLowerCase();
+  if(/\b(new|fresh|arriv|launch|drop|latest|just landed|introduc)/.test(t)) return 'new';
+  if(/\b(best.?sell|sell|favou?rite|popular|crowd|trending|loved|bestsell)/.test(t)) return 'best';
+  if(/\b(budget|cheap|afford|pocket|under|lowest|value)/.test(t)) return 'budget';
+  if(/\b(deal|offer|saving|save|discount|sale|mega|hot)/.test(t)) return 'deals';
+  if(/\b(star|rated|rating|top|pick|choice|review)/.test(t)) return 'rated';
+  if(/\b(premium|elite|pro\b|luxury|performance)/.test(t)) return 'premium';
+  var d = SH_DEFAULT_TYPE[sh.id]; if(d) return d;
+  return 'match';
+}
+var SH_DEFAULT_TYPE = {featured:'deals', best:'best', star:'rated', 'new':'new', budget:'budget'};
 function initShelves(){
   var cur = Array.isArray(data.shelves) ? data.shelves : [];
   SH = SHELF_DEFAULTS.map(function(d){
     var f = cur.find(function(x){ return x.id === d[0]; });
-    if(f) return {id:f.id, title:f.title || d[1], enabled:f.enabled !== false, products:(f.products || []).map(String)};
+    if(f) return {id:f.id, title:f.title || d[1], type:f.type || 'auto', enabled:f.enabled !== false, products:(f.products || []).map(String)};
     var pre = d[0] === 'featured' && !cur.length ? data.products.filter(function(p){ return String(p.featured).toLowerCase() === 'yes'; }).map(function(p){ return String(p.id); }) : [];
-    return {id:d[0], title:d[1], enabled:true, products:pre};
+    return {id:d[0], title:d[1], type:'auto', enabled:true, products:pre};
   });
-  cur.forEach(function(x){ if(!SHELF_DEFAULTS.some(function(d){ return d[0] === x.id; })) SH.push({id:x.id, title:x.title, enabled:x.enabled !== false, products:(x.products || []).map(String)}); });
+  cur.forEach(function(x){ if(!SHELF_DEFAULTS.some(function(d){ return d[0] === x.id; })) SH.push({id:x.id, title:x.title, type:x.type || 'auto', enabled:x.enabled !== false, products:(x.products || []).map(String)}); });
   renderShelves();
 }
 function prod(id){ return data.products.find(function(p){ return String(p.id) === String(id); }); }
 function suggestFor(sh){
-  var N = 8, outq = {}, cut = Date.now() - 90 * 864e5;
-  LEDGER.tx.forEach(function(t){ if(t.type === 'out' && new Date(t.ts).getTime() >= cut){ var id = String(t.key).split('~')[0]; outq[id] = (outq[id] || 0) + (Number(t.qty) || 0); } });
+  var N = 8, outq = {}, cut = Date.now() - 90 * 864e5, type = shelfType(sh);
+  LEDGER.tx.forEach(function(t){ if(t.type === 'out' && !t.void && new Date(t.ts).getTime() >= cut){ var id = String(t.key).split('~')[0]; outq[id] = (outq[id] || 0) + (Number(t.qty) || 0); } });
+  var words = String(sh.title || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(function(w){ return w.length > 2 && !/^(the|and|for|with|your|our|top|best|new|all|more|under|just|picks|pick|deals|offers|hot|most|loved|favourites|fresh|drops|star|smart|buys|today|try|something|power|fuel|next)$/.test(w); });
   var ps = data.products.map(function(p){
     var vs = variantsOf(p), ins = vs.filter(function(v){ return String(v.stock || 'yes').toLowerCase() !== 'no'; });
     if(vs.length && !ins.length) return null;
     var pool = ins.length ? ins : vs, price = Math.min.apply(null, pool.map(function(v){ return parseFloat(v.price) || 1e9; })), disc = Math.max.apply(null, pool.map(function(v){ var m = parseFloat(v.mrp) || 0, pr = parseFloat(v.price) || 0; return m > pr ? (m - pr) / m : 0; }));
-    return {id:String(p.id), n:Number(p.id) || 0, rating:parseFloat(p.rating) || 0, price:price, disc:disc, sold:outq[String(p.id)] || 0, feat:String(p.featured).toLowerCase() === 'yes' ? 1 : 0, img:imagesOf(p).length ? 1 : 0};
+    var hay = (p.name + ' ' + (p.brand || '') + ' ' + (p.category || '') + ' ' + (p.subcategory || '')).toLowerCase(), hit = 0;
+    words.forEach(function(w){ if(hay.indexOf(w.replace(/s$/, '')) >= 0) hit++; });
+    return {id:String(p.id), n:Number(p.id) || 0, rating:parseFloat(p.rating) || 0, price:price, disc:disc, sold:outq[String(p.id)] || 0, img:imagesOf(p).length ? 1 : 0, hit:hit};
   }).filter(Boolean);
-  var by = {featured:function(a, b){ return (b.disc - a.disc) || (b.feat - a.feat) || (b.rating - a.rating); },
-    best:function(a, b){ return (b.sold - a.sold) || (b.rating - a.rating) || (b.disc - a.disc); },
-    star:function(a, b){ return (b.rating - a.rating) || (b.feat - a.feat) || (b.sold - a.sold); },
+  function shuffle(a){ a = a.slice(); for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var cmp = {
     'new':function(a, b){ return b.n - a.n; },
-    budget:function(a, b){ return a.price - b.price; }};
-  var f = by[sh.id] || by.featured;
-  return ps.sort(function(a, b){ return (b.img - a.img) || f(a, b); }).slice(0, N).map(function(x){ return x.id; });
+    best:function(a, b){ return (b.sold - a.sold) || (b.rating - a.rating); },
+    rated:function(a, b){ return (b.rating - a.rating) || (b.sold - a.sold); },
+    deals:function(a, b){ return (b.disc - a.disc) || (b.rating - a.rating); },
+    budget:function(a, b){ return a.price - b.price; },
+    premium:function(a, b){ return b.price - a.price; }
+  };
+  var out;
+  if(type === 'match'){
+    var m = ps.filter(function(x){ return x.hit > 0; }).sort(function(a, b){ return (b.hit - a.hit) || (b.img - a.img); });
+    out = m.length ? shuffle(m.slice(0, 16)) : shuffle(ps);
+  } else if(type === 'mix'){
+    out = shuffle(ps.filter(function(x){ return x.img; }).length >= N ? ps.filter(function(x){ return x.img; }) : ps);
+  } else {
+    var f = cmp[type] || cmp.deals, ranked = ps.filter(function(x){ return type !== 'best' || x.sold > 0; }).sort(function(a, b){ return (b.img - a.img) || f(a, b); });
+    if(type === 'best' && ranked.length < N) ranked = ranked.concat(ps.filter(function(x){ return !x.sold; }).sort(function(a, b){ return (b.img - a.img) || cmp.rated(a, b); }));
+    if(type === 'deals') ranked = ranked.filter(function(x){ return x.disc > 0; }).concat(ranked.filter(function(x){ return !(x.disc > 0); }));
+    var top = ranked.slice(0, Math.max(N + 4, Math.ceil(N * 1.5)));
+    out = type === 'new' || type === 'best' ? top.slice(0, N + 2) : top;
+    out = shuffle(out).slice(0, N);
+    out.sort(function(a, b){ return ranked.indexOf(a) - ranked.indexOf(b); });
+  }
+  return out.slice(0, N).map(function(x){ return x.id; });
 }
 function renderShelves(){
   $('#shelfList').innerHTML = SH.map(function(s, si){
@@ -922,7 +969,7 @@ function renderShelves(){
         return '<div class="sel">' + (im ? '<img src="' + esc(imgSrc(im)) + '" alt="">' : '<div class="ph" style="width:44px;height:44px"></div>') + '<div>' + esc(p.name) + '</div>' +
           '<div class="acts"><button data-sup="' + si + ',' + k + '" aria-label="Move up">↑</button><button data-sdn="' + si + ',' + k + '" aria-label="Move down">↓</button><button data-srm="' + si + ',' + k + '" aria-label="Remove">✕</button></div></div>'; }).join('')
         : '<p class="hint">No products in this row yet.</p>') +
-      '<div class="addrow"><select data-spick="' + si + '"><option value="">Add a product...</option>' + opts + '</select><button class="btn alt sm" data-sadd="' + si + '">Add</button></div></div>';
+      '<div class="addrow" style="margin-bottom:8px"><select data-stype="' + si + '" title="What kind of products this row shows">' + SHELF_TYPES.map(function(t){ return '<option value="' + t[0] + '"' + ((s.type || 'auto') === t[0] ? ' selected' : '') + '>Shows: ' + esc(t[1]) + '</option>'; }).join('') + '</select><select data-sidea="' + si + '"><option value="">Name ideas...</option>' + SHELF_IDEAS.map(function(t, k){ return '<option value="' + k + '">' + esc(t[0]) + '</option>'; }).join('') + '</select></div><div class="addrow"><select data-spick="' + si + '"><option value="">Add a product...</option>' + opts + '</select><button class="btn alt sm" data-sadd="' + si + '">Add</button></div></div>';
   }).join('');
 }
 $('#shelfList').oninput = function(e){
@@ -930,11 +977,13 @@ $('#shelfList').oninput = function(e){
 };
 $('#shelfList').onchange = function(e){
   var t = e.target; if(t.dataset.sen !== undefined) SH[+t.dataset.sen].enabled = t.checked;
+  if(t.dataset.stype !== undefined) SH[+t.dataset.stype].type = t.value;
+  if(t.dataset.sidea !== undefined && t.value !== ''){ var id = SHELF_IDEAS[+t.value]; SH[+t.dataset.sidea].title = id[0]; SH[+t.dataset.sidea].type = id[1]; renderShelves(); }
 };
 $('#shelfList').onclick = function(e){
   var b = e.target.closest('button'); if(!b) return;
   var d = b.dataset, a;
-  if(d.ssug !== undefined){ var sg = suggestFor(SH[+d.ssug]); if(!sg.length){ flash('Nothing to suggest yet. Add products first.', true); return; } SH[+d.ssug].products = sg; renderShelves(); flash('Suggested ' + sg.length + ' products. Change them if you like, then press Save.'); return; }
+  if(d.ssug !== undefined){ var sg = suggestFor(SH[+d.ssug]); if(!sg.length){ flash('Nothing to suggest yet. Add products first.', true); return; } SH[+d.ssug].products = sg; renderShelves(); flash('Suggested ' + sg.length + ' products for "' + (SH[+d.ssug].title || '') + '". Press Suggest again for a different set, then Save.'); return; }
   if(d.sadd !== undefined){
     var sel = b.parentElement.querySelector('select'); if(!sel.value) return;
     SH[+d.sadd].products.push(String(sel.value)); renderShelves(); return;
@@ -947,7 +996,7 @@ $('#shelfList').onclick = function(e){
   renderShelves();
 };
 $('#saveShelves').onclick = function(){
-  data.shelves = SH.map(function(s){ return {id:s.id, title:(s.title || '').trim() || s.id, enabled:s.enabled, products:s.products.filter(function(id){ return prod(id); })}; });
+  data.shelves = SH.map(function(s){ return {id:s.id, title:(s.title || '').trim() || s.id, type:s.type || 'auto', enabled:s.enabled, products:s.products.filter(function(id){ return prod(id); })}; });
   $('#saveShelves').disabled = true;
   saveData('Update home page rows').then(function(){ flash('Saved. Your website updates in 1 to 2 minutes.'); })
     .catch(function(er){ flash(er.message, true); }).then(function(){ $('#saveShelves').disabled = false; });
@@ -1089,9 +1138,9 @@ function initStock(){
     flash('Stock section: ' + (e.status === 404 ? 'the stock repository was not found, or the token has no access to it. Check the name and the token.' : e.message), true);
   });
 }
-function computeStock(){
-  var B = {}; SM = {};
-  LEDGER.tx.slice().sort(function(a, b){ return String(a.ts).localeCompare(String(b.ts)); }).forEach(function(t){
+function batchRun(list){
+  var B = {};
+  list.slice().sort(function(a, b){ return String(a.ts).localeCompare(String(b.ts)); }).forEach(function(t){
     var k = t.key; if(!k || t.void) return; if(!B[k]) B[k] = {b:[], def:0};
     var q = Number(t.qty) || 0;
     if(t.type === 'in' || (t.type === 'adj' && q > 0)){ B[k].b.push({exp:t.type === 'in' ? (t.expiry || '') : '', q:Math.abs(q)}); return; }
@@ -1103,6 +1152,10 @@ function computeStock(){
     bs.forEach(function(x){ if(need <= 0) return; var u = Math.min(x.q, need); x.q -= u; need -= u; });
     B[k].def += need;
   });
+  return B;
+}
+function computeStock(){
+  SM = {}; var B = batchRun(LEDGER.tx);
   Object.keys(B).forEach(function(k){
     var tot = 0, exp = ''; B[k].b.forEach(function(x){ if(x.q > 0){ tot += x.q; if(x.exp && (!exp || x.exp < exp)) exp = x.exp; } });
     SM[k] = {qty:tot - B[k].def, exp:exp};
@@ -1140,8 +1193,8 @@ function pushCatalog(){
     throw e;
   });
 }
-var syncing = false;
-function syncTx(){
+var syncing = false, BADN = 0;
+function syncTx(quiet){
   if(!STOCK_ON || syncing) return Promise.resolve(0);
   syncing = true;
   return gh(srepoPath('tx')).then(function(l){ return Array.isArray(l) ? l : []; }, function(e){ if(e.status === 404) return []; throw e; }).then(function(list){
@@ -1166,13 +1219,14 @@ function syncTx(){
         });
         if(!okAny) g.skip = true;
       });
+      BADN = got.filter(function(g){ return g.skip; }).length;
       if(added) LEDGER.tx.sort(function(a, b){ return String(a.ts).localeCompare(String(b.ts)); });
       return (added ? saveLedger('Collect ' + added + ' staff entries') : Promise.resolve()).then(function(){
         var chain = Promise.resolve();
         got.forEach(function(g){ if(g.skip) return; chain = chain.then(function(){ return gh(srepoPath(g.path), {method:'DELETE', body:{message:'Collected', sha:g.sha}}).catch(function(){}); }); });
         lastSync = new Date(); computeStock();
         var ch = flagsFromStock();
-        return (ch ? saveData('Update In stock / Sold out from the stock section') : Promise.resolve()).then(function(){ renderList(); renderStockTab(); return added; });
+        return (ch ? saveData('Update In stock / Sold out from the stock section') : Promise.resolve()).then(function(){ if(!quiet || added || ch) { renderList(); renderStockTab(); } else syncInfoText(); return added; });
       });
     });
   }).then(function(n){ syncing = false; return n; }, function(e){ syncing = false; throw e; });
@@ -1181,7 +1235,7 @@ $('#syncBtn').onclick = function(){
   var b = $('#syncBtn'); b.disabled = true;
   syncTx().then(function(n){ flash(n ? n + ' new ' + (n === 1 ? 'entry' : 'entries') + ' collected.' : 'No new entries from staff.'); }).catch(function(e){ flash(e.message, true); }).then(function(){ b.disabled = false; });
 };
-setInterval(function(){ if(STOCK_ON && !document.hidden && !$('#viewStock').hidden && !syncing) syncTx().catch(function(){}); }, 60000);
+setInterval(function(){ if(STOCK_ON && !document.hidden && !syncing) syncTx(true).catch(function(){}); }, 30000);
 
 /* ----- In & Out entries ----- */
 var TXSHOW = 50;
@@ -1192,7 +1246,7 @@ function txFiltered(){
   return LEDGER.tx.slice().reverse().filter(function(t){
     if(ty && t.type !== ty) return false;
     if(from && new Date(t.ts).getTime() < from) return false;
-    if(bl){ if(t.type === 'adj' || t.void) return false; if(bl === 'wait' && t.billed != null) return false; if(bl === 'yes' && t.billed !== true) return false; if(bl === 'no' && t.billed === true) return false; }
+    if(bl){ if(t.type === 'adj' || t.void || t.opening) return false; if(bl === 'wait' && t.billed != null) return false; if(bl === 'yes' && t.billed !== true) return false; if(bl === 'no' && t.billed === true) return false; }
     if(q && [t.name, t.brand, t.size, t.flavour, t.party, t.staff, t.upc].join(' ').toLowerCase().indexOf(q) < 0) return false;
     return true;
   });
@@ -1222,31 +1276,53 @@ function txForm(t){
     '<div class="filters" style="margin:0"><div><label>Reason for change</label><select id="te_r"><option>Wrong quantity entered</option><option>Wrong expiry date</option><option>Wrong party name</option><option>Entered twice</option><option>Other</option></select></div><div><label>' + (adj ? 'Reason / note' : 'Note (optional)') + '</label><input id="te_n" value="' + esc(adj ? (t.note || '') : '') + '"></div></div>' +
     '<p style="margin:8px 0 0"><button class="btn sm" data-txs="' + esc(t.id) + '">Save change</button> <button class="btn alt sm" data-txn="1">Close</button> <span class="hint">Every change is kept in the history with the old value.</span></p></div>';
 }
+var TXOPEN = null;
+function refNo(g){ return String(g).slice(-5).toUpperCase(); }
+function dayLabel(ts){
+  var d = new Date(ts), t = new Date(); d.setHours(0, 0, 0, 0); t.setHours(0, 0, 0, 0); var diff = Math.round((t - d) / 864e5);
+  var full = d.toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'});
+  return (diff === 0 ? 'Today' : diff === 1 ? 'Yesterday' : d.toLocaleDateString('en-IN', {weekday:'long'})) + ' · ' + full;
+}
+function hhmm(ts){ var d = new Date(ts); return isNaN(d) ? '' : d.toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'}); }
+function lineHtml(t){
+  var q = Number(t.qty), det = [t.size, t.flavour].filter(Boolean).join(' · '), sub = [];
+  if(det) sub.push(det);
+  if(t.type === 'adj') sub.push('Count changed ' + (t.before != null ? t.before + ' → ' + t.after : (q > 0 ? 'added ' : 'removed ') + Math.abs(q)) + (t.reason ? ' · ' + t.reason : '') + (t.note ? ' · ' + t.note : ''));
+  if(t.expiry) sub.push('Expiry ' + t.expiry);
+  return '<div class="txc-l" style="' + (t.void ? 'opacity:.5;text-decoration:line-through' : '') + '"><div class="n"><b>' + esc(t.name || t.key) + '</b>' + (sub.length ? '<span>' + esc(sub.join(' · ')) + '</span>' : '') + '</div><div class="q">' + (t.type === 'adj' ? (q > 0 ? '+' : '') + q : '×' + q) + '</div></div>';
+}
 function renderTx(){
   var list = txFiltered(), entries = [], byG = {};
   list.forEach(function(t){ if(t.group){ if(!byG[t.group]){ byG[t.group] = {g:t.group, items:[]}; entries.push(byG[t.group]); } byG[t.group].items.unshift(t); } else entries.push({items:[t]}); });
   $('#txCount').textContent = entries.length + (entries.length === 1 ? ' entry' : ' entries');
-  $('#txList').innerHTML = entries.slice(0, TXSHOW).map(function(e){
-    if(e.g){
-      var f = e.items[0], lab = f.type === 'in' ? 'STOCK IN' : 'STOCK OUT', cls = f.type === 'in' ? 'g' : 'r', tot = 0, live = e.items.filter(function(x){ return !x.void; });
-      var billed = !live.length ? null : live.every(function(x){ return x.billed === true; }) ? true : live.every(function(x){ return x.billed === false; }) ? false : live.some(function(x){ return x.billed != null; }) ? false : null;
-      var lines = e.items.map(function(t){ if(!t.void) tot += Number(t.qty); var det = [t.size, t.flavour].filter(Boolean).join(' · ');
-        return '<div class="txm" style="color:var(--ink);' + (t.void ? 'opacity:.55;text-decoration:line-through;' : '') + 'display:flex;gap:8px"><span style="flex:1"><b>' + esc(t.name || t.key) + '</b>' + (det ? ' <span class="hint">' + esc(det) + '</span>' : '') + (t.brand ? ' <span class="hint">· ' + esc(t.brand) + '</span>' : '') + (t.expiry ? ' <span class="hint">· Exp ' + esc(t.expiry) + '</span>' : '') + (t.upc ? ' <span class="hint">· ' + esc(t.upc) + '</span>' : '') + '</span><b>×' + Number(t.qty) + '</b></div>' +
-          '<div class="txm" style="margin-top:2px">' + txActs(t) + '</div>' + txEdited(t) + (TXEDIT === t.id ? txForm(t) : ''); }).join('');
-      return '<div class="tx ' + esc(f.type) + '"><div class="txh"><span class="chip ' + cls + '">' + lab + '</span><strong>One bill · ' + e.items.length + ' products</strong><strong style="margin-left:auto">' + tot + ' units</strong></div>' + lines +
-        '<div class="txm">Bill ref ' + esc(e.g) + ' · ' + esc(when(f.ts)) + ' · By: ' + esc(f.staff || '-') + (f.party ? ' · Party: ' + esc(f.party) : '') + '</div>' + (live.length ? '<div class="txb">' + billHtml('data-billg', e.g, billed) + '</div>' : '') + '<div class="txm"><button class="btn alt sm" data-txdg="' + esc(e.g) + '" style="color:#b3261e">Delete whole bill</button></div></div>';
+  var shown = entries.slice(0, TXSHOW), html = '', lastDay = '', dayAcc = null, days = [];
+  shown.forEach(function(e){
+    var f = e.items[0], dl = dayLabel(f.ts);
+    if(dl !== lastDay){ dayAcc = {label:dl, inn:0, out:0, parts:[]}; days.push(dayAcc); lastDay = dl; }
+    var live = e.items.filter(function(x){ return !x.void; }), pcs = 0; live.forEach(function(x){ if(x.type !== 'adj') pcs += Number(x.qty); });
+    if(f.type === 'in') dayAcc.inn += pcs; else if(f.type === 'out') dayAcc.out += pcs;
+    var id = e.g || f.id, open = TXOPEN === id, opening = !!f.opening;
+    var label = opening ? 'OPENING BALANCE' : f.type === 'in' ? 'STOCK IN' : f.type === 'out' ? 'STOCK OUT' : 'STOCK EDIT', cls = f.type === 'in' ? 'g' : f.type === 'out' ? 'r' : 'b';
+    var allVoid = !live.length;
+    var head = '<div class="txc-h"><span class="chip ' + cls + '">' + label + '</span><b>' + esc(hhmm(f.ts)) + '</b><span>' + esc(f.staff || '-') + '</span>' + (f.party ? '<span class="hint">Party: ' + esc(f.party) + '</span>' : '') + (e.g ? '<span class="hint">Bill no. ' + esc(refNo(e.g)) + '</span>' : '') + (allVoid ? '<span class="chip r">CANCELLED</span>' : '') + '<span class="tp">' + (f.type === 'adj' ? '' : pcs + (pcs === 1 ? ' piece' : ' pieces') + (e.items.length > 1 ? ' · ' + e.items.length + ' products' : '')) + '</span></div>';
+    var lines = e.items.map(lineHtml).join('');
+    var foot = '<div class="txc-f">';
+    if(!opening && f.type !== 'adj' && live.length){
+      var billed = e.g ? (live.every(function(x){ return x.billed === true; }) ? true : live.every(function(x){ return x.billed === false; }) ? false : live.some(function(x){ return x.billed != null; }) ? false : null) : f.billed;
+      foot += billHtml(e.g ? 'data-billg' : 'data-bill', id, billed);
     }
-    var t = e.items[0];
-    var label = t.type === 'in' ? 'STOCK IN' : t.type === 'out' ? 'STOCK OUT' : 'STOCK EDIT';
-    var cls2 = t.type === 'in' ? 'g' : t.type === 'out' ? 'r' : 'b', q = Number(t.qty);
-    var det = [t.size, t.flavour].filter(Boolean).join(' · ');
-    var bill = t.type !== 'adj' && !t.void ? billHtml('data-bill', t.id, t.billed) : '';
-    return '<div class="tx ' + esc(t.type) + '"><div class="txh"' + (t.void ? ' style="opacity:.55;text-decoration:line-through"' : '') + '><span class="chip ' + cls2 + '">' + label + '</span><strong>' + esc(t.name || t.key) + '</strong>' + (det ? '<span class="hint">' + esc(det) + '</span>' : '') + '<strong style="margin-left:auto">' + (t.type === 'adj' && q > 0 ? '+' : '') + q + '</strong></div>' +
-      (t.type === 'adj' ? '<div class="txm" style="color:var(--ink)"><b>' + (t.before != null ? esc(t.before) + ' → ' + esc(t.after) : (q > 0 ? 'Added ' : 'Removed ') + Math.abs(q)) + '</b>' + (t.reason ? ' · Reason: ' + esc(t.reason) : '') + (t.note ? ' · ' + esc(t.note) : '') + '</div>' : '') +
-      '<div class="txm">ID ' + esc(t.id) + ' · ' + esc(when(t.ts)) + ' · By: ' + esc(t.staff || '-') + (t.brand ? ' · Brand: ' + esc(t.brand) : '') + (t.expiry ? ' · Expiry: ' + esc(t.expiry) : '') + (t.party ? ' · Party: ' + esc(t.party) : '') + (t.upc ? ' · Barcode: ' + esc(t.upc) : '') + '</div>' +
-      txEdited(t) + '<div class="txm">' + txActs(t) + '</div>' + (TXEDIT === t.id ? txForm(t) : '') +
-      (bill ? '<div class="txb">' + bill + '</div>' : '') + '</div>';
-  }).join('') || '<p class="hint">No entries match.</p>';
+    foot += '<button class="btn alt sm" data-txm="' + esc(id) + '" style="margin-left:auto">' + (open ? 'Close ▴' : 'Edit / Cancel / Delete ▾') + '</button></div>';
+    var man = '';
+    if(open){
+      man = '<div class="txc-m">' + e.items.map(function(t){
+        var det = [t.size, t.flavour].filter(Boolean).join(' · ');
+        return '<div class="ml"><b>' + esc(t.name || t.key) + '</b> <span class="hint">' + esc(det) + ' ×' + Number(t.qty) + '</span><div class="hint">Entry ' + esc(t.id) + (t.brand ? ' · Brand: ' + esc(t.brand) : '') + (t.upc ? ' · Barcode: ' + esc(t.upc) : '') + ' · ' + esc(when(t.ts)) + '</div>' + txEdited(t) + '<div style="margin-top:6px">' + txActs(t) + '</div>' + (TXEDIT === t.id ? txForm(t) : '') + '</div>';
+      }).join('') + (e.g ? '<p style="margin:10px 0 0"><button class="btn alt sm" data-txdg="' + esc(e.g) + '" style="color:#b3261e">Delete whole bill</button></p>' : '') + '</div>';
+    }
+    dayAcc.parts.push('<div class="txc ' + (opening ? 'opening' : esc(f.type)) + '">' + head + lines + foot + man + '</div>');
+  });
+  days.forEach(function(d){ html += '<div class="dayh">' + esc(d.label) + '<span>IN ' + d.inn + ' pcs · OUT ' + d.out + ' pcs</span></div>' + d.parts.join(''); });
+  $('#txList').innerHTML = html || '<p class="hint">No entries match.</p>';
   $('#txMore').hidden = entries.length <= TXSHOW;
   var tr = LEDGER.trash || [];
   $('#txTrash').innerHTML = tr.length ? '<details><summary><b>Deleted entries (' + tr.length + ')</b></summary>' + tr.slice().reverse().slice(0, 60).map(function(t){ return '<div class="txm" style="display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0"><span style="flex:1">' + (t.type === 'in' ? 'IN' : t.type === 'out' ? 'OUT' : 'EDIT') + ' · <b>' + esc(t.name || t.key) + '</b> ' + esc([t.size, t.flavour].filter(Boolean).join(' · ')) + ' ×' + Number(t.qty) + ' · ' + esc(when(t.ts)) + ' · By: ' + esc(t.staff || '-') + (t.party ? ' · ' + esc(t.party) : '') + ' <span class="hint">(deleted ' + esc(when(t.deletedAt)) + ')</span></span><button class="btn alt sm" data-txb="' + esc(t.id) + '">Bring back</button></div>'; }).join('') + '</details>' : '';
@@ -1273,6 +1349,7 @@ function txClick(e){
     LEDGER.trash = LEDGER.trash.filter(function(x){ return x !== tr; }); LEDGER.tx.push(cp); b.disabled = true;
     txApply('Bring back deleted entry', function(){ LEDGER.tx = oT; LEDGER.trash = oR; }); return;
   }
+  if(d.txm){ TXOPEN = TXOPEN === d.txm ? null : d.txm; TXEDIT = null; renderTx(); return; }
   if(d.txe){ TXEDIT = d.txe; renderTx(); return; }
   if(d.txn){ TXEDIT = null; renderTx(); return; }
   if(d.txx){
@@ -1316,6 +1393,33 @@ $('#csvBtn').onclick = function(){
   var csv = rows.map(function(r){ return r.map(function(c){ c = String(c == null ? '' : c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(','); }).join('\n');
   var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], {type:'text/csv'})); a.download = 'stock-entries.csv'; document.body.appendChild(a); a.click(); a.remove();
 };
+$('#cleanBtn').onclick = function(){
+  var cut = Date.now() - 30 * 864e5, old = LEDGER.tx.filter(function(t){ return new Date(t.ts).getTime() < cut; });
+  var oldTrash = (LEDGER.trash || []).filter(function(t){ return new Date(t.ts).getTime() < cut; });
+  if(!old.length && !oldTrash.length){ flash('There are no entries older than 1 month.'); return; }
+  var wait = old.filter(function(t){ return t.type !== 'adj' && !t.void && !t.opening && t.billed == null; }).length;
+  if(!confirm('Delete ' + old.length + ' entries older than 1 month?\n\n- A spreadsheet backup downloads first.\n- Your stock numbers stay exactly the same (kept as Opening balance).\n' + (wait ? '- ' + wait + ' of them never got a Yes/No bill answer.\n' : '') + '\nContinue?')) return;
+  var before = {}; Object.keys(SM).forEach(function(k){ before[k] = SM[k].qty; });
+  var rows = [['ID', 'Date', 'Type', 'Product', 'Size', 'Flavour', 'Quantity', 'Expiry', 'Party', 'Entered by', 'Bill', 'Status']];
+  old.forEach(function(t){ rows.push([t.id, when(t.ts), t.type === 'adj' ? 'stock edit' : t.type, t.name, t.size, t.flavour, t.qty, t.expiry, t.party, t.staff, t.type === 'adj' ? '' : t.billed == null ? 'waiting' : t.billed ? 'made' : 'not made', t.void ? 'cancelled' : '']); });
+  var csv = rows.map(function(r){ return r.map(function(c){ c = String(c == null ? '' : c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(','); }).join('\n');
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], {type:'text/csv'})); a.download = 'old-stock-entries-backup-' + new Date().toISOString().slice(0, 10) + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+  var B = batchRun(old.filter(function(t){ return !t.void; })), last = {}, ob = [], n = 0, cutISO = new Date(cut).toISOString();
+  old.forEach(function(t){ last[t.key] = t; });
+  Object.keys(B).forEach(function(k){
+    var m = last[k] || {}, base = {ts:cutISO, key:k, upc:m.upc || '', staff:'Opening balance', party:'', name:m.name, brand:m.brand || '', size:m.size || '', flavour:m.flavour || '', opening:true, billed:true};
+    B[k].b.forEach(function(x){ if(x.q > 0) ob.push(Object.assign({id:'ob' + Date.now().toString(36) + (++n), type:'in', qty:x.q, expiry:x.exp || ''}, base)); });
+    if(B[k].def > 0) ob.push(Object.assign({id:'ob' + Date.now().toString(36) + (++n), type:'adj', qty:-B[k].def, reason:'Opening balance (shortfall)'}, base));
+  });
+  var oldTx = LEDGER.tx.slice(), oldTr = (LEDGER.trash || []).slice();
+  LEDGER.tx = LEDGER.tx.filter(function(t){ return new Date(t.ts).getTime() >= cut; }).concat(ob); LEDGER.trash = (LEDGER.trash || []).filter(function(t){ return new Date(t.ts).getTime() >= cut; });
+  computeStock();
+  var bad = Object.keys(before).some(function(k){ return !SM[k] || SM[k].qty !== before[k]; });
+  var undo = function(){ LEDGER.tx = oldTx; LEDGER.trash = oldTr; computeStock(); renderStockTab(); };
+  if(bad){ undo(); flash('Safety check failed: the stock numbers would have changed, so nothing was deleted.', true); return; }
+  $('#cleanBtn').disabled = true;
+  saveLedger('Delete entries older than 1 month').then(function(){ renderStockTab(); renderList(); flash(old.length + ' old entries deleted. Stock numbers are unchanged. The backup spreadsheet was downloaded.'); }, function(e){ undo(); flash(e.message, true); }).then(function(){ $('#cleanBtn').disabled = false; });
+};
 /* ----- Stock levels ----- */
 var EDITK = null;
 function renderLevels(){
@@ -1355,9 +1459,13 @@ $('#lvList').onclick = function(e){
   }
 };
 $('#lf').onchange = renderLevels; $('#lq').oninput = renderLevels;
+function syncInfoText(){
+  var ls = null; LEDGER.tx.forEach(function(t){ if(t.staff && t.staff !== 'Admin' && !t.opening && (!ls || String(t.ts) > String(ls.ts))) ls = t; });
+  $('#syncInfo').innerHTML = (lastSync ? 'Checked at ' + esc(lastSync.toLocaleTimeString()) + ' (every 30 seconds)' : '') + (ls ? ' · Last staff entry: ' + esc(ls.staff) + ', ' + esc(when(ls.ts)) : ' · No staff entry yet') + (BADN ? ' · <b style="color:#b3261e">⚠ ' + BADN + ' staff file(s) could not be read. Open the stock repository, folder tx, and check them.</b>' : '');
+}
 function renderStockTab(){
   stockUi(); if(!STOCK_ON) return;
-  renderTx(); renderLevels(); if(!$('#paneSm').hidden) renderSummary(); $('#syncInfo').textContent = lastSync ? 'Checked at ' + lastSync.toLocaleTimeString() : '';
+  renderTx(); renderLevels(); if(!$('#paneSm').hidden) renderSummary(); syncInfoText();
 }
 function subTab(w){ ['Tx', 'Sm', 'Lv', 'St'].forEach(function(k){ $('#pane' + k).hidden = k !== w; $('#sub' + k).className = k === w ? 'on' : ''; }); if(w === 'Lv') renderLevels(); if(w === 'Sm') renderSummary(); if(w === 'St') renderStaff(); }
 $('#subTx').onclick = function(){ subTab('Tx'); }; $('#subLv').onclick = function(){ subTab('Lv'); }; $('#subSm').onclick = function(){ subTab('Sm'); }; $('#subSt').onclick = function(){ subTab('St'); };
