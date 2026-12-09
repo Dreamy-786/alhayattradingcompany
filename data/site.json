@@ -1087,6 +1087,7 @@
       "brand": "BPI Sports",
       "category": "Omega-3",
       "subcategory": "Triple Strength Fish Oil",
+      "sku": "",
       "rating": 4.5,
       "featured": "yes",
       "description": "Support your daily health with BPI Sports Omega 3 Fish Oil Softgels, designed to provide essential fatty acids that your body needs but cannot produce on its own. Each softgel delivers a potent 2000mg of fish oil, including EPA (Eicosapentaenoic Acid) and DHA (Docosahexaenoic Acid), which are known to support heart, brain, and eye health. This formula is ideal for individuals looking to improve overall wellness, support cardiovascular function, and maintain cognitive performance. With just one softgel per day, it’s a simple and effective addition to your daily routine. Manufactured in a GMP-certified facility, this product ensures quality, purity, and safety in every serving.",
@@ -1100,7 +1101,8 @@
         {
           "vid": "0",
           "size": "60 Softgels",
-          "flavour": "",
+          "flavour": "Unflavored",
+          "servings": "60",
           "price": 599,
           "mrp": 1999,
           "stock": "yes",
