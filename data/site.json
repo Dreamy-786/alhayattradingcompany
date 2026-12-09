@@ -750,7 +750,7 @@
           "servings": "27",
           "price": 2899,
           "mrp": 5299,
-          "stock": "yes",
+          "stock": "no",
           "image": "images/p1794685755349793y.jpg"
         },
         {
@@ -810,7 +810,7 @@
           "servings": "27",
           "price": 2899,
           "mrp": 5299,
-          "stock": "yes",
+          "stock": "no",
           "image": "images/p1794686036553c8y2.jpg"
         },
         {
