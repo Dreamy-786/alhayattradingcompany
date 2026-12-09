@@ -5624,7 +5624,19 @@
       ]
     }
   ],
-  "posters": [],
+  "posters": [
+    {
+      "id": "po1796832895783",
+      "image": "images/post17968328892253eba.jpg",
+      "mobile": "images/post17968328923977s4w.jpg",
+      "alt": "Muscletech Clear Muscle, Liquid HMB",
+      "link": {
+        "type": "product",
+        "value": "86"
+      },
+      "enabled": true
+    }
+  ],
   "categories": [
     {
       "name": "Proteins",
