@@ -4217,8 +4217,8 @@
         {
           "vid": "0",
           "size": "",
-          "flavour": "",
-          "servings": "",
+          "flavour": "Unflavoured",
+          "servings": "80",
           "price": 1899,
           "mrp": 1899,
           "stock": "yes",
