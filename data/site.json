@@ -3634,7 +3634,7 @@
           "servings": "",
           "price": 1499,
           "mrp": 1499,
-          "stock": "no",
+          "stock": "yes",
           "image": ""
         }
       ],
