@@ -4023,8 +4023,8 @@
         {
           "vid": "0",
           "size": "",
-          "flavour": "",
-          "servings": "",
+          "flavour": "Unflavoured",
+          "servings": "100",
           "price": 1999,
           "mrp": 1999,
           "stock": "yes",
