@@ -1251,8 +1251,8 @@
         {
           "vid": "0",
           "size": "60 Capsules",
-          "flavour": "",
-          "servings": "",
+          "flavour": "Unflavoured",
+          "servings": "60",
           "price": 999,
           "mrp": 1699,
           "stock": "yes",
