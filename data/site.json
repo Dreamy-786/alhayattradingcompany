@@ -4230,7 +4230,7 @@
       "id": "85"
     },
     {
-      "name": "MuscleTech HMB Supplements 1000mg, Clear Muscle (42 Liquid Softgels)",
+      "name": "MuscleTech Clear Muscle HMB Supplements 1000mg, 42 Liquid Softgels",
       "brand": "Muscletech",
       "category": "Muscle Builder",
       "subcategory": "Muscle Recovery & Preservation",
@@ -4249,8 +4249,8 @@
         {
           "vid": "0",
           "size": "",
-          "flavour": "",
-          "servings": "",
+          "flavour": "Unflavoured",
+          "servings": "42",
           "price": 3599,
           "mrp": 4999,
           "stock": "yes",
