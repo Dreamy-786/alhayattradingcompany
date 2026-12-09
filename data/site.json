@@ -5249,6 +5249,36 @@
         }
       ],
       "id": "111"
+    },
+    {
+      "name": "Nutrex Research Lipo-6 Black Ultra Concentrate, Thermogenic Energizing Fat Burner Supplement",
+      "brand": "Nutrex Research",
+      "category": "Fat Burners",
+      "subcategory": "Thermogenic Fat Burners",
+      "sku": "",
+      "rating": 5,
+      "featured": "",
+      "description": "Lipo6 Black Ultra Concentrate is a powerful fat burner for men and women designed to target stubborn fat and help to rapidly destroy fat deposits. This potent fat loss supplement goes to work fast, increasing thermogenesis, burning fat for fuel and increasing energy while also containing key compounds that further work as a metabolism booster for weight loss. Ultimately, increasing the amount of calories your burn.",
+      "images": [
+        "images/p1796815815755matq.jpg",
+        "images/p1796815801905vwde.jpg",
+        "images/p1796815809370m5it.jpg",
+        "images/p1796815821723r780.jpg",
+        "images/p1796815832736e1ca.jpg"
+      ],
+      "variants": [
+        {
+          "vid": "0",
+          "size": "",
+          "flavour": "Unflavoured",
+          "servings": "60",
+          "price": 1499,
+          "mrp": 1499,
+          "stock": "yes",
+          "image": ""
+        }
+      ],
+      "id": "112"
     }
   ],
   "reviews": [
