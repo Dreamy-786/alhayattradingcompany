@@ -5279,6 +5279,34 @@
         }
       ],
       "id": "112"
+    },
+    {
+      "name": "Optimum Nutrition Amino Energy Powder, Anytime Energy Powder with BCAAs, Amino Acids",
+      "brand": "Optimum Nutrition",
+      "category": "Amino Acids & Hydrations",
+      "subcategory": "EAA",
+      "sku": "",
+      "rating": 5,
+      "featured": "",
+      "description": "Essential AMIN.O. ENERGY powder mix is a delicious, great-tasting way to add energy and amino acid support to your active lifestyle. Each serving provides 100 mg of caffeine from natural sources, including green tea and coffee bean, to support energy, along with 5 g of amino acids to support post-workout muscle recovery. With 0 g of sugar per serving, it’s an easy choice for active people looking for a refreshing boost before training, during physical activity, or throughout the day. With a variety of delicious fruit-inspired flavors and easy mixing, Essential AMIN.O. ENERGY makes it easy to enjoy your daily energy and amino acid routine. Simply mix with water, juice, or another beverage and enjoy a flavorful drink that fits seamlessly into workouts, sports, and other physical activities. Essential AMIN.O. ENERGY contains no aspartame and is banned-substance tested. It is intended for healthy adults and should be used as part of a balanced diet and exercise program. Because it contains caffeine, follow the recommended serving directions and caffeine warnings on the product label.",
+      "images": [
+        "images/p17968163722375cg6.jpg",
+        "images/p1796816377786i5n4.jpg",
+        "images/p1796816384068grae.jpg"
+      ],
+      "variants": [
+        {
+          "vid": "0",
+          "size": "648 Grams",
+          "flavour": "Watermelon",
+          "servings": "72",
+          "price": 5999,
+          "mrp": 5999,
+          "stock": "yes",
+          "image": "images/p17968163658117xk1.jpg"
+        }
+      ],
+      "id": "113"
     }
   ],
   "reviews": [
