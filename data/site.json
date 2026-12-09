@@ -640,8 +640,8 @@
         {
           "vid": "0",
           "size": "90 Tablets",
-          "flavour": "",
-          "servings": "",
+          "flavour": "Unflavoured",
+          "servings": "90",
           "price": 999,
           "mrp": 2099,
           "stock": "yes",
@@ -650,8 +650,8 @@
         {
           "vid": "1",
           "size": "90 Grams",
-          "flavour": "",
-          "servings": "",
+          "flavour": "Unflavoured",
+          "servings": "45",
           "price": 599,
           "mrp": 1099,
           "stock": "no",
