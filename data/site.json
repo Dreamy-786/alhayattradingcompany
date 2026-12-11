@@ -3913,7 +3913,7 @@
           "servings": "",
           "price": 16999,
           "mrp": 23999,
-          "stock": "yes",
+          "stock": "no",
           "image": "images/p1795104427730lzoa.jpg"
         },
         {
@@ -3983,7 +3983,7 @@
           "servings": "",
           "price": 16999,
           "mrp": 23999,
-          "stock": "yes",
+          "stock": "no",
           "image": ""
         }
       ],
