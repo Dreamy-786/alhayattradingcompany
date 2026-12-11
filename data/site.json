@@ -2295,6 +2295,7 @@
       "brand": "Labrada Nutrition",
       "category": "Weight Gainers",
       "subcategory": "Muscle Mass Gainer",
+      "sku": "",
       "rating": 3.8,
       "featured": "yes",
       "description": "Muscle Mass Gainer was created by Labrada as an all-in-one protein shake for “hard gainers,” those who find it hard, or next to impossible, to gain weight.It’s a high-calorie bodybuilding food with muscle-building protein, carbohydrate, creatine, and glutamine.Muscle Mass Gainer makes it easy for you to get lots of calories and the highest quality muscle-building protein for gaining weight fast, in one delicious shake. Muscle Mass Gainer contains no dextrose, sucrose, or corn syrup solids.",
@@ -2308,8 +2309,9 @@
       "variants": [
         {
           "vid": "0",
-          "size": "3 KG / 9 Servings",
+          "size": "3 KG",
           "flavour": "Chocolate",
+          "servings": "9",
           "price": 3199,
           "mrp": 4899,
           "stock": "yes",
@@ -2317,8 +2319,9 @@
         },
         {
           "vid": "1",
-          "size": "5 KG / 15 Servings",
+          "size": "5 KG",
           "flavour": "Chocolate",
+          "servings": "15",
           "price": 4899,
           "mrp": 7899,
           "stock": "yes",
