@@ -79,7 +79,7 @@ details ol{padding-left:18px;margin:8px 0}
 .txc-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:9px 12px;background:#fafbfd;border-bottom:1px solid var(--line);font-size:13.5px}
 .txc-h .tp{margin-left:auto;font-weight:800;font-size:15px}
 .txc-l{display:grid;grid-template-columns:1fr auto;gap:10px;padding:8px 12px;border-bottom:1px dashed var(--line);align-items:center}
-.txc-l .n b{font-size:15px}.txc-l .n span{display:block;color:var(--muted);font-size:13px}
+.txc-l .n b{font-size:15px}.tgs{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.tg{background:#eef1f7;border-radius:6px;padding:3px 9px;font-size:14px;font-weight:700}.tg i{font-style:normal;font-weight:500;color:var(--muted);margin-right:5px;font-size:12px}.adjn{margin-top:5px;font-size:14px;color:#27468f}.pty{background:#fff3cf;border:1px solid #e8cf80;border-radius:6px;padding:3px 10px;font-weight:800}
 .txc-l .q{font-size:20px;font-weight:800;min-width:56px;text-align:right}
 .txc-f{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:9px 12px}
 .txc-m{padding:8px 12px 12px;background:#f7f8fb;border-top:1px solid var(--line)}
@@ -291,6 +291,24 @@ details ol{padding-left:18px;margin:8px 0}
   </section>
 
   <section id="viewPosters" hidden>
+    <div class="card" id="aiPo">
+      <h2>Poster helper: make a poster with free AI</h2>
+      <p class="hint" style="margin-top:-6px"><b>Which AI?</b> Free AI image tools: <b>Ideogram</b> (best at writing text on posters), <b>Google Gemini</b> (image creation inside the Gemini app) and <b>Microsoft Designer</b>. Free limits change often, so check each one today. The best way: let the AI make the picture, then fix the exact words, price and logo in <b>Canva</b> (free). AI often spells words wrong.</p>
+      <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+        <div><label>Product or offer</label><input id="ai_prod" placeholder="e.g. Whey Protein 2 kg Chocolate"></div>
+        <div><label>Headline words (short)</label><input id="ai_head" placeholder="e.g. Fuel Your Gains"></div>
+        <div><label>Offer line (optional)</label><input id="ai_off" placeholder="e.g. Flat 20% off this week"></div>
+        <div><label>Brand name</label><input id="ai_brand" placeholder="Al Hayat Trading Company"></div>
+      </div>
+      <p style="margin:12px 0 6px"><button class="btn sm" id="aiNew">New idea (different design every time)</button> <span class="hint" id="aiIdea"></span></p>
+      <h3 style="margin-top:14px">Step 1. Phone poster (square 800 × 800 px)</h3>
+      <textarea id="aiMob" rows="12" readonly style="width:100%;font:13px/1.45 ui-monospace,monospace"></textarea>
+      <p><button class="btn alt sm" data-aicopy="aiMob">Copy phone prompt</button></p>
+      <h3 style="margin-top:14px">Step 2. Computer poster (wide 1600 × 500 px)</h3>
+      <p class="hint" style="margin-top:-4px">First finish the phone poster you like. Then, <b>in the same chat</b>, attach that phone poster picture and paste this.</p>
+      <textarea id="aiDesk" rows="12" readonly style="width:100%;font:13px/1.45 ui-monospace,monospace"></textarea>
+      <p><button class="btn alt sm" data-aicopy="aiDesk">Copy computer prompt</button></p>
+    </div>
     <div class="card">
       <h2>Posters</h2>
       <p class="hint" style="margin-top:-6px">These slide across the top of your homepage. Best size: wide image about 1600 by 500. Optional phone image: square about 800 by 800 (if every poster has one, phones show the square version). When no poster is added, the normal welcome banner shows.</p>
@@ -920,19 +938,27 @@ function initShelves(){
   cur.forEach(function(x){ if(!SHELF_DEFAULTS.some(function(d){ return d[0] === x.id; })) SH.push({id:x.id, title:x.title, type:x.type || 'auto', enabled:x.enabled !== false, products:(x.products || []).map(String)}); });
   renderShelves();
 }
-function prod(id){ return data.products.find(function(p){ return String(p.id) === String(id); }); }
+function prod(id){ return data.products.find(function(p){ return String(p.id) === String(id).split('~')[0]; }); }
+function entVar(e){ var k = String(e).indexOf('~'); if(k < 0) return null; var p = prod(e); return p ? variantsOf(p).find(function(v){ return String(v.vid) === String(e).slice(k + 1); }) || null : null; }
+function entOk(e){ var p = prod(e); if(!p) return false; return String(e).indexOf('~') < 0 || !!entVar(e); }
+function entLabel(e){ var v = entVar(e); return v ? [v.size, v.flavour].filter(Boolean).join(' · ') : 'All sizes and flavours'; }
+function entImg(e){ var p = prod(e), v = entVar(e); return (v && v.image) || imagesOf(p)[0] || ''; }
 function suggestFor(sh){
-  var N = 8, outq = {}, cut = Date.now() - 90 * 864e5, type = shelfType(sh);
-  LEDGER.tx.forEach(function(t){ if(t.type === 'out' && !t.void && new Date(t.ts).getTime() >= cut){ var id = String(t.key).split('~')[0]; outq[id] = (outq[id] || 0) + (Number(t.qty) || 0); } });
+  var N = 8, outq = {}, cut = Date.now() - 90 * 864e5, type = shelfType(sh), exempt = (type === 'new' || type === 'budget'), used = {};
+  LEDGER.tx.forEach(function(t){ if(t.type === 'out' && !t.void && new Date(t.ts).getTime() >= cut) outq[t.key] = (outq[t.key] || 0) + (Number(t.qty) || 0); });
+  if(!exempt) SH.forEach(function(o){ if(o === sh) return; var ot = shelfType(o); if(ot === 'new' || ot === 'budget') return; o.products.forEach(function(e){ if(String(e).indexOf('~') < 0){ var pp = prod(e); if(pp) variantsOf(pp).forEach(function(v){ used[pp.id + '~' + v.vid] = 1; }); } else used[e] = 1; }); });
   var words = String(sh.title || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(function(w){ return w.length > 2 && !/^(the|and|for|with|your|our|top|best|new|all|more|under|just|picks|pick|deals|offers|hot|most|loved|favourites|fresh|drops|star|smart|buys|today|try|something|power|fuel|next)$/.test(w); });
-  var ps = data.products.map(function(p){
-    var vs = variantsOf(p), ins = vs.filter(function(v){ return String(v.stock || 'yes').toLowerCase() !== 'no'; });
-    if(vs.length && !ins.length) return null;
-    var pool = ins.length ? ins : vs, price = Math.min.apply(null, pool.map(function(v){ return parseFloat(v.price) || 1e9; })), disc = Math.max.apply(null, pool.map(function(v){ var m = parseFloat(v.mrp) || 0, pr = parseFloat(v.price) || 0; return m > pr ? (m - pr) / m : 0; }));
-    var hay = (p.name + ' ' + (p.brand || '') + ' ' + (p.category || '') + ' ' + (p.subcategory || '')).toLowerCase(), hit = 0;
-    words.forEach(function(w){ if(hay.indexOf(w.replace(/s$/, '')) >= 0) hit++; });
-    return {id:String(p.id), n:Number(p.id) || 0, rating:parseFloat(p.rating) || 0, price:price, disc:disc, sold:outq[String(p.id)] || 0, img:imagesOf(p).length ? 1 : 0, hit:hit};
-  }).filter(Boolean);
+  var ps = [];
+  data.products.forEach(function(p){
+    variantsOf(p).forEach(function(v){
+      if(String(v.stock || 'yes').toLowerCase() === 'no') return;
+      var k = p.id + '~' + v.vid; if(used[k]) return;
+      var price = parseFloat(v.price) || 1e9, m = parseFloat(v.mrp) || 0, disc = m > price ? (m - price) / m : 0;
+      var hay = (p.name + ' ' + (p.brand || '') + ' ' + (p.category || '') + ' ' + (p.subcategory || '') + ' ' + (v.size || '') + ' ' + (v.flavour || '')).toLowerCase(), hit = 0;
+      words.forEach(function(w){ if(hay.indexOf(w.replace(/s$/, '')) >= 0) hit++; });
+      ps.push({k:k, pid:String(p.id), n:Number(p.id) || 0, rating:parseFloat(p.rating) || 0, price:price, disc:disc, sold:outq[k] || 0, img:(v.image || imagesOf(p).length) ? 1 : 0, vimg:v.image ? 1 : 0, hit:hit});
+    });
+  });
   function shuffle(a){ a = a.slice(); for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   var cmp = {
     'new':function(a, b){ return b.n - a.n; },
@@ -942,34 +968,33 @@ function suggestFor(sh){
     budget:function(a, b){ return a.price - b.price; },
     premium:function(a, b){ return b.price - a.price; }
   };
-  var out;
+  var pool;
   if(type === 'match'){
-    var m = ps.filter(function(x){ return x.hit > 0; }).sort(function(a, b){ return (b.hit - a.hit) || (b.img - a.img); });
-    out = m.length ? shuffle(m.slice(0, 16)) : shuffle(ps);
-  } else if(type === 'mix'){
-    out = shuffle(ps.filter(function(x){ return x.img; }).length >= N ? ps.filter(function(x){ return x.img; }) : ps);
+    var m = ps.filter(function(x){ return x.hit > 0; }).sort(function(a, b){ return (b.hit - a.hit) || (b.vimg - a.vimg); });
+    pool = shuffle((m.length ? m : ps).slice(0, 40));
+  } else if(type === 'mix'){ pool = shuffle(ps);
   } else {
     var f = cmp[type] || cmp.deals, ranked = ps.filter(function(x){ return type !== 'best' || x.sold > 0; }).sort(function(a, b){ return (b.img - a.img) || f(a, b); });
     if(type === 'best' && ranked.length < N) ranked = ranked.concat(ps.filter(function(x){ return !x.sold; }).sort(function(a, b){ return (b.img - a.img) || cmp.rated(a, b); }));
     if(type === 'deals') ranked = ranked.filter(function(x){ return x.disc > 0; }).concat(ranked.filter(function(x){ return !(x.disc > 0); }));
-    var top = ranked.slice(0, Math.max(N + 4, Math.ceil(N * 1.5)));
-    out = type === 'new' || type === 'best' ? top.slice(0, N + 2) : top;
-    out = shuffle(out).slice(0, N);
-    out.sort(function(a, b){ return ranked.indexOf(a) - ranked.indexOf(b); });
+    pool = shuffle(ranked.slice(0, type === 'new' ? 14 : Math.max(N * 3, 24)));
+    pool.sort(function(a, b){ return ranked.indexOf(a) - ranked.indexOf(b); });
   }
-  return out.slice(0, N).map(function(x){ return x.id; });
+  var out = [], per = {};
+  pool.forEach(function(x){ if(out.length >= N || (per[x.pid] || 0) >= 2) return; per[x.pid] = (per[x.pid] || 0) + 1; out.push(x.k); });
+  return out;
 }
 function renderShelves(){
   $('#shelfList').innerHTML = SH.map(function(s, si){
-    var sel = s.products.filter(function(id){ return prod(id); });
-    var opts = data.products.filter(function(p){ return sel.indexOf(String(p.id)) < 0; }).map(function(p){ return '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>'; }).join('');
+    var sel = s.products.filter(entOk);
+    var opts = ''; data.products.forEach(function(p){ var vs = variantsOf(p); opts += '<option value="' + esc(p.id) + '"' + (sel.indexOf(String(p.id)) >= 0 ? ' disabled' : '') + '>' + esc(p.name) + ' (all)</option>'; if(vs.length > 1) vs.forEach(function(v){ var k = p.id + '~' + v.vid; opts += '<option value="' + esc(k) + '"' + (sel.indexOf(k) >= 0 ? ' disabled' : '') + '>' + esc(p.name) + ' — ' + esc([v.size, v.flavour].filter(Boolean).join(' · ')) + '</option>'; }); });
     return '<div class="card sh" data-si="' + si + '"><div class="top"><div><label>Row title</label><input data-stitle="' + si + '" value="' + esc(s.title) + '"></div>' +
       '<label class="chk"><input type="checkbox" data-sen="' + si + '"' + (s.enabled ? ' checked' : '') + '> Show on website</label><button class="btn sm" data-ssug="' + si + '" title="Fills this row automatically with suggested products">Suggest products</button></div>' +
-      (sel.length ? sel.map(function(id, k){ var p = prod(id), im = imagesOf(p)[0];
-        return '<div class="sel">' + (im ? '<img src="' + esc(imgSrc(im)) + '" alt="">' : '<div class="ph" style="width:44px;height:44px"></div>') + '<div>' + esc(p.name) + '</div>' +
+      (sel.length ? sel.map(function(id, k){ var p = prod(id), im = entImg(id);
+        return '<div class="sel">' + (im ? '<img src="' + esc(imgSrc(im)) + '" alt="">' : '<div class="ph" style="width:44px;height:44px"></div>') + '<div>' + esc(p.name) + '<div class="hint">' + esc(entLabel(id)) + '</div></div>' +
           '<div class="acts"><button data-sup="' + si + ',' + k + '" aria-label="Move up">↑</button><button data-sdn="' + si + ',' + k + '" aria-label="Move down">↓</button><button data-srm="' + si + ',' + k + '" aria-label="Remove">✕</button></div></div>'; }).join('')
         : '<p class="hint">No products in this row yet.</p>') +
-      '<div class="addrow" style="margin-bottom:8px"><select data-stype="' + si + '" title="What kind of products this row shows">' + SHELF_TYPES.map(function(t){ return '<option value="' + t[0] + '"' + ((s.type || 'auto') === t[0] ? ' selected' : '') + '>Shows: ' + esc(t[1]) + '</option>'; }).join('') + '</select><select data-sidea="' + si + '"><option value="">Name ideas...</option>' + SHELF_IDEAS.map(function(t, k){ return '<option value="' + k + '">' + esc(t[0]) + '</option>'; }).join('') + '</select></div><div class="addrow"><select data-spick="' + si + '"><option value="">Add a product...</option>' + opts + '</select><button class="btn alt sm" data-sadd="' + si + '">Add</button></div></div>';
+      '<div class="addrow" style="margin-bottom:8px"><select data-stype="' + si + '" title="What kind of products this row shows">' + SHELF_TYPES.map(function(t){ return '<option value="' + t[0] + '"' + ((s.type || 'auto') === t[0] ? ' selected' : '') + '>Shows: ' + esc(t[1]) + '</option>'; }).join('') + '</select><select data-sidea="' + si + '"><option value="">Name ideas...</option>' + SHELF_IDEAS.map(function(t, k){ return '<option value="' + k + '">' + esc(t[0]) + '</option>'; }).join('') + '</select></div><div class="addrow"><select data-spick="' + si + '"><option value="">Add a product or one flavour/size...</option>' + opts + '</select><button class="btn alt sm" data-sadd="' + si + '">Add</button></div></div>';
   }).join('');
 }
 $('#shelfList').oninput = function(e){
@@ -989,14 +1014,14 @@ $('#shelfList').onclick = function(e){
     SH[+d.sadd].products.push(String(sel.value)); renderShelves(); return;
   }
   a = (d.sup || d.sdn || d.srm); if(a === undefined) return;
-  a = a.split(','); var s = SH[+a[0]], k = +a[1], arr = s.products.filter(function(id){ return prod(id); }); s.products = arr;
+  a = a.split(','); var s = SH[+a[0]], k = +a[1], arr = s.products.filter(entOk); s.products = arr;
   if(d.srm !== undefined) arr.splice(k, 1);
   else if(d.sup !== undefined && k > 0){ var t1 = arr[k]; arr[k] = arr[k - 1]; arr[k - 1] = t1; }
   else if(d.sdn !== undefined && k < arr.length - 1){ var t2 = arr[k]; arr[k] = arr[k + 1]; arr[k + 1] = t2; }
   renderShelves();
 };
 $('#saveShelves').onclick = function(){
-  data.shelves = SH.map(function(s){ return {id:s.id, title:(s.title || '').trim() || s.id, type:s.type || 'auto', enabled:s.enabled, products:s.products.filter(function(id){ return prod(id); })}; });
+  data.shelves = SH.map(function(s){ return {id:s.id, title:(s.title || '').trim() || s.id, type:s.type || 'auto', enabled:s.enabled, products:s.products.filter(entOk)}; });
   $('#saveShelves').disabled = true;
   saveData('Update home page rows').then(function(){ flash('Saved. Your website updates in 1 to 2 minutes.'); })
     .catch(function(er){ flash(er.message, true); }).then(function(){ $('#saveShelves').disabled = false; });
@@ -1285,11 +1310,13 @@ function dayLabel(ts){
 }
 function hhmm(ts){ var d = new Date(ts); return isNaN(d) ? '' : d.toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'}); }
 function lineHtml(t){
-  var q = Number(t.qty), det = [t.size, t.flavour].filter(Boolean).join(' · '), sub = [];
-  if(det) sub.push(det);
-  if(t.type === 'adj') sub.push('Count changed ' + (t.before != null ? t.before + ' → ' + t.after : (q > 0 ? 'added ' : 'removed ') + Math.abs(q)) + (t.reason ? ' · ' + t.reason : '') + (t.note ? ' · ' + t.note : ''));
-  if(t.expiry) sub.push('Expiry ' + t.expiry);
-  return '<div class="txc-l" style="' + (t.void ? 'opacity:.5;text-decoration:line-through' : '') + '"><div class="n"><b>' + esc(t.name || t.key) + '</b>' + (sub.length ? '<span>' + esc(sub.join(' · ')) + '</span>' : '') + '</div><div class="q">' + (t.type === 'adj' ? (q > 0 ? '+' : '') + q : '×' + q) + '</div></div>';
+  var q = Number(t.qty), tags = '';
+  if(t.size) tags += '<span class="tg"><i>Size</i>' + esc(t.size) + '</span>';
+  if(t.flavour) tags += '<span class="tg"><i>Flavour</i>' + esc(t.flavour) + '</span>';
+  if(t.expiry) tags += '<span class="tg"><i>Expiry</i>' + esc(t.expiry) + '</span>';
+  var extra = '';
+  if(t.type === 'adj') extra = '<div class="adjn">Count changed' + (t.before != null ? ' from <b>' + t.before + '</b> to <b>' + t.after + '</b>' : ': ' + (q > 0 ? 'added ' : 'removed ') + Math.abs(q)) + (t.reason ? ' (' + esc(t.reason) + ')' : '') + (t.note ? ' · ' + esc(t.note) : '') + '</div>';
+  return '<div class="txc-l" style="' + (t.void ? 'opacity:.5;text-decoration:line-through' : '') + '"><div class="n"><b>' + esc(t.name || t.key) + '</b><div class="tgs">' + tags + '</div>' + extra + '</div><div class="q">' + (t.type === 'adj' ? (q > 0 ? '+' : '') + q : '×' + q) + '</div></div>';
 }
 function renderTx(){
   var list = txFiltered(), entries = [], byG = {};
@@ -1304,7 +1331,7 @@ function renderTx(){
     var id = e.g || f.id, open = TXOPEN === id, opening = !!f.opening;
     var label = opening ? 'OPENING BALANCE' : f.type === 'in' ? 'STOCK IN' : f.type === 'out' ? 'STOCK OUT' : 'STOCK EDIT', cls = f.type === 'in' ? 'g' : f.type === 'out' ? 'r' : 'b';
     var allVoid = !live.length;
-    var head = '<div class="txc-h"><span class="chip ' + cls + '">' + label + '</span><b>' + esc(hhmm(f.ts)) + '</b><span>' + esc(f.staff || '-') + '</span>' + (f.party ? '<span class="hint">Party: ' + esc(f.party) + '</span>' : '') + (e.g ? '<span class="hint">Bill no. ' + esc(refNo(e.g)) + '</span>' : '') + (allVoid ? '<span class="chip r">CANCELLED</span>' : '') + '<span class="tp">' + (f.type === 'adj' ? '' : pcs + (pcs === 1 ? ' piece' : ' pieces') + (e.items.length > 1 ? ' · ' + e.items.length + ' products' : '')) + '</span></div>';
+    var head = '<div class="txc-h"><span class="chip ' + cls + '">' + label + '</span><b>' + esc(hhmm(f.ts)) + '</b><span>By: <b>' + esc(f.staff || '-') + '</b></span>' + (f.party ? '<span class="pty">Party: ' + esc(f.party) + '</span>' : '') + (e.g ? '<span class="hint">Bill no. ' + esc(refNo(e.g)) + '</span>' : '') + (allVoid ? '<span class="chip r">CANCELLED</span>' : '') + '<span class="tp">' + (f.type === 'adj' ? '' : pcs + (pcs === 1 ? ' piece' : ' pieces') + (e.items.length > 1 ? ' · ' + e.items.length + ' products' : '')) + '</span></div>';
     var lines = e.items.map(lineHtml).join('');
     var foot = '<div class="txc-f">';
     if(!opening && f.type !== 'adj' && live.length){
@@ -1544,6 +1571,38 @@ function orderBy(names, cfg){
   var idx = cfg.map(function(c){ return String(c.name).toLowerCase(); });
   return names.slice().sort(function(a, b){ var ia = idx.indexOf(a.toLowerCase()), ib = idx.indexOf(b.toLowerCase()); if(ia >= 0 && ib >= 0) return ia - ib; if(ia >= 0) return -1; if(ib >= 0) return 1; return a.localeCompare(b); });
 }
+
+/* ----- poster prompt helper ----- */
+var AI_DIR = ['bold sports-brand campaign: huge condensed typography cut by the product, hard diagonal light, grainy film texture','dark luxury studio: black glossy surface, a single rim light, floating powder dust and sparks of colour','neon gym at night: moody gym interior, neon tube light in one accent colour, light haze','explosive energy: the product bursting through a cloud of coloured powder and liquid splash, frozen mid-air','minimal premium: very clean off-white or soft grey studio, soft shadows, lots of empty space, one strong accent colour','street-poster collage: torn paper layers, halftone dots, tape, hand-drawn arrows, stickers','3D gradient world: product on a floating podium, glossy abstract 3D shapes, soft pastel-to-vivid gradient background','retro athletic: 90s sports poster, bold stripes, chunky outlined type, warm vintage colours','mountain sunrise: athlete silhouette at dawn, golden rim light, motivational cinematic mood','ingredient story: the product surrounded by its real ingredients (cocoa, banana, nuts, berries) flying around it','split-colour duel: the poster divided in two bold colours with the product in the centre, strong contrast','industrial iron: concrete wall, steel chains and plates, dramatic top light, sweat and grit'];
+var AI_PAL = ['black, charcoal and electric orange','deep navy, white and lime green','cream, espresso brown and gold','crimson red, black and white','violet, hot pink and cyan glow','forest green, off-white and brass','sunset orange, magenta and deep purple','ice blue, silver and black','yellow, black and white (high contrast)','teal, coral and sand'];
+var AI_CAM = ['low camera angle, product looks heroic','top-down flat lay','three-quarter angle with strong perspective','tight close-up with shallow depth of field','centred symmetric hero shot','dynamic tilted composition'];
+var AI_CUR = null;
+function aiPick(a){ return a[Math.floor(Math.random() * a.length)]; }
+function aiBuild(){
+  if(!AI_CUR) AI_CUR = {d:aiPick(AI_DIR), p:aiPick(AI_PAL), c:aiPick(AI_CAM), n:Math.floor(Math.random() * 90000 + 10000)};
+  var prod = $('#ai_prod').value.trim() || '[PRODUCT NAME]', head = $('#ai_head').value.trim() || '[HEADLINE, 2 to 4 words]', off = $('#ai_off').value.trim(), brand = $('#ai_brand').value.trim() || 'Al Hayat Trading Company', c = AI_CUR;
+  $('#aiIdea').textContent = 'Idea #' + c.n + ': ' + c.d.split(':')[0];
+  $('#aiMob').value =
+'Create a professional advertising poster for a sports-nutrition and gym shop.\n\n' +
+'FORMAT: square, 1:1, 800 x 800 pixels (generate at 1600 x 1600 pixels if possible). Leave a 40 px empty margin on all four sides. Keep every word and the product fully inside the margin.\n\n' +
+'PRODUCT: ' + prod + '. If I attach a photo of the product, use that exact packaging and do not change its label, logo or colours.\n\n' +
+'ART DIRECTION: ' + c.d + '.\nCOLOUR PALETTE: ' + c.p + '.\nCAMERA / COMPOSITION: ' + c.c + '. The product is the hero and fills about 45 to 55 percent of the poster height.\n\n' +
+'TEXT (write exactly these words, correctly spelled, nothing else):\n- Headline: "' + head + '" in very large bold condensed capital letters (about 12 percent of the poster height).\n' + (off ? '- Offer: "' + off + '" in a small badge or ribbon.\n' : '') + '- Small brand line at the bottom: "' + brand + '".\n\n' +
+'QUALITY: ultra sharp, premium commercial photography and graphic design, balanced lighting, realistic shadows, no extra random text, no watermark, no distorted letters, no extra products, no people unless the art direction needs them.\n\n' +
+'VARIATION SEED: ' + c.n + '. Make this design completely different from any earlier poster you made for me.';
+  $('#aiDesk').value =
+'Use the attached square poster as the MASTER. Create the matching WIDE version of the same poster.\n\n' +
+'FORMAT: wide banner, 16:5, 1600 x 500 pixels (generate 3200 x 1000 if possible). Keep a 30 px margin on all sides.\n\n' +
+'KEEP EXACTLY THE SAME: the product, its packaging, the colour palette (' + c.p + '), the art style, the fonts, the lighting, and all words: "' + head + '"' + (off ? ', "' + off + '"' : '') + ', "' + brand + '".\n\n' +
+'REBUILD THE LAYOUT (do not stretch, squash or crop the square poster): put the text block on the left 45 percent, left-aligned, headline on 1 or 2 lines; put the product on the right 40 percent at full height of the banner; use the middle for background art, light and ' + (c.d.split(':')[0]) + ' details that continue to the left and right edges. Make the background wider, not the product.\n\n' +
+'SAFE AREA: all text and the product must sit inside the central 1500 x 440 pixel area. Headline height about 22 percent of the banner height.\n\n' +
+'QUALITY: ultra sharp, professional, no extra text, no watermark, no distorted letters. Same mood as the master poster.';
+}
+['#ai_prod', '#ai_head', '#ai_off', '#ai_brand'].forEach(function(i){ $(i).addEventListener('input', aiBuild); });
+$('#aiNew').onclick = function(){ AI_CUR = null; aiBuild(); };
+$('#aiPo').addEventListener('click', function(e){ var b = e.target.closest('[data-aicopy]'); if(!b) return; var ta = $('#' + b.dataset.aicopy); ta.select(); var done = function(){ flash('Copied. Paste it into the AI.'); }; try{ navigator.clipboard.writeText(ta.value).then(done, function(){ document.execCommand('copy'); done(); }); }catch(er){ document.execCommand('copy'); done(); } });
+aiBuild();
+
 /* ----- posters ----- */
 function linkLabel(l){
   if(!l || !l.type || l.type === 'none') return 'Does nothing when tapped';
