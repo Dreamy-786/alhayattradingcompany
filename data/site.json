@@ -5387,6 +5387,50 @@
         }
       ],
       "id": "113"
+    },
+    {
+      "name": "Ghost",
+      "brand": "Ghost",
+      "category": "Energy",
+      "subcategory": "",
+      "sku": "",
+      "rating": "",
+      "featured": "",
+      "description": "",
+      "images": [],
+      "variants": [
+        {
+          "vid": "0",
+          "size": "",
+          "flavour": "Orange cream",
+          "servings": "",
+          "price": 1,
+          "mrp": 1,
+          "stock": "yes",
+          "image": ""
+        },
+        {
+          "vid": "1",
+          "size": "",
+          "flavour": "Spl",
+          "servings": "",
+          "price": 1,
+          "mrp": 1,
+          "stock": "yes",
+          "image": ""
+        },
+        {
+          "vid": "2",
+          "size": "",
+          "flavour": "Sw",
+          "servings": "",
+          "price": 1,
+          "mrp": 1,
+          "stock": "yes",
+          "image": ""
+        }
+      ],
+      "id": "114"
     }
   ],
   "reviews": [
