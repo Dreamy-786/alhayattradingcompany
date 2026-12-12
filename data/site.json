@@ -3311,7 +3311,7 @@
           "servings": "100",
           "price": 799,
           "mrp": 2999,
-          "stock": "yes",
+          "stock": "no",
           "image": "images/p1795013331674jz1j.jpg"
         }
       ],
@@ -4094,7 +4094,7 @@
           "servings": "100",
           "price": 1999,
           "mrp": 1999,
-          "stock": "yes",
+          "stock": "no",
           "image": ""
         }
       ],
