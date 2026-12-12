@@ -371,6 +371,32 @@ footer.site a:hover{color:var(--accent)}
 .menu ul{list-style:none;margin:0;padding:0 0 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 28px}
 .menu a{display:block;padding:13px 4px;font-family:var(--font-display);font-size:28px;line-height:1.1;text-transform:uppercase;font-weight:800;border-bottom:1px solid #1f2027;text-decoration:none;color:#fff}
 .menu a:hover{color:var(--accent)}
+/* flavour lab: the tub */
+.tub{position:relative;background:radial-gradient(1200px 600px at 70% 40%,color-mix(in srgb,var(--tc) 38%,#0b0c10),#0b0c10 70%);color:#fff;overflow:hidden;transition:background .8s;padding:80px 0 90px;--tc:#5a2e1c;--pc:#c79a74}
+.tubg{display:grid;grid-template-columns:1fr 1.05fr;gap:20px;align-items:center;position:relative;z-index:2}
+.tub .eyebrow{color:var(--accent)}
+.tub h2{font-size:clamp(44px,6.4vw,92px);line-height:.92;text-transform:uppercase;margin:6px 0 14px}
+.tub h2 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--accent)}
+.tub p.lead{color:#b9bfce;max-width:460px;margin:0 0 20px}
+.tchips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.tchips button{display:flex;align-items:center;gap:9px;padding:10px 16px 10px 10px;border-radius:99px;border:1.5px solid #ffffff33;background:#ffffff0d;color:#fff;font:600 14px var(--font-body);cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
+.tchips button i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 -4px 6px #0006,0 0 0 2px #fff3}
+.tchips button:hover{transform:translateY(-2px)}.tchips button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+.tprice{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.tprice b{font:800 34px var(--font-display)}.tprice small{display:block;color:#b9bfce;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+.tstage{position:relative;height:min(560px,72vw);min-height:380px;padding-bottom:26px;display:grid;place-items:center;perspective:1000px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tword{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(90px,17vw,250px)/1 var(--font-display);text-transform:uppercase;color:#ffffff12;white-space:nowrap;pointer-events:none;letter-spacing:.02em;overflow:hidden;transition:opacity .3s}
+#tubCv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#tubSvg{height:92%;width:auto;max-width:92%;position:relative;z-index:2;transform-style:preserve-3d;transition:transform .15s;filter:drop-shadow(0 40px 40px #0009);overflow:visible}
+#tubSvg .tcol{fill:var(--tc);transition:fill .7s}
+#tubLid{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1s cubic-bezier(.3,1.45,.5,1)}
+.tub.open #tubLid{transform:translate(64px,-84px) rotate(24deg)}
+#tubScoop{transform-box:fill-box;transform-origin:50% 100%;opacity:0;transform:translate(-30px,60px) rotate(-30deg);transition:all .9s .25s cubic-bezier(.3,1.45,.5,1)}
+.tub.open #tubScoop{opacity:1;transform:translate(0,0) rotate(0);animation:scoopf 3.4s 1.2s ease-in-out infinite}
+@keyframes scoopf{50%{transform:translate(6px,-12px) rotate(5deg)}}
+#tubSvg .pw{fill:var(--pc);transition:fill .7s}
+.thint{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);z-index:4;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#ffffff99;white-space:nowrap;pointer-events:none}
+@media(max-width:800px){.tubg{grid-template-columns:1fr}.tstage{order:-1;height:400px}.tub{padding:46px 0 40px}}
+@media(prefers-reduced-motion:reduce){#tubLid,#tubScoop{transition:none!important;animation:none!important}}
 /* posters */
 .posters{padding-top:14px}
 .pwrap{position:relative}
@@ -469,6 +495,42 @@ footer.site a:hover{color:var(--accent)}
   <div class="wrap">
     <div class="sec-head"><div><span class="eyebrow">Browse</span><h2 id="h-categories">Shop by category</h2></div></div>
     <div class="rcats" id="rcats"></div>
+  </div>
+</section>
+
+<section class="tub" id="tubLab" hidden aria-label="Flavour lab">
+  <div class="wrap tubg">
+    <div>
+      <span class="eyebrow">Flavour Lab</span>
+      <h2>Pick a flavour.<br><em>Pop the lid.</em></h2>
+      <p class="lead">Tap a flavour and watch the tub change. Tap the tub to open it, then move your finger or mouse through the powder.</p>
+      <div class="tchips" id="tubChips"></div>
+      <div class="tprice"><div><small id="tubSmall">Flavour</small><b id="tubFrom"></b></div><button class="btn" id="tubGo" type="button">Shop this flavour</button></div>
+    </div>
+    <div class="tstage" id="tubStage" role="button" tabindex="0" aria-label="Open or close the tub">
+      <div class="tword" id="tubWord"></div>
+      <svg id="tubSvg" viewBox="0 0 300 400" aria-hidden="true">
+        <defs>
+          <linearGradient id="tsh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".22" stop-color="#000" stop-opacity=".05"/><stop offset=".42" stop-color="#fff" stop-opacity=".28"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
+          <radialGradient id="tmouth" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+        </defs>
+        <ellipse cx="150" cy="378" rx="118" ry="14" fill="#000" opacity=".45"/>
+        <path class="tcol" d="M52 122 L248 122 L240 352 C240 378 60 378 60 352 Z"/>
+        <path d="M52 122 L248 122 L240 352 C240 378 60 378 60 352 Z" fill="url(#tsh)"/>
+        <ellipse cx="150" cy="122" rx="98" ry="16" fill="#101218"/>
+        <ellipse cx="150" cy="122" rx="86" ry="11" class="pw"/><ellipse cx="150" cy="122" rx="86" ry="11" fill="url(#tmouth)"/>
+        <rect x="70" y="176" width="160" height="126" rx="12" fill="#fff" opacity=".96"/>
+        <rect x="70" y="176" width="160" height="24" rx="12" fill="#14161c"/><rect x="70" y="190" width="160" height="10" fill="#14161c"/>
+        <text id="tubBrand" x="150" y="192" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="13" letter-spacing="1.5" fill="#fff"></text>
+        <text id="tubFl" x="150" y="248" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="42" class="tcol" style="fill:var(--tc)"></text>
+        <text x="150" y="274" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="10" letter-spacing="3" fill="#555">PREMIUM NUTRITION</text>
+        <rect x="100" y="284" width="100" height="3" rx="1.5" class="tcol"/>
+        <g id="tubScoop"><rect x="226" y="40" width="10" height="92" rx="5" fill="#e9ebf0" transform="rotate(18 231 86)"/><path d="M190 128 h56 a28 22 0 0 1 -56 0z" fill="#e9ebf0" transform="rotate(18 218 130)"/><ellipse cx="218" cy="127" rx="26" ry="6" class="pw" transform="rotate(18 218 127)"/></g>
+        <g id="tubLid"><rect x="50" y="86" width="200" height="34" rx="6" fill="#1a1c24"/><rect x="50" y="86" width="200" height="34" rx="6" fill="url(#tsh)"/><ellipse cx="150" cy="86" rx="100" ry="15" fill="#23252e"/><ellipse cx="150" cy="86" rx="84" ry="10" fill="#2c2f3a"/><rect x="62" y="104" width="176" height="3" fill="#fff" opacity=".12"/></g>
+      </svg>
+      <canvas id="tubCv"></canvas>
+      <div class="thint" id="tubHint">Tap the tub</div>
+    </div>
   </div>
 </section>
 
@@ -738,14 +800,22 @@ function placeholder(p){
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 }
 const imgTag = (p, src, alt, eager) => `<img src="${esc(src)}" alt="${esc(alt)}" ${eager ? "" : 'loading="lazy"'} onerror="this.onerror=null;this.src='${placeholder(p).replace(/'/g, "%27")}'">`;
-const mainImg = p => p.images[0] || p.cheapest.img || placeholder(p);
+const mainImg = p => p._vimg || p.images[0] || p.cheapest.img || placeholder(p);
+/* a shelf entry is "id" (whole product) or "id~vid" (one variant with its own picture) */
+function shelfEntry(e){
+  e = String(e); const k = e.indexOf("~"), id = k < 0 ? e : e.slice(0, k), p = products.find(x => x.id === id); if(!p) return null;
+  if(k < 0) return p;
+  const v = p.variants.find(x => x.vid === e.slice(k + 1)); if(!v) return null;
+  return Object.assign({}, p, {variants:[v], sizes:v.size ? [v.size] : [], flavours:v.flavour ? [v.flavour] : [], cheapest:v, minPrice:v.price, maxPrice:v.price, allOut:!v.inStock, _vimg:v.img || "", _vid:v.vid});
+}
+const shelfItems = sh => (sh ? (sh.products || []) : []).map(shelfEntry).filter(p => p && !p.allOut);
 
 function visible(){
   const q = state.q.trim().toLowerCase();
   let list;
   if(state.shelf){
     const sh = shelfById(state.shelf);
-    list = (sh ? sh.products : []).map(id => products.find(p => p.id === String(id))).filter(Boolean);
+    list = shelfItems(sh);
   } else {
     list = products.filter(p => (state.cat === "All" || p.category === state.cat) &&
       (state.sub === "All" || (state.sub === "__other" ? !p.subcategory : p.subcategory === state.sub)));
@@ -767,11 +837,11 @@ function cardHTML(p){
     : multi ? `<button class="add" data-open="${esc(p.id)}">Choose options</button>`
     : `<button class="add" data-add="${esc(p.id + "~" + c.vid)}">Add to cart</button>`;
   return `<article class="card">
-    <button class="img" data-open="${esc(p.id)}" aria-label="View ${esc(p.name)}">${imgTag(p, mainImg(p), p.name)}
+    <button class="img" data-open="${esc(p.id)}"${p._vid ? ` data-vid="${esc(p._vid)}"` : ""} aria-label="View ${esc(p.name)}">${imgTag(p, mainImg(p), p.name)}
       ${p.allOut ? '<span class="badge out">Sold out</span>' : d ? `<span class="badge">${d}% off</span>` : ""}</button>
     <div class="body">
       <span class="brand-tag">${esc(p.brand) || "&nbsp;"}</span>
-      <h3 data-open="${esc(p.id)}">${esc(p.name)}</h3>
+      <h3 data-open="${esc(p.id)}"${p._vid ? ` data-vid="${esc(p._vid)}"` : ""}>${esc(p.name)}</h3>
       <span class="meta">${esc(multi ? bits.join(" · ") : single) || "&nbsp;"}</span>
       ${p.rating ? `<span class="rating">★ ${p.rating.toFixed(1)}</span>` : ""}
       <div class="price-row"><span class="price">${multi ? "<small>From</small>" : ""}${money(c.price)}</span>${c.mrp > c.price ? `<span class="mrp">${money(c.mrp)}</span>` : ""}</div>
@@ -845,7 +915,7 @@ function shelfList(){
 }
 const shelfById = id => shelfList().find(s => s.id === id);
 function renderShelves(){
-  const rows = shelfList().map(s => ({s, items: (s.products || []).map(id => products.find(p => p.id === String(id))).filter(Boolean)})).filter(r => r.items.length);
+  const rows = shelfList().map(s => ({s, items: shelfItems(s)})).filter(r => r.items.length);
   $("#offers").hidden = !rows.length;
   $("#shelves").innerHTML = rows.map(({s, items}) => `<div class="shelf" id="shelf-${esc(s.id)}">
     <div class="shelf-head"><h3>${esc(s.title)}</h3><a href="#shelf/${esc(s.id)}" data-shelf="${esc(s.id)}">See all →</a></div>
@@ -941,9 +1011,9 @@ function shareList(mode){
 /* ================= product detail with variants ================= */
 let D = null;
 function curVariant(){ return D.p.variants.find(v => v.size === D.size && v.flavour === D.flav) || D.p.variants[0]; }
-function openDetail(id, fromRoute){
+function openDetail(id, fromRoute, vid){
   const p = products.find(x => x.id === id); if(!p) return;
-  const v0 = p.variants.find(v => v.inStock) || p.variants[0];
+  const v0 = (vid != null && p.variants.find(v => v.vid === vid)) || p.variants.find(v => v.inStock) || p.variants[0];
   D = {p, size: v0.size, flav: v0.flavour, img: 0, shown: []};
   renderDetail();
   if(!$("#detail").open) $("#detail").showModal();
@@ -1386,6 +1456,74 @@ function linkHref(l){
   return l.type === "category" ? "#category/" + enc(v) : l.type === "brand" ? "#brand/" + enc(v) : l.type === "product" ? "#product-" + enc(v) :
     l.type === "shelf" ? "#shelf/" + enc(v) : l.type === "url" && /^https?:\/\//i.test(v) ? v : "";
 }
+
+/* ---------- flavour lab (animated tub) ---------- */
+const TUBCOL = [[/choc|cocoa|brownie|mocha/,"#5a2e1c","#a2714c"],[/vanilla|cream|milk/,"#d9ab4a","#fff1cf"],[/strawb|raspb|cherry|rose/,"#d93a5c","#ffc2cf"],[/mango|apricot|peach/,"#f59a12","#ffd988"],[/banana|lemon|pine/,"#e3bd1c","#fff0a0"],[/coffee|latte|caramel|toffee/,"#7a4a26","#d9a66d"],[/cookie|oreo|biscuit/,"#2e4a9a","#d7dcf0"],[/mint|pista|matcha|apple|lime/,"#13967a","#bff3e4"],[/orange|tang|papaya/,"#f26a14","#ffc79a"],[/berry|blue|grape|jamun/,"#5a45c4","#d3caff"],[/peanut|nut|butter|almond/,"#b3742b","#f2d3a0"],[/unflav|plain|natural/,"#6f7a90","#e8ecf4"]];
+const TUBDEF = ["#c4492a","#1f6f5c","#3a4ec2","#b8398a","#8a6a1b"];
+let TUB = {flavs:[], cur:0, open:false, parts:[], raf:0, mx:-999, my:-999, vis:false, inited:false};
+function tubColors(f, i){ const k = f.toLowerCase(); for(const r of TUBCOL) if(r[0].test(k)) return [r[1], r[2]]; return [TUBDEF[i % TUBDEF.length], "#f1ede6"]; }
+function renderTub(){
+  const cnt = {};
+  products.forEach(p => p.variants.forEach(v => { if(v.flavour && v.inStock){ const k = v.flavour.trim(); (cnt[k] = cnt[k] || {n:0, min:1e12, items:0}); cnt[k].n++; cnt[k].min = Math.min(cnt[k].min, v.price); } }));
+  const fl = Object.keys(cnt).sort((a, b) => cnt[b].n - cnt[a].n).slice(0, 6);
+  if(fl.length < 2){ $("#tubLab").hidden = true; return; }
+  TUB.flavs = fl.map((f, i) => ({name:f, c:tubColors(f, i), min:cnt[f].min, n:cnt[f].n}));
+  TUB.cur = Math.min(TUB.cur, fl.length - 1);
+  $("#tubLab").hidden = false;
+  $("#tubChips").innerHTML = TUB.flavs.map((f, i) => `<button type="button" data-tf="${i}" aria-pressed="${i === TUB.cur}"><i style="background:${f.c[0]}"></i>${esc(f.name)}</button>`).join("");
+  $("#tubBrand").textContent = String((DATA.settings && DATA.settings.firmName) || "AL HAYAT").toUpperCase().replace(/\s+(TRADING|COMPANY|CO\.?|PVT|LTD).*$/, "").slice(0, 16);
+  tubApply(false);
+  if(!TUB.inited){ TUB.inited = true; tubInit(); }
+}
+function tubApply(burst){
+  const f = TUB.flavs[TUB.cur], L = $("#tubLab"); if(!f) return;
+  L.style.setProperty("--tc", f.c[0]); L.style.setProperty("--pc", f.c[1]);
+  const nm = f.name.length > 11 ? f.name.slice(0, 11) : f.name;
+  $("#tubFl").textContent = nm.toUpperCase(); $("#tubFl").setAttribute("font-size", nm.length > 8 ? 30 : nm.length > 6 ? 36 : 42);
+  $("#tubWord").textContent = f.name.toUpperCase();
+  $("#tubSmall").textContent = f.n + (f.n === 1 ? " option" : " options") + " from";
+  $("#tubFrom").textContent = money(f.min);
+  $("#tubGo").textContent = "Shop " + f.name;
+  document.querySelectorAll("#tubChips button").forEach((b, i) => b.setAttribute("aria-pressed", i === TUB.cur));
+  if(burst) tubBurst(70);
+}
+function tubMouth(){
+  const st = $("#tubStage").getBoundingClientRect(), sv = $("#tubSvg").getBoundingClientRect(), k = sv.height / 400;
+  return {x: sv.left - st.left + 150 * k, y: sv.top - st.top + 118 * k, k};
+}
+function tubBurst(n){ const m = tubMouth(), c = TUB.flavs[TUB.cur].c[1]; for(let i = 0; i < n; i++) TUB.parts.push({x:m.x + (Math.random() - .5) * 120 * m.k, y:m.y, vx:(Math.random() - .5) * 5, vy:-3 - Math.random() * 7, r:1.4 + Math.random() * 3, life:90 + Math.random() * 90, c}); }
+function tubSetOpen(o){ TUB.open = o; $("#tubLab").classList.toggle("open", o); $("#tubHint").textContent = o ? "Move through the powder" : "Tap the tub"; if(o) setTimeout(() => tubBurst(90), 350); }
+function tubInit(){
+  const L = $("#tubLab"), st = $("#tubStage"), cv = $("#tubCv"), cx = cv.getContext("2d"), svg = $("#tubSvg");
+  const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function size(){ const r = st.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = r.width * d; cv.height = r.height * d; cx.setTransform(d, 0, 0, d, 0, 0); }
+  size(); addEventListener("resize", size);
+  $("#tubChips").addEventListener("click", e => { const b = e.target.closest("[data-tf]"); if(!b) return; TUB.cur = +b.dataset.tf; tubApply(true); if(!TUB.open) tubSetOpen(true); });
+  $("#tubGo").addEventListener("click", () => { const f = TUB.flavs[TUB.cur]; setView({reset:true}); state.q = f.name; $("#q").value = f.name; renderGrid(); $("#shop").scrollIntoView({behavior:"smooth"}); });
+  st.addEventListener("click", () => tubSetOpen(!TUB.open));
+  st.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); tubSetOpen(!TUB.open); } });
+  function pt(e){ const r = st.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; TUB.mx = t.clientX - r.left; TUB.my = t.clientY - r.top; if(!e.touches){ const x = TUB.mx / r.width - .5, y = TUB.my / r.height - .5; svg.style.transform = `rotateY(${x * 22}deg) rotateX(${-y * 14}deg)`; } }
+  st.addEventListener("mousemove", pt); st.addEventListener("touchmove", pt, {passive:true}); st.addEventListener("touchstart", pt, {passive:true});
+  st.addEventListener("mouseleave", () => { TUB.mx = TUB.my = -999; svg.style.transform = ""; }); st.addEventListener("touchend", () => { TUB.mx = TUB.my = -999; });
+  let auto = false;
+  new IntersectionObserver(es => { TUB.vis = es[0].isIntersecting; if(TUB.vis){ if(!auto){ auto = true; setTimeout(() => tubSetOpen(true), 600); } loop(); } }, {threshold:.35}).observe(L);
+  function loop(){
+    cancelAnimationFrame(TUB.raf); if(!TUB.vis) return;
+    const w = cv.clientWidth, h = cv.clientHeight; cx.clearRect(0, 0, w, h);
+    if(TUB.open && !reduce){ const m = tubMouth(), c = TUB.flavs[TUB.cur].c[1]; for(let i = 0; i < 2; i++) TUB.parts.push({x:m.x + (Math.random() - .5) * 110 * m.k, y:m.y, vx:(Math.random() - .5) * 1.6, vy:-1.2 - Math.random() * 3.2, r:1 + Math.random() * 2.4, life:120 + Math.random() * 90, c}); }
+    if(TUB.parts.length > 900) TUB.parts.splice(0, TUB.parts.length - 900);
+    for(let i = TUB.parts.length - 1; i >= 0; i--){
+      const p = TUB.parts[i]; p.vy += .07; p.vx *= .995;
+      const dx = p.x - TUB.mx, dy = p.y - TUB.my, d2 = dx * dx + dy * dy;
+      if(d2 < 14400){ const d = Math.sqrt(d2) || 1, f = (120 - d) / 120 * 2.2; p.vx += dx / d * f; p.vy += dy / d * f; }
+      p.x += p.vx; p.y += p.vy; p.life--;
+      if(p.life <= 0 || p.y > h + 10 || p.x < -10 || p.x > w + 10){ TUB.parts.splice(i, 1); continue; }
+      cx.globalAlpha = Math.min(1, p.life / 50) * .9; cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill();
+    }
+    cx.globalAlpha = 1; TUB.raf = requestAnimationFrame(loop);
+  }
+}
+
 let posterTimer;
 function renderPosters(){
   clearInterval(posterTimer);
@@ -1453,7 +1591,7 @@ document.addEventListener("click", e => {
   else if(d.shelf !== undefined){ e.preventDefault(); setView({shelf: d.shelf, reset: true}, true); }
   else if(d.back !== undefined) setView({}, false);
   else if(d.sh !== undefined){ const st = t.parentElement.querySelector(".strip"); st.scrollBy({left: +d.sh * st.clientWidth * 0.85, behavior: "smooth"}); }
-  else if(d.open !== undefined) openDetail(d.open);
+  else if(d.open !== undefined) openDetail(d.open, false, d.vid);
   else if(d.add !== undefined) addToCart(d.add);
   else if(d.inc !== undefined) changeQty(d.inc, 1);
   else if(d.dec !== undefined) changeQty(d.dec, -1);
@@ -1502,7 +1640,7 @@ $("#p_goal").addEventListener("input", () => { autoGoal = false; renderProtein()
     products = (DATA.products || []).map(normProduct).filter(Boolean).filter(p => !p.allOut);  // sold-out products are not shown
     canonicalize(products);
   }catch(e){ console.warn("Could not load data/site.json", e); loadFailed = true; }
-  applyConfig(); applySections(); renderPosters(); renderRoundCats(); renderShelves(); renderBrandCards(); renderIngredients(); renderCats(); renderGrid(); renderCart(); renderCerts(); buildMenu(); loadReviews();
+  applyConfig(); applySections(); renderPosters(); renderRoundCats(); renderShelves(); renderTub(); renderBrandCards(); renderIngredients(); renderCats(); renderGrid(); renderCart(); renderCerts(); buildMenu(); loadReviews();
   route();
 })();
 </script>
