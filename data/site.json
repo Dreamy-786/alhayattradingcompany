@@ -4847,7 +4847,7 @@
           "servings": "12",
           "price": 3999,
           "mrp": 4000,
-          "stock": "yes",
+          "stock": "no",
           "image": "images/p1795973170200yehg.jpg"
         }
       ],
