@@ -5391,45 +5391,51 @@
       "id": "113"
     },
     {
-      "name": "Ghost",
+      "name": "GHOST Sugar-Free Energy Drink Packets, Pre-Workout Energy Drink Mix Packet",
       "brand": "Ghost",
-      "category": "Energy",
-      "subcategory": "",
+      "category": "Pre-Workout",
+      "subcategory": "Energy Drinks & Energy Mixes",
       "sku": "",
-      "rating": "",
-      "featured": "",
-      "description": "",
-      "images": [],
+      "rating": 5,
+      "featured": "yes",
+      "description": "Energy Anywhere, Anytime GHOST Energy Sticks deliver the premium energy formula you love from GHOST's ready-to-drink cans—without the carbonation. Available in multiple authentic flavors including Warheads Sour Watermelon, Orange Cream, Sour Pink Lemonade, Sour Berry, and Classic Welch's Grape, each box contains 24 convenient on-the-go sticks perfect for your gym bag, backpack, office, or travel. Simply mix one stick with 16–20 ounces of cold water for smooth, sustained energy whenever you need it. Legendary Energy & Sustained Focus Each stick packs 200mg of natural caffeine from premium coffee beans, scientifically formulated to deliver smooth, feel-good energy with minimal jitters and no crash. Combined with a powerful nootropic complex featuring Carnipure L-Carnitine (1000mg), Alpha-GPC (150mg), NeuroFactor (100mg), and AstraGin (25mg), this formula sharpens mental clarity and physical performance—whether you're powering through a morning workout, tackling your workday, or pushing through an endurance event. Clean Label, Total Transparency GHOST believes in complete transparency. Every ingredient is fully disclosed with zero proprietary blends—you know exactly what you're getting in each stick. Formulated with zero sugars, zero artificial colors, and packed with essential B vitamins (niacinamide, pyridoxal-5-phosphate, and methylcobalamin) plus adaptogenic ingredients like Astragalus and Panax notoginseng. All GHOST Energy Sticks are vegan-friendly, gluten-free, and soy-free, making them suitable for diverse dietary needs. Superior Mixability & Authentic Flavor Customers consistently praise the easy mixability with minimal clumping and authentic taste that rivals the canned version. Choose from bold, tangy Warheads Sour flavors, creamy Orange Cream, refreshing Pink Lemonade, fruity Sour Berry, or classic Welch's Grape—each delivering premium taste satisfaction without the bloating, gas, or digestive discomfort from carbonation. Better Value, Maximum Convenience At a lower cost per serving than canned alternatives, GHOST Energy Sticks offer premium performance without breaking the bank. Perfect for fitness enthusiasts, athletes, busy professionals, and anyone seeking a portable, effective energy boost that doesn't compromise on quality or transparency. The GHOST Movement: Be Seen GHOST is more than an energy brand—it's an active lifestyle movement. The name and mantra \"Be Seen\" reflect the brand's mission to empower you to make an impact both within and beyond the gym. Join the community of people who refuse to blend in and are ready to be heard.",
+      "images": [
+        "images/p1797251071420p8tp.jpg",
+        "images/p1797251080065nr8l.jpg",
+        "images/p1797251088468s7wu.jpg",
+        "images/p1797251098097g022.jpg",
+        "images/p1797251112367upp9.jpg"
+      ],
       "variants": [
         {
           "vid": "0",
-          "size": "",
+          "size": "24 Stick Pack",
           "flavour": "Orange cream",
-          "servings": "",
-          "price": 1,
-          "mrp": 1,
+          "servings": "24",
+          "price": 4299,
+          "mrp": 5999,
           "stock": "yes",
-          "image": ""
+          "image": "images/p17972509783435cry.jpg"
         },
         {
           "vid": "1",
-          "size": "",
-          "flavour": "Spl",
-          "servings": "",
-          "price": 1,
-          "mrp": 1,
+          "size": "24 Stick Pack",
+          "flavour": "Sour Pink Lemonade",
+          "servings": "24",
+          "price": 4299,
+          "mrp": 5999,
           "stock": "yes",
-          "image": ""
+          "image": "images/p1797251044819jler.jpg"
         },
         {
           "vid": "2",
-          "size": "",
-          "flavour": "Sw",
-          "servings": "",
-          "price": 1,
-          "mrp": 1,
+          "size": "24 Stick Pack",
+          "flavour": "Warheads Sour Watermelon",
+          "servings": "24",
+          "price": 4299,
+          "mrp": 5999,
           "stock": "yes",
-          "image": ""
+          "image": "images/p1797251059247xmx5.jpg"
         }
       ],
       "id": "114"
