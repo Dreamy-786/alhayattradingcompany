@@ -5461,6 +5461,56 @@
         }
       ],
       "id": "115"
+    },
+    {
+      "name": "Xtend EAA + BCAA Powder with 10g EAAs, Supports muscle recovery, hydration and performance",
+      "brand": "XTEND",
+      "category": "Amino Acids & Hydrations",
+      "subcategory": "EAA",
+      "sku": "",
+      "rating": 5,
+      "featured": "yes",
+      "description": "Build and Preserve Lean Mass with XTEND Essential Amino Acids supplement powder. Enhance athletic recovery with XTEND EAAs – crafted with all 9 essential amino acids for a complete protein source, XTEND EAAS are a simple way to get a full suite of aminos to help grow muscle mass. Elevate your routine with zero sugar and a variety of delightful, sugar-free flavors.",
+      "images": [
+        "images/p1797248314774aix1.jpg",
+        "images/p17972483201020ulx.jpg",
+        "images/p1797248324457xmdk.jpg",
+        "images/p1797248332017w7ds.jpg",
+        "images/p17972483375796w3h.jpg"
+      ],
+      "variants": [
+        {
+          "vid": "0",
+          "size": "328 Grams",
+          "flavour": "Mango",
+          "servings": "40",
+          "price": 3299,
+          "mrp": 8999,
+          "stock": "yes",
+          "image": "images/p1797248236636lhx5.jpg"
+        },
+        {
+          "vid": "1",
+          "size": "335 Grams",
+          "flavour": "Lemon Lime",
+          "servings": "40",
+          "price": 3299,
+          "mrp": 8999,
+          "stock": "yes",
+          "image": "images/p1797248273486ouss.jpg"
+        },
+        {
+          "vid": "2",
+          "size": "344 Grams",
+          "flavour": "Blood Orange",
+          "servings": "40",
+          "price": 3299,
+          "mrp": 8999,
+          "stock": "yes",
+          "image": "images/p1797248309377qq6o.jpg"
+        }
+      ],
+      "id": "116"
     }
   ],
   "reviews": [
