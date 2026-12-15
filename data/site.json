@@ -214,7 +214,7 @@
           "servings": "30",
           "price": 1199,
           "mrp": 2699,
-          "stock": "no",
+          "stock": "yes",
           "image": "images/p1794657539963yun8.jpg"
         },
         {
@@ -476,7 +476,7 @@
           "servings": "",
           "price": 1349,
           "mrp": 2899,
-          "stock": "no",
+          "stock": "yes",
           "image": "images/p179467089725907yq.jpg"
         },
         {
@@ -702,7 +702,7 @@
           "servings": "30",
           "price": 1199,
           "mrp": 3199,
-          "stock": "no",
+          "stock": "yes",
           "image": "images/p1794685283770ceyy.jpg"
         },
         {
@@ -750,7 +750,7 @@
           "servings": "27",
           "price": 2899,
           "mrp": 5299,
-          "stock": "no",
+          "stock": "yes",
           "image": "images/p1794685755349793y.jpg"
         },
         {
@@ -760,7 +760,7 @@
           "servings": "27",
           "price": 2899,
           "mrp": 5299,
-          "stock": "no",
+          "stock": "yes",
           "image": "images/p1794685785404zdqp.jpg"
         },
         {
@@ -780,7 +780,7 @@
           "servings": "27",
           "price": 2899,
           "mrp": 5299,
-          "stock": "no",
+          "stock": "yes",
           "image": "images/p1794686019241f2wj.jpg"
         },
         {
@@ -810,7 +810,7 @@
           "servings": "27",
           "price": 2899,
           "mrp": 5299,
-          "stock": "no",
+          "stock": "yes",
           "image": "images/p1794686036553c8y2.jpg"
         },
         {
@@ -820,7 +820,7 @@
           "servings": "54",
           "price": 5299,
           "mrp": 9999,
-          "stock": "no",
+          "stock": "yes",
           "image": "images/p1794686071388avj3.jpg"
         },
         {
@@ -830,7 +830,7 @@
           "servings": "54",
           "price": 5299,
           "mrp": 9999,
-          "stock": "no",
+          "stock": "yes",
           "image": "images/p1794686084463xwun.jpg"
         },
         {
@@ -880,7 +880,7 @@
           "servings": "54",
           "price": 5299,
           "mrp": 9999,
-          "stock": "no",
+          "stock": "yes",
           "image": "images/p1794686269755gs8r.jpg"
         },
         {
@@ -938,7 +938,7 @@
           "flavour": "",
           "price": 899,
           "mrp": 1699,
-          "stock": "no",
+          "stock": "yes",
           "image": ""
         }
       ],
@@ -2525,7 +2525,7 @@
           "servings": "62",
           "price": 1199,
           "mrp": 2899,
-          "stock": "no",
+          "stock": "yes",
           "image": "images/p1794911334057h5ab.jpg"
         },
         {
@@ -2831,7 +2831,7 @@
           "servings": "",
           "price": 1299,
           "mrp": 3299,
-          "stock": "no",
+          "stock": "yes",
           "image": "images/p1794931669347cx7i.jpg"
         }
       ],
@@ -3981,7 +3981,7 @@
           "servings": "",
           "price": 16999,
           "mrp": 23999,
-          "stock": "no",
+          "stock": "yes",
           "image": "images/p1795104427730lzoa.jpg"
         },
         {
@@ -4021,7 +4021,7 @@
           "servings": "",
           "price": 16999,
           "mrp": 23999,
-          "stock": "no",
+          "stock": "yes",
           "image": "images/p1795104583108j5qj.jpg"
         },
         {
@@ -4853,7 +4853,7 @@
           "servings": "71",
           "price": 13299,
           "mrp": 13299,
-          "stock": "yes",
+          "stock": "no",
           "image": "images/p1795881021698inx2.jpg"
         },
         {
@@ -4863,7 +4863,7 @@
           "servings": "71",
           "price": 13299,
           "mrp": 13299,
-          "stock": "yes",
+          "stock": "no",
           "image": "images/p1795881032751zyx6.jpg"
         },
         {
@@ -4873,7 +4873,7 @@
           "servings": "75",
           "price": 13299,
           "mrp": 13299,
-          "stock": "yes",
+          "stock": "no",
           "image": "images/p1795881040266dgde.jpg"
         }
       ],
