@@ -81,6 +81,7 @@ details ol{padding-left:18px;margin:8px 0}
 .txc-l{display:grid;grid-template-columns:1fr auto;gap:10px;padding:8px 12px;border-bottom:1px dashed var(--line);align-items:center}
 .txc-l .n b{font-size:15px}.tgs{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.tg{background:#eef1f7;border-radius:6px;padding:3px 9px;font-size:14px;font-weight:700}.tg i{font-style:normal;font-weight:500;color:var(--muted);margin-right:5px;font-size:12px}.adjn{margin-top:5px;font-size:14px;color:#27468f}.pty{background:#fff3cf;border:1px solid #e8cf80;border-radius:6px;padding:3px 10px;font-weight:800}
 .txc-l .q{font-size:20px;font-weight:800;min-width:56px;text-align:right}
+.retn{padding:9px 12px;background:#fff3e0;border-top:1px solid #f0cf9a;font-size:14px}
 .txc-f{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:9px 12px}
 .txc-m{padding:8px 12px 12px;background:#f7f8fb;border-top:1px solid var(--line)}
 .txc-m .ml{padding:8px 0;border-bottom:1px dashed var(--line)}
@@ -1231,16 +1232,18 @@ function syncTx(quiet){
     }
     return Promise.all([worker(), worker(), worker(), worker()]).then(function(){
       var have = {}; LEDGER.tx.forEach(function(t){ have[t.id] = 1; });
-      var added = 0;
+      var added = 0, fixed = {};
       got.forEach(function(g){
         var T = g.tx, arr = [];
         if(T && Array.isArray(T.lines) && T.group && (T.type === 'in' || T.type === 'out')){
           T.lines.forEach(function(l, i){ arr.push({id:T.group + '-' + (i + 1), group:T.group, ts:T.ts, type:T.type, party:T.party || '', staff:T.staff || '', key:l.key, upc:l.upc || '', qty:l.qty, expiry:l.expiry || '', name:l.name, brand:l.brand || '', size:l.size || '', flavour:l.flavour || ''}); });
         } else if(T) arr.push(T);
+        if(T && T.corrects) arr.forEach(function(t){ t.corrects = String(T.corrects); });
         var okAny = false;
         arr.forEach(function(t){
           if(!t || !t.id || !t.key || !(Number(t.qty) > 0) || (t.type !== 'in' && t.type !== 'out')) return;
           okAny = true; if(have[t.id]) return; have[t.id] = 1; t.qty = Number(t.qty); t.billed = null; LEDGER.tx.push(t); added++;
+          if(t.corrects) LEDGER.tx.forEach(function(o){ if(o.group === t.corrects && o.returned && !o.returned.done){ o.returned.done = t.group; o.returned.doneTs = t.ts; fixed[t.corrects] = 1; } });
         });
         if(!okAny) g.skip = true;
       });
@@ -1249,7 +1252,7 @@ function syncTx(quiet){
       return (added ? saveLedger('Collect ' + added + ' staff entries') : Promise.resolve()).then(function(){
         var chain = Promise.resolve();
         got.forEach(function(g){ if(g.skip) return; chain = chain.then(function(){ return gh(srepoPath(g.path), {method:'DELETE', body:{message:'Collected', sha:g.sha}}).catch(function(){}); }); });
-        lastSync = new Date(); computeStock();
+        Object.keys(fixed).forEach(delReturn); lastSync = new Date(); computeStock();
         var ch = flagsFromStock();
         return (ch ? saveData('Update In stock / Sold out from the stock section') : Promise.resolve()).then(function(){ if(!quiet || added || ch) { renderList(); renderStockTab(); } else syncInfoText(); return added; });
       });
@@ -1331,8 +1334,10 @@ function renderTx(){
     var id = e.g || f.id, open = TXOPEN === id, opening = !!f.opening;
     var label = opening ? 'OPENING BALANCE' : f.type === 'in' ? 'STOCK IN' : f.type === 'out' ? 'STOCK OUT' : 'STOCK EDIT', cls = f.type === 'in' ? 'g' : f.type === 'out' ? 'r' : 'b';
     var allVoid = !live.length;
-    var head = '<div class="txc-h"><span class="chip ' + cls + '">' + label + '</span><b>' + esc(hhmm(f.ts)) + '</b><span>By: <b>' + esc(f.staff || '-') + '</b></span>' + (f.party ? '<span class="pty">Party: ' + esc(f.party) + '</span>' : '') + (e.g ? '<span class="hint">Bill no. ' + esc(refNo(e.g)) + '</span>' : '') + (allVoid ? '<span class="chip r">CANCELLED</span>' : '') + '<span class="tp">' + (f.type === 'adj' ? '' : pcs + (pcs === 1 ? ' piece' : ' pieces') + (e.items.length > 1 ? ' · ' + e.items.length + ' products' : '')) + '</span></div>';
+    var head = '<div class="txc-h"><span class="chip ' + cls + '">' + label + '</span><b>' + esc(hhmm(f.ts)) + '</b><span>By: <b>' + esc(f.staff || '-') + '</b></span>' + (f.party ? '<span class="pty">Party: ' + esc(f.party) + '</span>' : '') + (e.g ? '<span class="hint">Bill no. ' + esc(refNo(e.g)) + '</span>' : '') + (allVoid ? (f.returned ? (f.returned.done ? '<span class="chip g">SENT BACK · CORRECTED</span>' : '<span class="chip a">SENT BACK · WAITING FOR STAFF</span>') : '<span class="chip r">CANCELLED</span>') : '') + (f.corrects ? '<span class="chip g">CORRECTED VERSION</span>' : '') + '<span class="tp">' + (f.type === 'adj' ? '' : pcs + (pcs === 1 ? ' piece' : ' pieces') + (e.items.length > 1 ? ' · ' + e.items.length + ' products' : '')) + '</span></div>';
     var lines = e.items.map(lineHtml).join('');
+    if(f.returned) lines += '<div class="retn">↩ You sent this back to staff: “' + esc(f.returned.note || '') + '” <span class="hint">(' + esc(when(f.returned.ts)) + ')</span>' + (f.returned.done ? '<br><b>✔ Staff sent a corrected bill: no. ' + esc(refNo(f.returned.done)) + '</b>' : '<br><b>Waiting for staff. The stock for this bill is held back until they correct it.</b>') + '</div>';
+    if(f.corrects){ var oldB = LEDGER.tx.find(function(x){ return x.group === f.corrects; }); lines += '<div class="retn" style="background:#e9f7ef;border-color:#9ad5b6">✔ Corrected version of bill no. ' + esc(refNo(f.corrects)) + (oldB && oldB.returned ? '. You asked: “' + esc(oldB.returned.note || '') + '”' : '') + '</div>'; }
     var foot = '<div class="txc-f">';
     if(!opening && f.type !== 'adj' && live.length){
       var billed = e.g ? (live.every(function(x){ return x.billed === true; }) ? true : live.every(function(x){ return x.billed === false; }) ? false : live.some(function(x){ return x.billed != null; }) ? false : null) : f.billed;
@@ -1343,8 +1348,9 @@ function renderTx(){
     if(open){
       man = '<div class="txc-m">' + e.items.map(function(t){
         var det = [t.size, t.flavour].filter(Boolean).join(' · ');
+        if(t.returned) return '<div class="ml"><b>' + esc(t.name || t.key) + '</b> <span class="hint">×' + Number(t.qty) + '</span></div>';
         return '<div class="ml"><b>' + esc(t.name || t.key) + '</b> <span class="hint">' + esc(det) + ' ×' + Number(t.qty) + '</span><div class="hint">Entry ' + esc(t.id) + (t.brand ? ' · Brand: ' + esc(t.brand) : '') + (t.upc ? ' · Barcode: ' + esc(t.upc) : '') + ' · ' + esc(when(t.ts)) + '</div>' + txEdited(t) + '<div style="margin-top:6px">' + txActs(t) + '</div>' + (TXEDIT === t.id ? txForm(t) : '') + '</div>';
-      }).join('') + (e.g ? '<p style="margin:10px 0 0"><button class="btn alt sm" data-txdg="' + esc(e.g) + '" style="color:#b3261e">Delete whole bill</button></p>' : '') + '</div>';
+      }).join('') + (e.g && !f.returned && live.length && f.type !== 'adj' && !opening ? '<p style="margin:10px 0 0"><button class="btn sm" data-txsb="' + esc(e.g) + '">↩ Send back to staff for correction</button></p>' : '') + (f.returned && !f.returned.done ? '<p style="margin:10px 0 0"><button class="btn alt sm" data-txub="' + esc(e.g) + '">Undo send back (keep the bill as it was)</button></p>' : '') + (e.g ? '<p style="margin:10px 0 0"><button class="btn alt sm" data-txdg="' + esc(e.g) + '" style="color:#b3261e">Delete whole bill</button></p>' : '') + '</div>';
     }
     dayAcc.parts.push('<div class="txc ' + (opening ? 'opening' : esc(f.type)) + '">' + head + lines + foot + man + '</div>');
   });
@@ -1354,6 +1360,28 @@ function renderTx(){
   var tr = LEDGER.trash || [];
   $('#txTrash').innerHTML = tr.length ? '<details><summary><b>Deleted entries (' + tr.length + ')</b></summary>' + tr.slice().reverse().slice(0, 60).map(function(t){ return '<div class="txm" style="display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0"><span style="flex:1">' + (t.type === 'in' ? 'IN' : t.type === 'out' ? 'OUT' : 'EDIT') + ' · <b>' + esc(t.name || t.key) + '</b> ' + esc([t.size, t.flavour].filter(Boolean).join(' · ')) + ' ×' + Number(t.qty) + ' · ' + esc(when(t.ts)) + ' · By: ' + esc(t.staff || '-') + (t.party ? ' · ' + esc(t.party) : '') + ' <span class="hint">(deleted ' + esc(when(t.deletedAt)) + ')</span></span><button class="btn alt sm" data-txb="' + esc(t.id) + '">Bring back</button></div>'; }).join('') + '</details>' : '';
 }
+
+/* ----- send a bill back to staff for correction ----- */
+function sendBack(group, b){
+  var all = LEDGER.tx.filter(function(x){ return x.group === group && !x.void && x.type !== 'adj'; }); if(!all.length) return;
+  var note = prompt('Send this bill back to staff.\n\nWrite what they should correct. They will read this message.\nExample: "Whey 2 kg chocolate: only 2 pieces came, not 3"', ''); if(note === null) return; note = note.trim();
+  if(!note){ flash('Write what should be corrected.', true); return; }
+  var f = all[0], now = new Date().toISOString(), path = 'returns/' + group + '.json';
+  var text = JSON.stringify({group:group, ts:now, by:'Admin', note:note, type:f.type, party:f.party || '', staff:f.staff || '', lines:all.map(function(l){ return {key:l.key, upc:l.upc || '', qty:l.qty, expiry:l.expiry || '', name:l.name, brand:l.brand || '', size:l.size || '', flavour:l.flavour || ''}; })}, null, 1);
+  b.disabled = true;
+  getFileS(path).then(function(x){ return putS(path, text, x ? x.sha : null, 'Send bill back to staff'); }).then(function(){
+    all.forEach(function(x){ x.void = {ts:now, by:'Admin', reason:'Sent back to staff for correction'}; x.returned = {ts:now, note:note, done:''}; });
+    return txApply('Send bill back ' + group, function(){ all.forEach(function(x){ delete x.void; delete x.returned; }); delReturn(group); });
+  }).then(function(){ flash('Sent back. Staff will see it on their phone within a minute. The stock of this bill is held back until they send the corrected bill.'); }, function(e){ flash('Could not send it back: ' + e.message, true); b.disabled = false; });
+}
+function delReturn(group){ var path = 'returns/' + group + '.json'; return getFileS(path).then(function(x){ if(!x) return; return gh(srepoPath(path), {method:'DELETE', body:{message:'Removed', sha:x.sha}}); }).catch(function(){}); }
+function undoBack(group, b){
+  var all = LEDGER.tx.filter(function(x){ return x.group === group && x.returned && !x.returned.done; }); if(!all.length) return;
+  if(!confirm('Take this bill back from staff and keep it exactly as it was? The stock counts again.')) return;
+  var snap = all.map(function(x){ return {v:x.void, r:x.returned}; }); b.disabled = true;
+  delReturn(group).then(function(){ all.forEach(function(x){ delete x.void; delete x.returned; }); return txApply('Undo send back ' + group, function(){ all.forEach(function(x, i){ x.void = snap[i].v; x.returned = snap[i].r; }); }); });
+}
+function waitingBack(){ var g = {}; LEDGER.tx.forEach(function(t){ if(t.returned && !t.returned.done && t.group) g[t.group] = 1; }); return Object.keys(g).length; }
 function txApply(msg, undo){
   return saveLedger(msg).then(function(){ computeStock(); var ch = flagsFromStock(); return ch ? saveData('Update In stock / Sold out from the stock section') : null; })
     .then(function(){ TXEDIT = null; renderList(); renderStockTab(); flash('Saved and recorded in the history.'); })
@@ -1376,6 +1404,8 @@ function txClick(e){
     LEDGER.trash = LEDGER.trash.filter(function(x){ return x !== tr; }); LEDGER.tx.push(cp); b.disabled = true;
     txApply('Bring back deleted entry', function(){ LEDGER.tx = oT; LEDGER.trash = oR; }); return;
   }
+  if(d.txsb){ sendBack(d.txsb, b); return; }
+  if(d.txub){ undoBack(d.txub, b); return; }
   if(d.txm){ TXOPEN = TXOPEN === d.txm ? null : d.txm; TXEDIT = null; renderTx(); return; }
   if(d.txe){ TXEDIT = d.txe; renderTx(); return; }
   if(d.txn){ TXEDIT = null; renderTx(); return; }
@@ -1488,7 +1518,7 @@ $('#lvList').onclick = function(e){
 $('#lf').onchange = renderLevels; $('#lq').oninput = renderLevels;
 function syncInfoText(){
   var ls = null; LEDGER.tx.forEach(function(t){ if(t.staff && t.staff !== 'Admin' && !t.opening && (!ls || String(t.ts) > String(ls.ts))) ls = t; });
-  $('#syncInfo').innerHTML = (lastSync ? 'Checked at ' + esc(lastSync.toLocaleTimeString()) + ' (every 30 seconds)' : '') + (ls ? ' · Last staff entry: ' + esc(ls.staff) + ', ' + esc(when(ls.ts)) : ' · No staff entry yet') + (BADN ? ' · <b style="color:#b3261e">⚠ ' + BADN + ' staff file(s) could not be read. Open the stock repository, folder tx, and check them.</b>' : '');
+  $('#syncInfo').innerHTML = (lastSync ? 'Checked at ' + esc(lastSync.toLocaleTimeString()) + ' (every 30 seconds)' : '') + (ls ? ' · Last staff entry: ' + esc(ls.staff) + ', ' + esc(when(ls.ts)) : ' · No staff entry yet') + (waitingBack() ? ' · <b style="color:#b36b00">↩ ' + waitingBack() + ' bill(s) waiting for staff to correct</b>' : '') + (BADN ? ' · <b style="color:#b3261e">⚠ ' + BADN + ' staff file(s) could not be read. Open the stock repository, folder tx, and check them.</b>' : '');
 }
 function renderStockTab(){
   stockUi(); if(!STOCK_ON) return;
