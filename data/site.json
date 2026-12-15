@@ -3516,6 +3516,56 @@
           "mrp": 1399,
           "stock": "yes",
           "image": "images/p1795018595831skh6.jpg"
+        },
+        {
+          "vid": "5",
+          "size": "",
+          "flavour": "Unflavoured",
+          "servings": "33",
+          "price": 1,
+          "mrp": 1,
+          "stock": "yes",
+          "image": ""
+        },
+        {
+          "vid": "6",
+          "size": "",
+          "flavour": "Watermelon Wave",
+          "servings": "33",
+          "price": 1,
+          "mrp": 1,
+          "stock": "yes",
+          "image": ""
+        },
+        {
+          "vid": "7",
+          "size": "",
+          "flavour": "Tropical Tango",
+          "servings": "33",
+          "price": 1,
+          "mrp": 1,
+          "stock": "yes",
+          "image": ""
+        },
+        {
+          "vid": "8",
+          "size": "",
+          "flavour": "Kiwi Kick",
+          "servings": "33",
+          "price": 1,
+          "mrp": 1,
+          "stock": "yes",
+          "image": ""
+        },
+        {
+          "vid": "9",
+          "size": "",
+          "flavour": "Fruit Fusion",
+          "servings": "33",
+          "price": 1,
+          "mrp": 1,
+          "stock": "yes",
+          "image": ""
         }
       ],
       "id": "72"
