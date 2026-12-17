@@ -274,8 +274,8 @@ details ol{padding-left:18px;margin:8px 0}
             <select id="tf_days" aria-label="Period"><option value="1">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="0" selected>All time</option></select>
             <input id="tf_q" placeholder="Search product, party, staff, barcode" aria-label="Search">
           </div>
-          <div class="bar" style="margin-bottom:8px"><span class="hint" id="txCount"></span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt sm" id="csvBtn">Download as spreadsheet (CSV)</button><button class="btn alt sm" id="cleanBtn" style="color:#b3261e">Delete entries older than 1 month</button></span></div>
-          <div id="txList"></div><p><button class="btn alt sm" id="txMore" hidden>Show more</button></p><div id="txTrash"></div>
+          <div class="bar" style="margin-bottom:8px"><span class="hint" id="txCount"></span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt sm" id="csvBtn">Download as spreadsheet (CSV)</button><button class="btn alt sm" id="dupBtn">Find double entries</button><button class="btn alt sm" id="cleanBtn" style="color:#b3261e">Delete entries older than 1 month</button></span></div>
+          <div id="dupBox"></div><div id="txList"></div><p><button class="btn alt sm" id="txMore" hidden>Show more</button></p><div id="txTrash"></div>
         </div>
         <div id="paneSm" hidden><div class="filters"><input id="sq" placeholder="Search brand or product" aria-label="Search"></div><div id="smList"></div></div>
         <div id="paneSt" hidden>
@@ -1233,6 +1233,7 @@ function syncTx(quiet){
     return Promise.all([worker(), worker(), worker(), worker()]).then(function(){
       var have = {}; LEDGER.tx.forEach(function(t){ have[t.id] = 1; });
       var added = 0, fixed = {};
+      got.sort(function(a, b){ return String((a.tx && a.tx.ts) || '').localeCompare(String((b.tx && b.tx.ts) || '')); });
       got.forEach(function(g){
         var T = g.tx, arr = [];
         if(T && Array.isArray(T.lines) && T.group && (T.type === 'in' || T.type === 'out')){
@@ -1243,7 +1244,7 @@ function syncTx(quiet){
         arr.forEach(function(t){
           if(!t || !t.id || !t.key || !(Number(t.qty) > 0) || (t.type !== 'in' && t.type !== 'out')) return;
           okAny = true; if(have[t.id]) return; have[t.id] = 1; t.qty = Number(t.qty); t.billed = null; LEDGER.tx.push(t); added++;
-          if(t.corrects) LEDGER.tx.forEach(function(o){ if(o.group === t.corrects && o.returned && !o.returned.done){ o.returned.done = t.group; o.returned.doneTs = t.ts; fixed[t.corrects] = 1; } });
+          if(t.corrects) supersede(t, fixed);
         });
         if(!okAny) g.skip = true;
       });
@@ -1264,6 +1265,56 @@ $('#syncBtn').onclick = function(){
   syncTx().then(function(n){ flash(n ? n + ' new ' + (n === 1 ? 'entry' : 'entries') + ' collected.' : 'No new entries from staff.'); }).catch(function(e){ flash(e.message, true); }).then(function(){ b.disabled = false; });
 };
 setInterval(function(){ if(STOCK_ON && !document.hidden && !syncing) syncTx(true).catch(function(){}); }, 30000);
+
+
+/* a corrected bill always replaces the original (and any older correction), so stock is never counted twice */
+function supersede(n, fixed){
+  LEDGER.tx.forEach(function(o){
+    if(o === n || o.group === n.group || o.type === 'adj' || !o.group) return;
+    var isOrig = o.group === n.corrects, isPrev = o.corrects === n.corrects;
+    if(!isOrig && !isPrev) return;
+    if(!o.void) o.void = {ts:n.ts, by:'Admin', reason:'Replaced by corrected bill ' + refNo(n.group)};
+    if(!o.returned) o.returned = {ts:n.ts, note:'', done:n.group, auto:true}; else o.returned.done = n.group;
+  });
+  fixed[n.corrects] = 1;
+}
+/* ----- find double entries ----- */
+function sig(items){ return items.map(function(t){ return t.key + ':' + t.qty; }).sort().join('|'); }
+function findDups(){
+  var byG = {}; LEDGER.tx.forEach(function(t){ if(!t.void && t.group && t.type !== 'adj' && !t.opening){ (byG[t.group] = byG[t.group] || []).push(t); } });
+  var gs = Object.keys(byG).map(function(g){ return {g:g, items:byG[g], f:byG[g][0]}; }).sort(function(a, b){ return String(a.f.ts).localeCompare(String(b.f.ts)); });
+  var ign = []; try{ ign = JSON.parse(localStorage.getItem('dupIgnore') || '[]'); }catch(e){}
+  var out = [], mark = {};
+  gs.forEach(function(c){ var o = c.f.corrects; if(o && byG[o] && !mark[o]){ mark[o] = 1; out.push({cancel:o, keep:c.g, why:'A corrected version (bill ' + refNo(c.g) + ') exists but the original bill is still counted too.'}); } });
+  var byCor = {}; gs.forEach(function(c){ if(c.f.corrects){ (byCor[c.f.corrects] = byCor[c.f.corrects] || []).push(c); } });
+  Object.keys(byCor).forEach(function(k){ var a = byCor[k]; for(var i = 0; i < a.length - 1; i++){ if(!mark[a[i].g]){ mark[a[i].g] = 1; out.push({cancel:a[i].g, keep:a[a.length - 1].g, why:'The same bill was corrected and sent more than once. Only the latest should count.'}); } } });
+  for(var i = 0; i < gs.length; i++) for(var j = i + 1; j < gs.length; j++){
+    var a = gs[i], b = gs[j];
+    if(mark[b.g] || mark[a.g] || a.f.type !== b.f.type || String(a.f.party || '').trim().toLowerCase() !== String(b.f.party || '').trim().toLowerCase() || a.f.staff !== b.f.staff) continue;
+    if(Math.abs(new Date(b.f.ts) - new Date(a.f.ts)) > 90 * 60000 || sig(a.items) !== sig(b.items)) continue;
+    mark[b.g] = 1; out.push({cancel:b.g, keep:a.g, why:'Same staff, party and items were sent twice within ' + Math.max(1, Math.round(Math.abs(new Date(b.f.ts) - new Date(a.f.ts)) / 60000)) + ' minutes.'});
+  }
+  return out.filter(function(x){ return ign.indexOf(x.cancel) < 0 && byG[x.cancel]; }).map(function(x){ x.c = byG[x.cancel]; x.k = byG[x.keep]; return x; });
+}
+function billLine(items){ var f = items[0]; return (f.type === 'in' ? 'IN' : 'OUT') + ' · ' + esc(when(f.ts)) + ' · ' + esc(f.staff || '-') + (f.party ? ' · Party: ' + esc(f.party) : '') + ' · Bill ' + esc(refNo(f.group)) + '<br><span class="hint">' + items.map(function(t){ return esc(t.name) + ' ' + esc([t.size, t.flavour].filter(Boolean).join(' ')) + ' ×' + t.qty; }).join(' · ') + '</span>'; }
+function showDups(){
+  var d = findDups(), box = $('#dupBox');
+  if(!d.length){ box.innerHTML = '<div class="retn" style="background:#e9f7ef;border:1px solid #9ad5b6;border-radius:10px;margin-bottom:12px">✔ No double entries found. Every bill is counted once.</div>'; return; }
+  box.innerHTML = '<div class="card" style="border:2px solid #b36b00"><b>⚠ ' + d.length + ' possible double ' + (d.length === 1 ? 'entry' : 'entries') + '</b><p class="hint">Cancelling a copy puts its stock back right. You can restore a cancelled bill any time.</p>' + d.map(function(x, i){
+    return '<div style="border-top:1px solid var(--line);padding:10px 0"><div class="hint"><b>' + esc(x.why) + '</b></div><div style="margin:6px 0"><b style="color:#b3261e">Copy to cancel:</b><br>' + billLine(x.c) + '</div><div style="margin:6px 0"><b style="color:#14633f">Keep:</b><br>' + billLine(x.k) + '</div><button class="btn sm" data-dupc="' + i + '">Cancel the copy</button> <button class="btn alt sm" data-dupi="' + i + '">These are both real, ignore</button></div>';
+  }).join('') + '</div>';
+  window._dups = d;
+}
+$('#dupBox').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if(!b || !window._dups) return;
+  if(b.dataset.dupi !== undefined){ var x = window._dups[+b.dataset.dupi], ign = []; try{ ign = JSON.parse(localStorage.getItem('dupIgnore') || '[]'); }catch(er){} ign.push(x.cancel); try{ localStorage.setItem('dupIgnore', JSON.stringify(ign)); }catch(er){} showDups(); return; }
+  if(b.dataset.dupc !== undefined){
+    var y = window._dups[+b.dataset.dupc], now = new Date().toISOString(), reason = 'Double entry cancelled (' + refNo(y.keep) + ' kept)'; b.disabled = true;
+    y.c.forEach(function(t){ t.void = {ts:now, by:'Admin', reason:reason}; });
+    txApply('Cancel double entry ' + y.cancel, function(){ y.c.forEach(function(t){ delete t.void; }); }).then(showDups);
+  }
+});
+$('#dupBtn').onclick = showDups;
 
 /* ----- In & Out entries ----- */
 var TXSHOW = 50;
@@ -1334,9 +1385,9 @@ function renderTx(){
     var id = e.g || f.id, open = TXOPEN === id, opening = !!f.opening;
     var label = opening ? 'OPENING BALANCE' : f.type === 'in' ? 'STOCK IN' : f.type === 'out' ? 'STOCK OUT' : 'STOCK EDIT', cls = f.type === 'in' ? 'g' : f.type === 'out' ? 'r' : 'b';
     var allVoid = !live.length;
-    var head = '<div class="txc-h"><span class="chip ' + cls + '">' + label + '</span><b>' + esc(hhmm(f.ts)) + '</b><span>By: <b>' + esc(f.staff || '-') + '</b></span>' + (f.party ? '<span class="pty">Party: ' + esc(f.party) + '</span>' : '') + (e.g ? '<span class="hint">Bill no. ' + esc(refNo(e.g)) + '</span>' : '') + (allVoid ? (f.returned ? (f.returned.done ? '<span class="chip g">SENT BACK · CORRECTED</span>' : '<span class="chip a">SENT BACK · WAITING FOR STAFF</span>') : '<span class="chip r">CANCELLED</span>') : '') + (f.corrects ? '<span class="chip g">CORRECTED VERSION</span>' : '') + '<span class="tp">' + (f.type === 'adj' ? '' : pcs + (pcs === 1 ? ' piece' : ' pieces') + (e.items.length > 1 ? ' · ' + e.items.length + ' products' : '')) + '</span></div>';
+    var head = '<div class="txc-h"><span class="chip ' + cls + '">' + label + '</span><b>' + esc(hhmm(f.ts)) + '</b><span>By: <b>' + esc(f.staff || '-') + '</b></span>' + (f.party ? '<span class="pty">Party: ' + esc(f.party) + '</span>' : '') + (e.g ? '<span class="hint">Bill no. ' + esc(refNo(e.g)) + '</span>' : '') + (allVoid ? (f.returned ? (f.returned.done ? '<span class="chip g">' + (f.returned.auto ? 'REPLACED BY CORRECTED BILL' : 'SENT BACK · CORRECTED') + '</span>' : '<span class="chip a">SENT BACK · WAITING FOR STAFF</span>') : '<span class="chip r">CANCELLED</span>') : '') + (f.corrects ? '<span class="chip g">CORRECTED VERSION</span>' : '') + '<span class="tp">' + (f.type === 'adj' ? '' : pcs + (pcs === 1 ? ' piece' : ' pieces') + (e.items.length > 1 ? ' · ' + e.items.length + ' products' : '')) + '</span></div>';
     var lines = e.items.map(lineHtml).join('');
-    if(f.returned) lines += '<div class="retn">↩ You sent this back to staff: “' + esc(f.returned.note || '') + '” <span class="hint">(' + esc(when(f.returned.ts)) + ')</span>' + (f.returned.done ? '<br><b>✔ Staff sent a corrected bill: no. ' + esc(refNo(f.returned.done)) + '</b>' : '<br><b>Waiting for staff. The stock for this bill is held back until they correct it.</b>') + '</div>';
+    if(f.returned) lines += '<div class="retn">' + (f.returned.auto ? '↩ Replaced by a corrected bill.' : '↩ You sent this back to staff: “' + esc(f.returned.note || '') + '” <span class="hint">(' + esc(when(f.returned.ts)) + ')</span>') + (f.returned.done ? '<br><b>✔ Staff sent a corrected bill: no. ' + esc(refNo(f.returned.done)) + '</b>' : '<br><b>Waiting for staff. The stock for this bill is held back until they correct it.</b>') + '</div>';
     if(f.corrects){ var oldB = LEDGER.tx.find(function(x){ return x.group === f.corrects; }); lines += '<div class="retn" style="background:#e9f7ef;border-color:#9ad5b6">✔ Corrected version of bill no. ' + esc(refNo(f.corrects)) + (oldB && oldB.returned ? '. You asked: “' + esc(oldB.returned.note || '') + '”' : '') + '</div>'; }
     var foot = '<div class="txc-f">';
     if(!opening && f.type !== 'adj' && live.length){
