@@ -202,7 +202,7 @@
           "size": "300 Grams",
           "flavour": "Blueberry",
           "servings": "30",
-          "price": 1199,
+          "price": 1299,
           "mrp": 2699,
           "stock": "yes",
           "image": "images/p1794657493024r8z8.jpg"
@@ -212,7 +212,7 @@
           "size": "300 Grams",
           "flavour": "Cherry Lemonade",
           "servings": "30",
-          "price": 1199,
+          "price": 1299,
           "mrp": 2699,
           "stock": "yes",
           "image": "images/p1794657539963yun8.jpg"
@@ -222,7 +222,7 @@
           "size": "300 Grams",
           "flavour": "Cola",
           "servings": "30",
-          "price": 1199,
+          "price": 1299,
           "mrp": 2699,
           "stock": "yes",
           "image": "images/p1794657508937gbaq.jpg"
@@ -232,7 +232,7 @@
           "size": "300 Grams",
           "flavour": "Fruit Punch",
           "servings": "30",
-          "price": 1199,
+          "price": 1299,
           "mrp": 2699,
           "stock": "yes",
           "image": "images/p1794657524575dbtl.jpg"
@@ -242,7 +242,7 @@
           "size": "300 Grams",
           "flavour": "Green Apple",
           "servings": "30",
-          "price": 1199,
+          "price": 1299,
           "mrp": 2699,
           "stock": "yes",
           "image": "images/p1794657549744qlq3.jpg"
@@ -252,7 +252,7 @@
           "size": "300 Grams",
           "flavour": "Guava",
           "servings": "30",
-          "price": 1199,
+          "price": 1299,
           "mrp": 2699,
           "stock": "yes",
           "image": "images/p17946575634363h73.jpg"
@@ -262,7 +262,7 @@
           "size": "300 Grams",
           "flavour": "Orange",
           "servings": "30",
-          "price": 1199,
+          "price": 1299,
           "mrp": 2699,
           "stock": "yes",
           "image": "images/p1794657576194gg31.jpg"
@@ -272,7 +272,7 @@
           "size": "300 Grams",
           "flavour": "Watermelon",
           "servings": "30",
-          "price": 1199,
+          "price": 1299,
           "mrp": 2699,
           "stock": "yes",
           "image": "images/p1794657587204y9pb.jpg"
@@ -358,7 +358,7 @@
           "size": "3 KG",
           "flavour": "Chocolate",
           "servings": "14",
-          "price": 2299,
+          "price": 2499,
           "mrp": 4599,
           "stock": "yes",
           "image": "images/p1794669137556q3lk.jpg"
@@ -368,7 +368,7 @@
           "size": "5 KG",
           "flavour": "Chocolate",
           "servings": "23",
-          "price": 2999,
+          "price": 3499,
           "mrp": 7299,
           "stock": "yes",
           "image": "images/p179466915378919rr.jpg"
@@ -584,7 +584,7 @@
           "size": "2 KG",
           "flavour": "Chocolate Lava Cake",
           "servings": "62",
-          "price": 6599,
+          "price": 6799,
           "mrp": 13999,
           "stock": "yes",
           "image": "images/p17946843961021a5z.jpg"
@@ -594,7 +594,7 @@
           "size": "2 KG",
           "flavour": "Classic Cold Coffee",
           "servings": "62",
-          "price": 6599,
+          "price": 6799,
           "mrp": 13999,
           "stock": "yes",
           "image": "images/p17946844509805usk.jpg"
@@ -604,7 +604,7 @@
           "size": "1 KG",
           "flavour": "Chocolate Lava Cake",
           "servings": "31",
-          "price": 3399,
+          "price": 3599,
           "mrp": 7999,
           "stock": "yes",
           "image": "images/p1794684436172vkfs.jpg"
@@ -614,7 +614,7 @@
           "size": "1 KG",
           "flavour": "Classic Cold Coffee",
           "servings": "31",
-          "price": 3399,
+          "price": 3599,
           "mrp": 7999,
           "stock": "yes",
           "image": "images/p1794684465673pred.jpg"
@@ -1105,7 +1105,7 @@
           "size": "60 Softgels",
           "flavour": "Unflavored",
           "servings": "60",
-          "price": 599,
+          "price": 799,
           "mrp": 1999,
           "stock": "yes",
           "image": ""
