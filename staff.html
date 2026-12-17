@@ -335,12 +335,19 @@ $('#saveBtn').onclick = function(){
     var party = $('#party').value.trim();
     var tx = {group:newId(), ts:new Date().toISOString(), type:MODE, party:party, staff:s.name, corrects:CURFIX ? CURFIX.group : undefined, lines:BILL.map(function(l){ return {key:l.key, upc:l.upc, qty:Number(l.qty), expiry:l.expiry, name:l.name, brand:l.brand, size:l.size, flavour:l.flavour}; })};
     if(party) rememberParty(party);
-    return send(tx).then(function(){ clearReturn(tx.corrects); done(tx, true); }, function(e){
+    var fixedDone = ls('staffFixed') || [];
+    if(tx.corrects && fixedDone.indexOf(tx.corrects) >= 0){ out('This bill was already corrected and sent. Do not send it again. Press "Clear bill and start again".'); return; }
+    var guard = tx.corrects ? gh(rp('returns/' + tx.corrects + '.json')).then(function(){ return true; }, function(e){ if(e.status === 404) return false; return true; }) : Promise.resolve(true);
+    return guard.then(function(ok){
+      if(!ok){ out('The owner has already received a corrected bill or cancelled the correction request. This bill was NOT sent. Press "Clear bill and start again".'); return; }
+      return send(tx).then(function(){ markFixed(tx); clearReturn(tx.corrects); done(tx, true); }, function(e){
       if(e.status === 401 || e.status === 403 || e.status === 404){ out('Could not save: ' + (e.status === 404 ? 'repository not found' : 'the token was not accepted') + '. Tell the owner.'); return; }
-      QUEUE.push(tx); ls('staffQueue', QUEUE); done(tx, false);
+      QUEUE.push(tx); ls('staffQueue', QUEUE); markFixed(tx); done(tx, false);
+    });
     });
   }, function(){ out('Wrong password. Try again.'); }).then(function(){ $('#saveBtn').disabled = false; });
 };
+function markFixed(tx){ if(!tx.corrects) return; var fd = ls('staffFixed') || []; fd.push(tx.corrects); ls('staffFixed', fd.slice(-50)); }
 function send(tx){ return gh(rp('tx/' + tx.group + '.json'), {method:'PUT', body:{message:'Stock ' + tx.type + ': bill of ' + tx.lines.length, content:enc(JSON.stringify(tx))}}); }
 function refNo(g){ return String(g).slice(-5).toUpperCase(); }
 function done(tx, sent){
