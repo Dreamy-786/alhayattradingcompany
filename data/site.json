@@ -606,7 +606,7 @@
           "servings": "31",
           "price": 3599,
           "mrp": 7999,
-          "stock": "yes",
+          "stock": "no",
           "image": "images/p1794684436172vkfs.jpg"
         },
         {
@@ -3120,7 +3120,7 @@
           "servings": "65",
           "price": 10699,
           "mrp": 14999,
-          "stock": "yes",
+          "stock": "no",
           "image": ""
         }
       ],
@@ -3270,7 +3270,7 @@
           "servings": "76",
           "price": 14999,
           "mrp": 19999,
-          "stock": "yes",
+          "stock": "no",
           "image": "images/p1796636886547ymmy.jpg"
         }
       ],
@@ -5276,7 +5276,7 @@
           "servings": "30",
           "price": 2799,
           "mrp": 3999,
-          "stock": "yes",
+          "stock": "no",
           "image": "images/p1795976345933m2ar.jpg"
         },
         {
