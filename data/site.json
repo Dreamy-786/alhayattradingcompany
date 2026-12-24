@@ -4360,7 +4360,7 @@
           "servings": "80",
           "price": 1899,
           "mrp": 1899,
-          "stock": "no",
+          "stock": "yes",
           "image": ""
         }
       ],
