@@ -3112,6 +3112,16 @@
           "mrp": 14999,
           "stock": "no",
           "image": "images/p1795975248409w608.jpg"
+        },
+        {
+          "vid": "17",
+          "size": "5 Pounds",
+          "flavour": "Milk Chocolate",
+          "servings": "65",
+          "price": 10699,
+          "mrp": 14999,
+          "stock": "yes",
+          "image": ""
         }
       ],
       "id": "65"
