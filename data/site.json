@@ -1819,7 +1819,7 @@
           "servings": "200",
           "price": 2099,
           "mrp": 2999,
-          "stock": "yes",
+          "stock": "no",
           "image": ""
         }
       ],
