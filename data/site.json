@@ -1456,11 +1456,11 @@
         },
         {
           "vid": "2",
-          "size": "",
+          "size": "6 Pounds",
           "flavour": "Strawberry",
-          "servings": "",
-          "price": 1,
-          "mrp": 1,
+          "servings": "9",
+          "price": 2999,
+          "mrp": 4599,
           "stock": "yes",
           "image": ""
         }
