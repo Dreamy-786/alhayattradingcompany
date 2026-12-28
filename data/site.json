@@ -4496,8 +4496,8 @@
           "size": "",
           "flavour": "",
           "servings": "",
-          "price": 1599,
-          "mrp": 1599,
+          "price": 2199,
+          "mrp": 2199,
           "stock": "yes",
           "image": ""
         }
@@ -4524,8 +4524,8 @@
           "size": "",
           "flavour": "",
           "servings": "",
-          "price": 1699,
-          "mrp": 1699,
+          "price": 2099,
+          "mrp": 2099,
           "stock": "yes",
           "image": ""
         }
@@ -4552,8 +4552,8 @@
           "size": "",
           "flavour": "",
           "servings": "",
-          "price": 1399,
-          "mrp": 1399,
+          "price": 1799,
+          "mrp": 1799,
           "stock": "yes",
           "image": ""
         }
@@ -4686,8 +4686,8 @@
           "size": "",
           "flavour": "",
           "servings": "",
-          "price": 1399,
-          "mrp": 1399,
+          "price": 1799,
+          "mrp": 1799,
           "stock": "yes",
           "image": ""
         }
@@ -5126,7 +5126,7 @@
           "size": "",
           "flavour": "Acai Berry",
           "servings": "30",
-          "price": 3799,
+          "price": 3999,
           "mrp": 5499,
           "stock": "yes",
           "image": "images/p17959756065021h72.jpg"
@@ -5136,7 +5136,7 @@
           "size": "",
           "flavour": "Black Cherry Limeade",
           "servings": "30",
-          "price": 3799,
+          "price": 3999,
           "mrp": 5499,
           "stock": "yes",
           "image": "images/p1795975639630q7rz.jpg"
@@ -5146,7 +5146,7 @@
           "size": "",
           "flavour": "Blue Raspberry",
           "servings": "30",
-          "price": 3799,
+          "price": 399,
           "mrp": 5499,
           "stock": "yes",
           "image": "images/p1795975692018ua8a.jpg"
@@ -5156,7 +5156,7 @@
           "size": "",
           "flavour": "Fruit Punch",
           "servings": "30",
-          "price": 3799,
+          "price": 3999,
           "mrp": 5499,
           "stock": "yes",
           "image": "images/p179597572445540lv.jpg"
@@ -5166,7 +5166,7 @@
           "size": "",
           "flavour": "Mandarin Mango",
           "servings": "30",
-          "price": 3799,
+          "price": 3999,
           "mrp": 5499,
           "stock": "yes",
           "image": "images/p1795975757780w5mt.jpg"
@@ -5176,7 +5176,7 @@
           "size": "",
           "flavour": "Orange Pineapple",
           "servings": "30",
-          "price": 3799,
+          "price": 3999,
           "mrp": 5499,
           "stock": "yes",
           "image": "images/p1795975799553mdnj.jpg"
@@ -5186,7 +5186,7 @@
           "size": "",
           "flavour": "Snow Cone",
           "servings": "30",
-          "price": 3799,
+          "price": 3999,
           "mrp": 5499,
           "stock": "yes",
           "image": "images/p1795975829082y520.jpg"
@@ -5196,7 +5196,7 @@
           "size": "",
           "flavour": "Star Pop",
           "servings": "30",
-          "price": 3799,
+          "price": 3999,
           "mrp": 5499,
           "stock": "yes",
           "image": ""
@@ -5206,7 +5206,7 @@
           "size": "",
           "flavour": "Wild Grape",
           "servings": "30",
-          "price": 3799,
+          "price": 3999,
           "mrp": 5499,
           "stock": "yes",
           "image": "images/p1795975872437vlrh.jpg"
