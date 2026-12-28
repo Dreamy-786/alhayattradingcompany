@@ -1453,6 +1453,16 @@
           "mrp": 4599,
           "stock": "yes",
           "image": "images/p1794743701921z4vo.jpg"
+        },
+        {
+          "vid": "2",
+          "size": "",
+          "flavour": "Strawberry",
+          "servings": "",
+          "price": 1,
+          "mrp": 1,
+          "stock": "yes",
+          "image": ""
         }
       ],
       "id": "31"
