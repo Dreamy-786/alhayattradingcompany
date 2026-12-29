@@ -5823,6 +5823,74 @@
         }
       ],
       "id": "120"
+    },
+    {
+      "name": "Rule One BCAA Powder 2:1:1, Leucine, Isoleucine & Valine, Branched Chain Amino Acids, Training Performance & Muscle Recovery Support",
+      "brand": "Rule One Proteins",
+      "category": "Amino Acids & Hydrations",
+      "subcategory": "BCAA",
+      "sku": "",
+      "rating": 4,
+      "featured": "",
+      "description": "Our concentrated branched-chain amino acid (BCAA) powders feature a 2:1:1 ratio of leucine to isoleucine and valine. As part of the essential amino acid (EAA) family, BCAA cannot be produced within the body; these amino acids must be consumed through foods and beverages. Available in flavored or unflavored varieties, and instantized to mix easily with your favorite beverages, BCAA is a convenient way to help support training performance and muscle recovery. ^",
+      "images": [
+        "images/p1798580194919yewe.jpg",
+        "images/p1798580202587a4zo.jpg",
+        "images/p1798580207913o1en.jpg"
+      ],
+      "variants": [
+        {
+          "vid": "0",
+          "size": "264 Grams",
+          "flavour": "Pineapple Orange",
+          "servings": "30",
+          "price": 1999,
+          "mrp": 3999,
+          "stock": "yes",
+          "image": "images/p17985801548534r0o.jpg"
+        },
+        {
+          "vid": "1",
+          "size": "264 Grams",
+          "flavour": "Blue Raspberry",
+          "servings": "30",
+          "price": 1999,
+          "mrp": 3999,
+          "stock": "yes",
+          "image": "images/p1798580161825ujnz.jpg"
+        },
+        {
+          "vid": "2",
+          "size": "261 Grams",
+          "flavour": "Fruit Punch",
+          "servings": "30",
+          "price": 1999,
+          "mrp": 3999,
+          "stock": "yes",
+          "image": "images/p17985801706833odw.jpg"
+        },
+        {
+          "vid": "3",
+          "size": "258 Grams",
+          "flavour": "Watermelon",
+          "servings": "30",
+          "price": 1999,
+          "mrp": 3999,
+          "stock": "yes",
+          "image": "images/p17985801790269vfv.jpg"
+        },
+        {
+          "vid": "4",
+          "size": "252 Grams",
+          "flavour": "Peach Mango",
+          "servings": "30",
+          "price": 1999,
+          "mrp": 3999,
+          "stock": "yes",
+          "image": "images/p1798580190041p95r.jpg"
+        }
+      ],
+      "id": "121"
     }
   ],
   "reviews": [
