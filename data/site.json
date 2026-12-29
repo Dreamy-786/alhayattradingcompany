@@ -6234,19 +6234,7 @@
       ]
     }
   ],
-  "posters": [
-    {
-      "id": "po1798580585992",
-      "image": "images/post1798580584017iq34.jpg",
-      "mobile": "",
-      "alt": "Rule 1 Essential Series",
-      "link": {
-        "type": "brand",
-        "value": "Rule One Proteins"
-      },
-      "enabled": true
-    }
-  ],
+  "posters": [],
   "categories": [
     {
       "name": "Proteins",
