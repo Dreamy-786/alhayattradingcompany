@@ -5598,6 +5598,75 @@
         }
       ],
       "id": "116"
+    },
+    {
+      "name": "Rule 1 Proteins ROAR™, Pre-Workout Powder with Creatine, Beta-Alanine, Citrulline, Electrolytes",
+      "brand": "Rule One Proteins",
+      "category": "Pre-Workout",
+      "subcategory": "Pump Pre-Workout",
+      "sku": "",
+      "rating": 3.9,
+      "featured": "yes",
+      "description": "When you’re ready to take down some large goals, you’ll need a pre-workout that’s nothing short of ferocious. Every ingredient included in ROAR™ has been carefully chosen for one express purpose: to help you attack your workout with ferocious intensity. This is the 1 pre-workout you'll want to pounce on before every training session.",
+      "images": [
+        "images/p1798578344473ge7c.jpg",
+        "images/p1798578351083ezf0.jpg",
+        "images/p1798578356974nq51.jpg",
+        "images/p1798578362206fm8b.jpg"
+      ],
+      "variants": [
+        {
+          "vid": "0",
+          "size": "315 Grams",
+          "flavour": "Peach Mango",
+          "servings": "30",
+          "price": 2199,
+          "mrp": 6899,
+          "stock": "yes",
+          "image": "images/p17985782986251mzq.jpg"
+        },
+        {
+          "vid": "1",
+          "size": "300 Grams",
+          "flavour": "Blue Razz",
+          "servings": "30",
+          "price": 2199,
+          "mrp": 6899,
+          "stock": "yes",
+          "image": "images/p1798578305620b38q.jpg"
+        },
+        {
+          "vid": "2",
+          "size": "270 Grams",
+          "flavour": "Lemon Lime",
+          "servings": "30",
+          "price": 2199,
+          "mrp": 6899,
+          "stock": "yes",
+          "image": "images/p1798578312929bksi.jpg"
+        },
+        {
+          "vid": "3",
+          "size": "285 Grams",
+          "flavour": "Wild Grape",
+          "servings": "30",
+          "price": 2199,
+          "mrp": 6899,
+          "stock": "yes",
+          "image": "images/p17985783269803wth.jpg"
+        },
+        {
+          "vid": "4",
+          "size": "315 Grams",
+          "flavour": "Fruit Punch",
+          "servings": "30",
+          "price": 2199,
+          "mrp": 6899,
+          "stock": "yes",
+          "image": "images/p1798578336260k5ll.jpg"
+        }
+      ],
+      "id": "117"
     }
   ],
   "reviews": [
