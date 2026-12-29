@@ -5795,6 +5795,34 @@
         }
       ],
       "id": "119"
+    },
+    {
+      "name": "Rule One L-Glutamine Powder, Conditionally Essential Amino Acid, Muscle Recovery, Protein Synthesis, Nitrogen Balance, Single Ingredient",
+      "brand": "Rule One Proteins",
+      "category": "Amino Acids & Hydrations",
+      "subcategory": "Glutamine",
+      "sku": "",
+      "rating": 5,
+      "featured": "",
+      "description": "Glutamine is a conditionally essential amino acid that plays an important role in protein synthesis, nitrogen balance, and muscle recovery. Intense exercise and physical stress may increase the body's demand for glutamine, making supplementation a convenient way to help maintain optimal levels.^",
+      "images": [
+        "images/p1798579545690xi3j.jpg",
+        "images/p17985795499990yq1.jpg",
+        "images/p1798579556665g6i9.jpg"
+      ],
+      "variants": [
+        {
+          "vid": "0",
+          "size": "260 Grams",
+          "flavour": "Unfavored",
+          "servings": "50",
+          "price": 2499,
+          "mrp": 3399,
+          "stock": "yes",
+          "image": "images/p1798579527007fpxp.jpg"
+        }
+      ],
+      "id": "120"
     }
   ],
   "reviews": [
