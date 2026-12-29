@@ -6245,6 +6245,17 @@
         "value": "Rule One Proteins"
       },
       "enabled": true
+    },
+    {
+      "id": "po1798580671252",
+      "image": "images/post1798580668934588j.jpg",
+      "mobile": "",
+      "alt": "Dymatize ISO100",
+      "link": {
+        "type": "product",
+        "value": "79"
+      },
+      "enabled": true
     }
   ],
   "categories": [
