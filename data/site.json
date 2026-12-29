@@ -5667,6 +5667,36 @@
         }
       ],
       "id": "117"
+    },
+    {
+      "name": "Rule 1 Proteins Creatine, Pure Micronized Creatine Monohydrate for High-Intensity Exercise and Lean Body Mass Support",
+      "brand": "Rule One Proteins",
+      "category": "Creatine",
+      "subcategory": "Creatine Monohydrate",
+      "sku": "",
+      "rating": 4.7,
+      "featured": "",
+      "description": "A foundational addition for any strength and power focused training routine. Creatine monohydrate is one of the most extensively studied sports supplements available. Research shows that creatine supports increases in lean body mass and improvements in high-intensity exercise capacity. Available flavored and unflavored, our powders are made with pure creatine monohydrate and micronized for better suspension in your favorite beverages. For variety and convenience, Creatine is also offered in capsule form.^",
+      "images": [
+        "images/p1798578600118vr2d.jpg",
+        "images/p179857860489131to.jpg",
+        "images/p1798578611488a5pd.jpg",
+        "images/p1798578619111w7nd.jpg",
+        "images/p17985786236060ag3.jpg"
+      ],
+      "variants": [
+        {
+          "vid": "0",
+          "size": "250 Grams",
+          "flavour": "Unflavored",
+          "servings": "50",
+          "price": 1999,
+          "mrp": 3999,
+          "stock": "yes",
+          "image": "images/p17985785954170dmm.jpg"
+        }
+      ],
+      "id": "118"
     }
   ],
   "reviews": [
