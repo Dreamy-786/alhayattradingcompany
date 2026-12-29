@@ -6245,6 +6245,17 @@
         "value": "BPI Sports"
       },
       "enabled": true
+    },
+    {
+      "id": "po1798580847791",
+      "image": "images/post1798580845145okoh.jpg",
+      "mobile": "",
+      "alt": "Cutler Amplify",
+      "link": {
+        "type": "product",
+        "value": "48"
+      },
+      "enabled": true
     }
   ],
   "categories": [
