@@ -5697,6 +5697,104 @@
         }
       ],
       "id": "118"
+    },
+    {
+      "name": "Rule 1 Proteins Creatine & HMB, 5g Creatine Monohydrate + 1.5g HMB per Scoop, Banned Substance Tested, Supports Exercise Performance & Lean Muscle",
+      "brand": "Rule One Proteins",
+      "category": "Creatine",
+      "subcategory": "Creatine + HMB",
+      "sku": "",
+      "rating": 4.8,
+      "featured": "",
+      "description": "Made with science-backed creatine monohydrate and beta-hydroxymethyl beta-methylbutyrate (HMB), this combination is designed to support high-intensity training and lean body mass. Together, these ingredients provide complementary support for demanding training and body-composition goals. Creatine helps support cellular energy production and exercise performance, while HMB helps reduce protein breakdown and protect lean muscle. Available in flavored and unflavored varieties, a 1-scoop serving provides 5g of pure creatine monohydrate and 1.5g HMB.^",
+      "images": [
+        "images/p17985792268271f25.jpg",
+        "images/p1798579231492casa.jpg",
+        "images/p17985792356406i5d.jpg"
+      ],
+      "variants": [
+        {
+          "vid": "0",
+          "size": "279 Grams",
+          "flavour": "Peach Mango",
+          "servings": "30",
+          "price": 2699,
+          "mrp": 3699,
+          "stock": "yes",
+          "image": "images/p1798579109740waw9.jpg"
+        },
+        {
+          "vid": "1",
+          "size": "294 Grams",
+          "flavour": "Blue Razz Lemonade",
+          "servings": "30",
+          "price": 2699,
+          "mrp": 3699,
+          "stock": "yes",
+          "image": "images/p1798579117531pyfs.jpg"
+        },
+        {
+          "vid": "2",
+          "size": "273 Grams",
+          "flavour": "Grape",
+          "servings": "30",
+          "price": 2699,
+          "mrp": 3699,
+          "stock": "yes",
+          "image": "images/p17985791737896898.jpg"
+        },
+        {
+          "vid": "3",
+          "size": "276 Grams",
+          "flavour": "Pineapple Orange",
+          "servings": "30",
+          "price": 2699,
+          "mrp": 3699,
+          "stock": "yes",
+          "image": "images/p1798579181116vgxz.jpg"
+        },
+        {
+          "vid": "4",
+          "size": "270 Grams",
+          "flavour": "Snow Cone",
+          "servings": "30",
+          "price": 2699,
+          "mrp": 3699,
+          "stock": "yes",
+          "image": "images/p17985791902165bc6.jpg"
+        },
+        {
+          "vid": "5",
+          "size": "273 Grams",
+          "flavour": "Strawberry Kiwi",
+          "servings": "30",
+          "price": 2699,
+          "mrp": 3699,
+          "stock": "yes",
+          "image": "images/p17985791987039wpv.jpg"
+        },
+        {
+          "vid": "6",
+          "size": "219 Grams",
+          "flavour": "Unflavoured",
+          "servings": "30",
+          "price": 2699,
+          "mrp": 3699,
+          "stock": "yes",
+          "image": "images/p1798579208333k9r4.jpg"
+        },
+        {
+          "vid": "7",
+          "size": "270 Grams",
+          "flavour": "Watermelon",
+          "servings": "30",
+          "price": 2699,
+          "mrp": 3699,
+          "stock": "yes",
+          "image": "images/p1798579217162xjxg.jpg"
+        }
+      ],
+      "id": "119"
     }
   ],
   "reviews": [
