@@ -6234,7 +6234,19 @@
       ]
     }
   ],
-  "posters": [],
+  "posters": [
+    {
+      "id": "po1798580764997",
+      "image": "images/post1798580762288j11p.jpg",
+      "mobile": "",
+      "alt": "BPI Sports",
+      "link": {
+        "type": "brand",
+        "value": "BPI Sports"
+      },
+      "enabled": true
+    }
+  ],
   "categories": [
     {
       "name": "Proteins",
