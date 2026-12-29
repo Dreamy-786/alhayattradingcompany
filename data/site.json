@@ -5891,6 +5891,36 @@
         }
       ],
       "id": "121"
+    },
+    {
+      "name": "Rule One Citrulline, Pump & Endurance Support",
+      "brand": "Rule One Proteins",
+      "category": "Pre-Workout",
+      "subcategory": "Performance Amino Acids",
+      "sku": "",
+      "rating": 4.6,
+      "featured": "",
+      "description": "Enhance your training potential with Citrulline. This amino acid contributes nitric oxide (NO) synthesis. In the body, NO acts as a vasodilator, which improves oxygen and nutrient delivery. Citrulline also acts as an intermediate in metabolic processes that may help delay muscle fatigue during high-intensity resistance exercise. Made without added flavors, sweeteners, colors, or fillers, each scoop mixes easily into your favorite sports beverages or workout supplements.^",
+      "images": [
+        "images/p17985804269096c03.jpg",
+        "images/p1798580431293v0kc.jpg",
+        "images/p1798580454577v0ac.jpg",
+        "images/p1798580440495azrf.jpg",
+        "images/p1798580448818znop.jpg"
+      ],
+      "variants": [
+        {
+          "vid": "0",
+          "size": "198 Grams",
+          "flavour": "Unflavored",
+          "servings": "60",
+          "price": 2599,
+          "mrp": 3399,
+          "stock": "yes",
+          "image": "images/p1798580420871xowp.jpg"
+        }
+      ],
+      "id": "122"
     }
   ],
   "reviews": [
