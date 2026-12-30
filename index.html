@@ -146,6 +146,11 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .card .img{display:block;overflow:hidden}
 .card .img img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:contain}
 .badge{position:absolute;top:8px;left:8px;background:var(--black);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;letter-spacing:.02em}
+.badge.new{background:var(--accent);color:#fff}.badge.off2{top:34px;background:var(--black)}
+.rating .ok{font-style:normal;font-weight:600;font-size:11px;color:var(--muted);margin-left:6px}.save{font-size:11.5px;font-weight:700;color:var(--good)}
+.goaltabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}.goaltabs button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;font-size:13.5px}.goaltabs button[aria-pressed="true"]{background:var(--black);color:#fff;border-color:var(--black)}
+.amz{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.amz a{font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.grab,.dots,.buybar .bp{display:none}
 .badge.out{background:#fff;color:var(--ink);border:1px solid var(--ink)}
 .card .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
 .brand-tag{font-size:10.5px;font-weight:700;color:var(--accent-deep);text-transform:uppercase;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -348,7 +353,14 @@ footer.site a:hover{color:var(--accent)}
   .chip{padding:7px 12px;font-size:13px}
   .optgroup .lab{font-size:11px;margin-bottom:5px}
   .desc{font-size:13.5px}
-  .info > .btn[data-add]{position:sticky;bottom:0;z-index:2;margin-top:6px;box-shadow:0 -10px 10px -2px #fff}
+  .buybar{position:sticky;bottom:0;z-index:2;margin:6px -14px -16px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center}
+  .buybar .bp{display:flex;flex-direction:column;line-height:1.1;min-width:84px}.buybar .bp b{font-family:var(--font-display);font-size:20px}.buybar .bp s{font-size:12px;color:var(--muted)}
+  .buybar .btn{margin:0!important;flex:1}
+  .grab{display:block;position:sticky;top:0;z-index:4;height:22px;margin:-12px -14px 0;touch-action:none;background:#fff}.grab i{display:block;width:44px;height:5px;border-radius:9px;background:#cfd3dc;margin:9px auto 0}
+  .dots{display:flex;gap:5px;position:absolute;bottom:8px;left:0;right:0;justify-content:center;pointer-events:none}.dots i{width:6px;height:6px;border-radius:9px;background:#c8ccd6}.dots i.on{background:var(--black);width:16px}
+  .gnav{display:none}
+  .optgroup .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding-inline:14px;padding-bottom:2px}.optgroup .chip{flex:none}
+  .main-img{touch-action:pan-y}
   .zhint{font-size:11px;padding:3px 8px}
   .gnav{width:34px;height:34px;font-size:20px}
   .close{top:8px;right:8px;width:34px;height:34px}
@@ -490,6 +502,11 @@ footer.site a:hover{color:var(--accent)}
 
 <section class="sec shelves" id="offers" hidden>
   <div class="wrap" id="shelves"></div>
+</section>
+
+<section class="sec" id="goals" hidden style="padding-block:10px 20px">
+  <div class="wrap"><div class="shelf-head"><h3>Shop by goal</h3></div><div class="goaltabs" id="goalTabs"></div>
+    <div class="shelf-wrap"><div class="strip" id="goalStrip"></div></div></div>
 </section>
 
 <section class="sec" id="brands" hidden style="padding-top:20px">
@@ -721,7 +738,8 @@ function normProduct(r, i){
   return {
     id: String(r.id ?? i + 1), name: String(r.name), brand: String(r.brand || "").trim(),
     category: String(r.category || "Other").trim() || "Other", subcategory: String(r.subcategory || "").trim(),
-    description: r.description || "", rating: num(r.rating), featured: ["yes","true","1","y"].includes(String(r.featured || "").toLowerCase()),
+    description: r.description || "", asin: String(r.asin || "").trim().toUpperCase(), fsn: String(r.fsn || "").trim().toUpperCase(),
+    asinStatus: String(r.asinStatus || "").toLowerCase(), fsnStatus: String(r.fsnStatus || "").toLowerCase(), rating: num(r.rating), featured: ["yes","true","1","y"].includes(String(r.featured || "").toLowerCase()),
     images, variants, cheapest,
     sizes: [...new Set(variants.map(v => v.size).filter(Boolean))],
     flavours: [...new Set(variants.map(v => v.flavour).filter(Boolean))],
@@ -762,7 +780,20 @@ function shelfEntry(e){
   const v = p.variants.find(x => x.vid === e.slice(k + 1)); if(!v) return null;
   return Object.assign({}, p, {variants:[v], sizes:v.size ? [v.size] : [], flavours:v.flavour ? [v.flavour] : [], cheapest:v, minPrice:v.price, maxPrice:v.price, allOut:!v.inStock, _vimg:v.img || "", _vid:v.vid});
 }
-const shelfItems = sh => (sh ? (sh.products || []) : []).map(shelfEntry).filter(p => p && !p.allOut);
+const NEW_RE = /new|fresh|arriv|just landed|latest|restock|just in/i;
+function isNewShelf(sh){ return !!sh && sh.auto !== false && (sh.type === "new" || ((!sh.type || sh.type === "auto") && (sh.id === "new" || NEW_RE.test(sh.title || "")))); }
+function arrivalItems(){
+  const lim = Date.now() - 14 * 864e5, seen = new Set(), out = [];
+  (Array.isArray(DATA.arrivals) ? DATA.arrivals : []).forEach(a => {
+    if(!a || !a.k || Date.parse(a.ts) < lim || seen.has(a.k)) return; seen.add(a.k);
+    const e = shelfEntry(a.k); if(!e || e.allOut) return; e._new = true; out.push(e);
+  });
+  return out;
+}
+const shelfItems = sh => {
+  if(isNewShelf(sh)){ const a = arrivalItems(); if(a.length) return a.slice(0, 14); }
+  return (sh ? (sh.products || []) : []).map(shelfEntry).filter(p => p && !p.allOut);
+};
 
 function visible(){
   const q = state.q.trim().toLowerCase();
@@ -792,13 +823,15 @@ function cardHTML(p){
     : `<button class="add" data-add="${esc(p.id + "~" + c.vid)}">Add to cart</button>`;
   return `<article class="card">
     <button class="img" data-open="${esc(p.id)}"${p._vid ? ` data-vid="${esc(p._vid)}"` : ""} aria-label="View ${esc(p.name)}">${imgTag(p, mainImg(p), p.name)}
-      ${p.allOut ? '<span class="badge out">Sold out</span>' : d ? `<span class="badge">${d}% off</span>` : ""}</button>
+      ${p.allOut ? '<span class="badge out">Sold out</span>' : p._new ? '<span class="badge new">Just in</span>' : d >= 5 ? `<span class="badge">${d}% off</span>` : ""}
+      ${p._new && d >= 5 && !p.allOut ? `<span class="badge off2">${d}% off</span>` : ""}</button>
     <div class="body">
       <span class="brand-tag">${esc(p.brand) || "&nbsp;"}</span>
       <h3 data-open="${esc(p.id)}"${p._vid ? ` data-vid="${esc(p._vid)}"` : ""}>${esc(p.name)}</h3>
       <span class="meta">${esc(multi ? bits.join(" · ") : single) || "&nbsp;"}</span>
-      ${p.rating ? `<span class="rating">★ ${p.rating.toFixed(1)}</span>` : ""}
+      ${p.rating ? `<span class="rating">★ ${p.rating.toFixed(1)} <i class="ok">✔ Genuine</i></span>` : `<span class="rating"><i class="ok">✔ Genuine</i></span>`}
       <div class="price-row"><span class="price">${multi ? "<small>From</small>" : ""}${money(c.price)}</span>${c.mrp > c.price ? `<span class="mrp">${money(c.mrp)}</span>` : ""}</div>
+      ${c.mrp > c.price ? `<span class="save">You save ${money(c.mrp - c.price)}</span>` : ""}
       ${btn}
     </div></article>`;
 }
@@ -869,6 +902,7 @@ function shelfList(){
 }
 const shelfById = id => shelfList().find(s => s.id === id);
 function renderShelves(){
+  renderGoals();
   const rows = shelfList().map(s => ({s, items: shelfItems(s)})).filter(r => r.items.length);
   $("#offers").hidden = !rows.length;
   $("#shelves").innerHTML = rows.map(({s, items}) => `<div class="shelf" id="shelf-${esc(s.id)}">
@@ -878,10 +912,27 @@ function renderShelves(){
       <button class="sh-arrow r" data-sh="1" aria-label="Scroll right">›</button></div></div>`).join("");
   document.querySelectorAll(".strip").forEach(st => { st.addEventListener("scroll", () => stripArrows(st), {passive:true}); stripArrows(st); });
 }
+const GOALS = [
+  ["Build muscle", /whey|isolate|creatine|bcaa|eaa|amino|casein|protein/i, /gainer|mass|bar|snack|cookie|chips/i],
+  ["Gain weight", /gainer|mass|weight gain/i],
+  ["Lose fat", /fat burn|burner|l-?carnitine|cla\b|green tea|thermo|lean|diet|slim/i],
+  ["Energy", /pre.?workout|energy|caffeine|beta|citrulline|arginine/i],
+  ["Health", /vitamin|omega|fish oil|multi|collagen|zinc|magnesium|ashwagandha|probiotic|immun|calcium|biotin|d3|b12/i]
+];
+let goalSel = 0;
+function goalItems(g){ return products.filter(p => !p.allOut && g[1].test([p.name, p.category, p.subcategory].join(" ")) && !(g[2] && g[2].test(p.category + " " + p.subcategory))); }
+function renderGoals(){
+  const tabs = GOALS.map((g, i) => ({g, i, n: goalItems(g).length})).filter(x => x.n);
+  $("#goals").hidden = tabs.length < 2; if(tabs.length < 2) return;
+  if(!tabs.some(x => x.i === goalSel)) goalSel = tabs[0].i;
+  $("#goalTabs").innerHTML = tabs.map(x => `<button data-goal="${x.i}" aria-pressed="${x.i === goalSel}">${esc(x.g[0])} <small>(${x.n})</small></button>`).join("");
+  $("#goalStrip").innerHTML = goalItems(GOALS[goalSel]).slice(0, 12).map(cardHTML).join("");
+}
 function stripArrows(st){
   const w = st.parentElement; if(!w) return;
-  w.querySelector(".sh-arrow.l").disabled = st.scrollLeft < 8;
-  w.querySelector(".sh-arrow.r").disabled = st.scrollLeft + st.clientWidth >= st.scrollWidth - 8;
+  const l = w.querySelector(".sh-arrow.l"), r = w.querySelector(".sh-arrow.r"); if(!l || !r) return;
+  l.disabled = st.scrollLeft < 8;
+  r.disabled = st.scrollLeft + st.clientWidth >= st.scrollWidth - 8;
 }
 
 /* ---------- views, links and routing ---------- */
@@ -997,9 +1048,11 @@ function renderDetail(){
   const waMsg = `Hi, I'm interested in ${p.name}${[v.size, v.flavour].filter(Boolean).length ? " (" + [v.size, v.flavour].filter(Boolean).join(", ") + ")" : ""}.`;
   const canZoom = list.length > 0, img = imgTag(p, shown[D.img], p.name, true);
   $("#detail").innerHTML = `<div class="detail">
+    <div class="grab" id="grab" aria-hidden="true"><i></i></div>
     <button class="close" data-close="detail" aria-label="Close">✕</button>
     <div class="gallery"><div class="main-img">${canZoom ? `<button class="zoomable" data-lb="${D.img}" aria-label="Enlarge photo">${img}</button>` : img}
         ${shown.length > 1 ? `<button class="gnav l" data-gnav="-1" aria-label="Previous photo">‹</button><button class="gnav r" data-gnav="1" aria-label="Next photo">›</button>` : ""}
+        ${shown.length > 1 ? `<div class="dots">${shown.map((_, i) => `<i class="${i === D.img ? "on" : ""}"></i>`).join("")}</div>` : ""}
         ${canZoom ? `<span class="zhint">${matchMedia("(hover:none)").matches ? "Tap photo to enlarge" : "Click photo to enlarge and zoom"}</span>` : ""}</div>
       ${shown.length > 1 ? `<div class="thumbs">${shown.map((s, i) => `<button data-thumb="${i}" aria-current="${i === D.img}" aria-label="Photo ${i + 1}">${imgTag(p, s, "")}</button>`).join("")}</div>` : ""}</div>
     <div class="info">
@@ -1013,7 +1066,8 @@ function renderDetail(){
       ${v.servings ? `<div class="meta" style="white-space:normal">Servings: <b>${esc(servTxt(v.servings))}</b>${/^\d+(\.\d+)?$/.test(v.servings) && +v.servings > 0 ? " · about " + money(Math.round(v.price / v.servings * 100) / 100) + " per serving" : ""}</div>` : ""}
       <div class="meta">${v.inStock ? '<b style="color:var(--good)">In stock</b>' : "<b>Sold out</b>"}</div>
       <div class="desc">${esc(p.description)}</div>
-      <button class="btn" data-add="${esc(p.id + "~" + v.vid)}" ${v.inStock ? "" : "disabled"} style="width:100%;margin-top:auto">${v.inStock ? "Add to cart" : "Sold out"}</button>
+      ${(p.asin && p.asinStatus === "active") || (p.fsn && p.fsnStatus === "active") ? `<div class="amz"><span class="lab" style="align-self:center;font-size:12px;color:var(--muted)">Also available on</span>${p.asin && p.asinStatus === "active" ? `<a target="_blank" rel="noopener" href="https://www.amazon.in/dp/${esc(p.asin)}">Amazon</a>` : ""}${p.fsn && p.fsnStatus === "active" ? `<a target="_blank" rel="noopener" href="https://www.flipkart.com/product/p/itme?pid=${esc(p.fsn)}">Flipkart</a>` : ""}</div>` : ""}
+      <div class="buybar"><div class="bp"><b>${money(v.price)}</b>${v.mrp > v.price ? `<s>${money(v.mrp)}</s>` : ""}</div><button class="btn" data-add="${esc(p.id + "~" + v.vid)}" ${v.inStock ? "" : "disabled"} style="width:100%;margin-top:auto">${v.inStock ? "Add to cart" : "Sold out"}</button></div>
       <div class="share"><span class="lab">Share</span>${navigator.share ? '<button data-share="native">Share photo and details</button>' : ""}<button data-share="wa">WhatsApp</button><button data-share="copy">Copy link</button></div>
       ${CONFIG.whatsappNumber ? `<a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/${esc(CONFIG.whatsappNumber)}?text=${enc(waMsg)}">Ask us about this on WhatsApp</a>` : ""}
     </div></div>`;
@@ -1488,6 +1542,7 @@ function openIng(id){
 
 /* ================= events ================= */
 document.addEventListener("click", e => {
+  const gb = e.target.closest("[data-goal]"); if(gb){ goalSel = +gb.dataset.goal; renderGoals(); return; }
   const t = e.target.closest("[data-cat],[data-sub],[data-open],[data-add],[data-inc],[data-dec],[data-thumb],[data-close],[data-size],[data-flav],[data-g],[data-rmfood],[data-shopcat],[data-shelf],[data-sh],[data-lb],[data-gnav],[data-share],[data-sharelist],[data-back],[data-cert],[data-revmore],[data-go],[data-menulink],[data-pa],[data-pdot],[data-ing],[data-ingshop]"); if(!t) return;
   const d = t.dataset;
   if(d.menulink !== undefined){ menuOpen(false); return; }
@@ -1552,6 +1607,31 @@ $("#p_goal").addEventListener("input", () => { autoGoal = false; renderProtein()
   }catch(e){ console.warn("Could not load data/site.json", e); loadFailed = true; }
   applyConfig(); applySections(); renderPosters(); renderRoundCats(); renderShelves(); renderBrandCards(); renderIngredients(); renderCats(); renderGrid(); renderCart(); renderCerts(); buildMenu(); loadReviews();
   route();
+})();
+
+/* phone sheet: swipe photo left/right, drag the handle (or top) down to close */
+(function(){
+  const dlg = $("#detail"); let sx = 0, sy = 0, mode = "", t0 = 0;
+  dlg.addEventListener("touchstart", e => {
+    if(e.touches.length !== 1) return; const t = e.touches[0]; sx = t.clientX; sy = t.clientY; t0 = Date.now(); mode = "";
+    if(e.target.closest("#grab")) mode = "close"; else if(e.target.closest(".main-img")) mode = "swipe"; else if(dlg.scrollTop <= 0 && !e.target.closest(".chips,.thumbs")) mode = "pull";
+  }, {passive:true});
+  dlg.addEventListener("touchmove", e => {
+    if(mode !== "close" && mode !== "pull") return; const dy = e.touches[0].clientY - sy, dx = Math.abs(e.touches[0].clientX - sx);
+    if(mode === "pull" && (dy < 8 || dx > dy)) { mode = ""; return; }
+    if(dy > 0){ dlg.style.transition = "none"; dlg.style.transform = `translateY(${dy}px)`; }
+  }, {passive:true});
+  dlg.addEventListener("touchend", e => {
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if(mode === "close" || mode === "pull"){
+      dlg.style.transition = "transform .2s"; 
+      if(dy > 110 || (dy > 50 && Date.now() - t0 < 250)){ dlg.style.transform = "translateY(100%)"; setTimeout(() => { dlg.close(); dlg.style.transform = ""; dlg.style.transition = ""; }, 180); }
+      else { dlg.style.transform = ""; setTimeout(() => { dlg.style.transition = ""; }, 220); }
+    } else if(mode === "swipe" && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4 && D.shown.length > 1){
+      const n = D.shown.length; D.img = (D.img + (dx < 0 ? 1 : n - 1)) % n; renderDetail();
+    }
+    mode = "";
+  }, {passive:true});
 })();
 </script>
 </body>
