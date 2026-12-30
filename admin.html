@@ -69,6 +69,7 @@ details ol{padding-left:18px;margin:8px 0}
 .ivh{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .iv input,.iv select{padding:6px 8px}
 .iv input.chg,.iv select.chg{border-color:var(--accent);background:#fff6f3}
+.mprow{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:2px 0 8px;font-size:12px;color:var(--muted)}.mprow input,.mprow select{width:auto;padding:3px 6px;font-size:12px;min-height:0}.mp{display:inline-flex;gap:5px;align-items:center}
 .chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}
 .chip.g{background:#e6f4ec;color:#14633f}.chip.r{background:#fbe9e7;color:#b3261e}.chip.a{background:#fff1d6;color:#8a5a00}.chip.b{background:#e8eefc;color:#27468f}
 .savebar{position:sticky;bottom:0;background:#161a2e;color:#fff;border-radius:10px;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:10px;z-index:5}
@@ -158,7 +159,6 @@ details ol{padding-left:18px;margin:8px 0}
       <button id="tabIngr">Ingredients</button>
       <button id="tabReviews">Reviews</button>
       <button id="tabCerts">Certificates</button>
-      <button id="tabCatalogue">Wholesale Catalogue</button>
       <button id="tabSettings">Business details</button>
       <button id="viewSite" style="display:none"></button>
       <button id="disconnect">Disconnect</button>
@@ -171,7 +171,10 @@ details ol{padding-left:18px;margin:8px 0}
       <div class="bar" style="margin-bottom:8px">
         <h2 style="margin:0">All products (<span id="pcount">0</span>)</h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <input id="filter" placeholder="Search" style="width:180px">
+          <input id="filter" placeholder="Search" style="width:160px">
+          <select id="pfilter" style="width:auto" aria-label="Filter by marketplace status"><option value="">1. All</option><option value="asin_active">2. Active ASINs</option><option value="asin_inactive">3. Inactive ASINs</option><option value="asin_pending">4. ASINs pending</option><option value="fsn_active">2. Active FSNs</option><option value="fsn_inactive">3. Inactive FSNs</option><option value="fsn_pending">4. FSNs pending</option></select>
+          <label class="chk" style="margin:0"><input type="checkbox" id="oosOnly"> Out of stock only</label>
+          <button class="btn alt sm" id="impBtn" title="Read status from an Amazon / Flipkart report file">Import status</button><input type="file" id="impFile" accept=".csv,.tsv,.txt" hidden>
           <button class="btn" id="newBtn">Add product</button>
         </div>
       </div>
@@ -187,6 +190,10 @@ details ol{padding-left:18px;margin:8px 0}
         <div><label for="f_brand">Brand</label><input id="f_brand"></div>
         <div><label for="f_category">Category *</label><input id="f_category" list="catlist"><datalist id="catlist"></datalist></div>
         <div><label for="f_subcategory">Sub category</label><input id="f_subcategory"></div>
+        <div><label for="f_asin">Amazon ASIN</label><input id="f_asin" maxlength="12" placeholder="e.g. B0XXXXXXXX" style="text-transform:uppercase"></div>
+        <div><label for="f_asinStatus">ASIN status</label><select id="f_asinStatus"><option value="">Not set (pending)</option><option value="active">Active</option><option value="inactive">Inactive</option><option value="pending">Pending</option></select></div>
+        <div><label for="f_fsn">Flipkart FSN</label><input id="f_fsn" maxlength="20" placeholder="e.g. SPLXXXXXXXXXXXXX" style="text-transform:uppercase"></div>
+        <div><label for="f_fsnStatus">FSN status</label><select id="f_fsnStatus"><option value="">Not set (pending)</option><option value="active">Active</option><option value="inactive">Inactive</option><option value="pending">Pending</option></select></div>
         <div><label for="f_sku">SKU (optional, not shown to customers)</label><input id="f_sku"></div>
         <div><label for="f_rating">Rating (0 to 5)</label><input id="f_rating" type="number" min="0" max="5" step="0.1"></div>
         <div><label for="f_featured">Show first on site</label><select id="f_featured"><option value="">No</option><option value="yes">Yes</option></select></div>
@@ -266,7 +273,7 @@ details ol{padding-left:18px;margin:8px 0}
       <div class="card">
         <div class="bar" style="margin-bottom:8px"><h2 style="margin:0">Stock</h2>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="hint" id="syncInfo"></span><button class="btn sm" id="syncBtn">Get new staff entries</button></div></div>
-        <div class="sub"><button id="subTx" class="on">In &amp; Out entries</button><button id="subSm">Summary by brand</button><button id="subLv">Stock levels</button><button id="subSt">Staff</button></div>
+        <div class="sub"><button id="subTx" class="on">In &amp; Out entries</button><button id="subSm">Summary by brand</button><button id="subSt">Staff</button></div>
         <div id="paneTx">
           <div class="filters">
             <select id="tf_type" aria-label="Type"><option value="">In, Out and changes</option><option value="in">Stock In</option><option value="out">Stock Out</option><option value="adj">Stock edits</option></select>
@@ -423,7 +430,7 @@ details ol{padding-left:18px;margin:8px 0}
 var CFG = {owner:'', repo:'', branch:'main', token:''};
 var DATA_PATH = 'data/site.json';
 var data = {settings:{}, products:[], reviews:[], shelves:null, certificates:[]}, STOCK_ON = false, LEDGER = {tx:[]}, ledgerSha = null, catalogSha = null, catalogText = '', UPC = {}, SM = {}, INV = {}, lastSync = null, SITE = '', SH = [], sha = null, editing = null, PH = [], V = [], previews = {}, vcounter = 0;
-var FIELDS = ['name','brand','category','subcategory','sku','rating','featured','description'];
+var FIELDS = ['name','brand','category','subcategory','asin','asinStatus','fsn','fsnStatus','sku','rating','featured','description'];
 var SKEYS = ['firmName','phone','whatsappNumber','email','instagram','announcements','categoryOrder','address','hours','tagline','heroTitle','heroSub','mapsUrl','mapsEmbed','placeId','googleApiKey'];
 
 function $(s){return document.querySelector(s)}
@@ -524,13 +531,11 @@ $('#disconnect').onclick = function(){
 };
 
 /* ---------- tabs ---------- */
-var TABS = {p:['viewProducts','tabProducts'], k:['viewStock','tabStock'], h:['viewHome','tabHome'], o:['viewPosters','tabPosters'], g:['viewCats','tabCats'], b:['viewBrands','tabBrands'], i:['viewIngr','tabIngr'], r:['viewReviews','tabReviews'], c:['viewCerts','tabCerts'], s:['viewSettings','tabSettings'], w:['viewCatalogue','tabCatalogue']};
+var TABS = {p:['viewProducts','tabProducts'], k:['viewStock','tabStock'], h:['viewHome','tabHome'], o:['viewPosters','tabPosters'], g:['viewCats','tabCats'], b:['viewBrands','tabBrands'], i:['viewIngr','tabIngr'], r:['viewReviews','tabReviews'], c:['viewCerts','tabCerts'], s:['viewSettings','tabSettings']};
 function tab(w){
   Object.keys(TABS).forEach(function(k){ $('#' + TABS[k][0]).hidden = k !== w; $('#' + TABS[k][1]).className = k === w ? 'on' : ''; });
   if(w === 'k') renderStockTab();
-  if(w === 'w' && !CATALOG) loadCatalogue().catch(function(e){ flash(e.message, true); });
 }
-$('#tabCatalogue').onclick = function(){tab('w')};
 $('#tabHome').onclick = function(){tab('h')};
 $('#tabCerts').onclick = function(){tab('c')};
 $('#tabStock').onclick = function(){tab('k')}; $('#tabPosters').onclick = function(){tab('o')}; $('#tabCats').onclick = function(){tab('g')}; $('#tabBrands').onclick = function(){tab('b')}; $('#tabIngr').onclick = function(){tab('i')};
@@ -619,9 +624,19 @@ function invBar(){
   var n = 0; Object.keys(INV).forEach(function(k){ n += Object.keys(INV[k]).length; });
   $('#invBar').hidden = !n; $('#invTxt').textContent = n + (n === 1 ? ' change' : ' changes') + ' not saved yet';
 }
+function mpSt(p, w){ var s = String(p[w + 'Status'] || '').toLowerCase(); return s === 'active' || s === 'inactive' ? s : 'pending'; }
+function mpOk(p, f){ if(!f) return true; var a = f.split('_'); return mpSt(p, a[0]) === a[1]; }
+function isOutV(p, v){ var st = SM[vkey(p, v)]; return st ? st.qty <= 0 : String(v.stock || 'yes').toLowerCase() === 'no'; }
+function hasOut(p){ return variantsOf(p).some(function(v){ return isOutV(p, v); }); }
+function mpBox(p){
+  var o = function(w, cur){ return ['active','inactive','pending'].map(function(x){ return '<option value="' + x + '"' + ((p[w + 'Status'] || '') === x ? ' selected' : '') + '>' + x.charAt(0).toUpperCase() + x.slice(1) + '</option>'; }).join(''); };
+  var row = function(w, lab, id, link){ return '<span class="mp">' + lab + ' <input data-mp="' + w + '" data-pid="' + esc(p.id) + '" value="' + esc(id || '') + '" placeholder="not added" size="13" style="text-transform:uppercase"> <select data-mps="' + w + '" data-pid="' + esc(p.id) + '"><option value="">Not set</option>' + o(w) + '</select>' + (id ? ' <a href="' + link + id + '" target="_blank" rel="noopener" class="hint">check</a>' : '') + '</span>'; };
+  return '<div class="mprow" data-mpbox="' + esc(p.id) + '">' + row('asin', 'ASIN', p.asin, 'https://www.amazon.in/dp/') + row('fsn', 'FSN', p.fsn, 'https://www.flipkart.com/product/p/itme?pid=') + '<button class="btn sm" data-mpsave="' + esc(p.id) + '" hidden>Save</button></div>';
+}
 function renderList(){
   var q = $('#filter').value.toLowerCase();
-  var list = data.products.filter(function(p){ return !q || (p.name + ' ' + p.brand + ' ' + p.category + ' ' + (p.subcategory || '')).toLowerCase().indexOf(q) >= 0; });
+  var pf = $('#pfilter').value, oos = $('#oosOnly').checked;
+  var list = data.products.filter(function(p){ return (!q || (p.name + ' ' + p.brand + ' ' + p.category + ' ' + (p.subcategory || '') + ' ' + (p.asin || '') + ' ' + (p.fsn || '')).toLowerCase().indexOf(q) >= 0) && mpOk(p, pf) && (!oos || hasOut(p)); });
   $('#pcount').textContent = data.products.length;
   $('#list').innerHTML = list.length ? list.map(function(p){
     var first = imagesOf(p)[0], vs = variantsOf(p);
@@ -640,7 +655,7 @@ function renderList(){
         '<input type="number" min="0" step="any" data-k="' + esc(k) + '" data-f="price" class="' + cls('price') + '" value="' + esc(val('price')) + '" aria-label="Price">' +
         '<input type="number" min="0" step="any" data-k="' + esc(k) + '" data-f="mrp" class="' + cls('mrp') + '" value="' + esc(val('mrp')) + '" aria-label="MRP">' + '<span>' + qty + '</span><span>' + status + '</span></div>';
     }).join('');
-    return '<div class="prod">' + head + rows + '</div>';
+    return '<div class="prod">' + head + mpBox(p) + rows + '</div>';
   }).join('') : '<p class="hint">No products yet. Click "Add product" to start.</p>';
   var cats = {}; data.products.forEach(function(p){ if(p.category) cats[p.category] = 1; });
   $('#catlist').innerHTML = Object.keys(cats).map(function(c){ return '<option value="' + esc(c) + '">'; }).join('');
@@ -694,7 +709,47 @@ $('#invSave').onclick = function(){
   }).then(function(){ INV = {}; renderList(); renderStockTab(); flash('Saved. Your website updates in 1 to 2 minutes.'); pushCatalog().catch(function(){}); })
     .catch(function(er){ flash(er.message, true); }).then(function(){ $('#invSave').disabled = false; });
 };
-$('#filter').oninput = renderList;
+$('#filter').oninput = renderList; $('#pfilter').onchange = renderList; $('#oosOnly').onchange = renderList;
+var MPE = {};
+function mpTouch(e){
+  var t = e.target, w = t.dataset.mp || t.dataset.mps; if(!w || !t.dataset.pid) return;
+  var m = MPE[t.dataset.pid] = MPE[t.dataset.pid] || {};
+  if(t.dataset.mp) m[w] = t.value.trim().toUpperCase(); else m[w + 'Status'] = t.value;
+  var b = document.querySelector('[data-mpsave="' + t.dataset.pid + '"]'); if(b) b.hidden = false;
+}
+$('#list').addEventListener('input', mpTouch); $('#list').addEventListener('change', mpTouch);
+$('#list').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-mpsave]'); if(!b) return;
+  var id = b.dataset.mpsave, m = MPE[id], p = data.products.find(function(x){ return String(x.id) === id; }); if(!p || !m) return;
+  Object.keys(m).forEach(function(k){ p[k] = m[k]; }); delete MPE[id]; b.disabled = true;
+  saveData('Update ASIN / FSN').then(function(){ renderList(); flash('Saved.'); }).catch(function(er){ flash(er.message, true); b.disabled = false; });
+});
+$('#impBtn').onclick = function(){ $('#impFile').click(); };
+$('#impFile').onchange = function(){
+  var fl = this.files[0]; this.value = ''; if(!fl) return;
+  var rd = new FileReader(); rd.onload = function(){
+    var txt = String(rd.result).replace(/^\ufeff/, ''), lines = txt.split(/\r?\n/).filter(function(l){ return l.trim(); });
+    if(lines.length < 2){ flash('The file looks empty.', true); return; }
+    var del = (lines[0].match(/\t/g) || []).length ? '\t' : (lines[0].split(';').length > lines[0].split(',').length ? ';' : ',');
+    function cells(l){ var o = [], c = '', q = false; for(var i = 0; i < l.length; i++){ var ch = l[i]; if(ch === '"'){ if(q && l[i + 1] === '"'){ c += '"'; i++; } else q = !q; } else if(ch === del && !q){ o.push(c); c = ''; } else c += ch; } o.push(c); return o.map(function(x){ return x.trim(); }); }
+    var hd = cells(lines[0]).map(function(x){ return x.toLowerCase(); });
+    var iA = hd.findIndex(function(x){ return /asin/.test(x); }), iF = hd.findIndex(function(x){ return /fsn|flipkart serial/.test(x); });
+    var iS = hd.findIndex(function(x){ return /status/.test(x); });
+    if((iA < 0 && iF < 0) || iS < 0){ flash('I need a column with ASIN (or FSN) and a column called Status.', true); return; }
+    function mapS(x){ x = String(x).toLowerCase(); if(/inactive|block|suspend|archiv|not.?live|disabled|closed|deleted/.test(x)) return 'inactive'; if(/incomplete|draft|pending|review|submitted|processing/.test(x)) return 'pending'; if(/active|live|buyable|published|enabled/.test(x)) return 'active'; return ''; }
+    var n = 0, miss = 0;
+    lines.slice(1).forEach(function(l){
+      var c = cells(l), st = mapS(c[iS] || ''); if(!st) return;
+      [['asin', iA], ['fsn', iF]].forEach(function(w){
+        if(w[1] < 0) return; var id = (c[w[1]] || '').toUpperCase(); if(!id) return;
+        var p = data.products.find(function(x){ return String(x[w[0]] || '').toUpperCase() === id; });
+        if(p){ if(p[w[0] + 'Status'] !== st){ p[w[0] + 'Status'] = st; n++; } } else miss++;
+      });
+    });
+    if(!n){ flash('Nothing to change. ' + (miss ? miss + ' IDs in the file are not on any product yet.' : ''), true); return; }
+    saveData('Import ASIN / FSN status').then(function(){ renderList(); flash(n + ' statuses updated' + (miss ? ', ' + miss + ' IDs not matched' : '') + '.'); }).catch(function(er){ flash(er.message, true); });
+  }; rd.readAsText(fl);
+};
 $('#list').onclick = function(e){
   var b = e.target.closest('button'); if(!b) return;
   if(b.dataset.edit) openForm(b.dataset.edit);
@@ -810,6 +865,7 @@ $('#saveBtn').onclick = function(){
   FIELDS.forEach(function(f){ p[f] = $('#f_' + f).value.trim(); });
   if(!p.name || !p.category){ flash('Product name and category are required.', true); return; }
   p.rating = p.rating ? parseFloat(p.rating) : '';
+  p.asin = (p.asin || '').toUpperCase(); p.fsn = (p.fsn || '').toUpperCase();
   var vrows = V.filter(function(v){ return v.size || v.flavour || v.price; }), ups = vrows.map(function(v){ return String(v.upc || '').trim(); });
   var vs = vrows.map(function(v){
     return {vid: v.vid, size:String(v.size||'').trim(), flavour:String(v.flavour||'').trim(), servings:String(v.servings||'').trim(), price:parseFloat(v.price), mrp:parseFloat(v.mrp), stock:v.stock || 'yes', image:v.image || ''};
@@ -932,11 +988,11 @@ function initShelves(){
   var cur = Array.isArray(data.shelves) ? data.shelves : [];
   SH = SHELF_DEFAULTS.map(function(d){
     var f = cur.find(function(x){ return x.id === d[0]; });
-    if(f) return {id:f.id, title:f.title || d[1], type:f.type || 'auto', enabled:f.enabled !== false, products:(f.products || []).map(String)};
+    if(f) return {id:f.id, title:f.title || d[1], type:f.type || 'auto', enabled:f.enabled !== false, products:(f.products || []).map(String), auto:f.auto};
     var pre = d[0] === 'featured' && !cur.length ? data.products.filter(function(p){ return String(p.featured).toLowerCase() === 'yes'; }).map(function(p){ return String(p.id); }) : [];
-    return {id:d[0], title:d[1], type:'auto', enabled:true, products:pre};
+    return {id:d[0], title:d[1], type:'auto', enabled:true, products:pre, auto:undefined};
   });
-  cur.forEach(function(x){ if(!SHELF_DEFAULTS.some(function(d){ return d[0] === x.id; })) SH.push({id:x.id, title:x.title, type:x.type || 'auto', enabled:x.enabled !== false, products:(x.products || []).map(String)}); });
+  cur.forEach(function(x){ if(!SHELF_DEFAULTS.some(function(d){ return d[0] === x.id; })) SH.push({id:x.id, title:x.title, type:x.type || 'auto', enabled:x.enabled !== false, products:(x.products || []).map(String), auto:x.auto}); });
   renderShelves();
 }
 function prod(id){ return data.products.find(function(p){ return String(p.id) === String(id).split('~')[0]; }); }
@@ -991,6 +1047,7 @@ function renderShelves(){
     var opts = ''; data.products.forEach(function(p){ var vs = variantsOf(p); opts += '<option value="' + esc(p.id) + '"' + (sel.indexOf(String(p.id)) >= 0 ? ' disabled' : '') + '>' + esc(p.name) + ' (all)</option>'; if(vs.length > 1) vs.forEach(function(v){ var k = p.id + '~' + v.vid; opts += '<option value="' + esc(k) + '"' + (sel.indexOf(k) >= 0 ? ' disabled' : '') + '>' + esc(p.name) + ' — ' + esc([v.size, v.flavour].filter(Boolean).join(' · ')) + '</option>'; }); });
     return '<div class="card sh" data-si="' + si + '"><div class="top"><div><label>Row title</label><input data-stitle="' + si + '" value="' + esc(s.title) + '"></div>' +
       '<label class="chk"><input type="checkbox" data-sen="' + si + '"' + (s.enabled ? ' checked' : '') + '> Show on website</label><button class="btn sm" data-ssug="' + si + '" title="Fills this row automatically with suggested products">Suggest products</button></div>' +
+      ((s.type === 'new' || s.id === 'new') ? '<label class="chk" style="margin:4px 0 8px"><input type="checkbox" data-sauto="' + si + '"' + (s.auto !== false ? ' checked' : '') + '> Fill automatically with products and flavours the staff just stocked in (last 14 days)</label>' : '') +
       (sel.length ? sel.map(function(id, k){ var p = prod(id), im = entImg(id);
         return '<div class="sel">' + (im ? '<img src="' + esc(imgSrc(im)) + '" alt="">' : '<div class="ph" style="width:44px;height:44px"></div>') + '<div>' + esc(p.name) + '<div class="hint">' + esc(entLabel(id)) + '</div></div>' +
           '<div class="acts"><button data-sup="' + si + ',' + k + '" aria-label="Move up">↑</button><button data-sdn="' + si + ',' + k + '" aria-label="Move down">↓</button><button data-srm="' + si + ',' + k + '" aria-label="Remove">✕</button></div></div>'; }).join('')
@@ -1003,7 +1060,8 @@ $('#shelfList').oninput = function(e){
 };
 $('#shelfList').onchange = function(e){
   var t = e.target; if(t.dataset.sen !== undefined) SH[+t.dataset.sen].enabled = t.checked;
-  if(t.dataset.stype !== undefined) SH[+t.dataset.stype].type = t.value;
+  if(t.dataset.sauto !== undefined) SH[+t.dataset.sauto].auto = t.checked;
+  if(t.dataset.stype !== undefined){ SH[+t.dataset.stype].type = t.value; renderShelves(); }
   if(t.dataset.sidea !== undefined && t.value !== ''){ var id = SHELF_IDEAS[+t.value]; SH[+t.dataset.sidea].title = id[0]; SH[+t.dataset.sidea].type = id[1]; renderShelves(); }
 };
 $('#shelfList').onclick = function(e){
@@ -1022,7 +1080,7 @@ $('#shelfList').onclick = function(e){
   renderShelves();
 };
 $('#saveShelves').onclick = function(){
-  data.shelves = SH.map(function(s){ return {id:s.id, title:(s.title || '').trim() || s.id, type:s.type || 'auto', enabled:s.enabled, products:s.products.filter(entOk)}; });
+  data.shelves = SH.map(function(s){ return {id:s.id, title:(s.title || '').trim() || s.id, type:s.type || 'auto', enabled:s.enabled, auto:s.auto, products:s.products.filter(entOk)}; });
   $('#saveShelves').disabled = true;
   saveData('Update home page rows').then(function(){ flash('Saved. Your website updates in 1 to 2 minutes.'); })
     .catch(function(er){ flash(er.message, true); }).then(function(){ $('#saveShelves').disabled = false; });
@@ -1190,6 +1248,14 @@ function computeStock(){
 /* items that have any stock record are switched In stock / Sold out automatically */
 function flagsFromStock(){
   var c = 0;
+  if(STOCK_ON){
+    var seen = {}, arr = [], lim = Date.now() - 14 * 864e5, have = {};
+    data.products.forEach(function(p){ variantsOf(p).forEach(function(v){ have[vkey(p, v)] = 1; }); });
+    LEDGER.tx.filter(function(t){ return t.type === 'in' && !t.void && !t.opening && t.key && have[t.key] && Date.parse(t.ts) >= lim; })
+      .sort(function(a, b){ return a.ts < b.ts ? 1 : -1; })
+      .forEach(function(t){ if(!seen[t.key] && arr.length < 24){ seen[t.key] = 1; arr.push({k:t.key, ts:t.ts}); } });
+    if(JSON.stringify(arr) !== JSON.stringify(data.arrivals || [])){ data.arrivals = arr; c++; }
+  }
   data.products.forEach(function(p){
     variantsOf(p).forEach(function(v){
       var k = vkey(p, v), st = SM[k]; if(!st) return;
@@ -1576,7 +1642,7 @@ function renderStockTab(){
   renderTx(); renderLevels(); if(!$('#paneSm').hidden) renderSummary(); syncInfoText();
 }
 function subTab(w){ ['Tx', 'Sm', 'Lv', 'St'].forEach(function(k){ $('#pane' + k).hidden = k !== w; $('#sub' + k).className = k === w ? 'on' : ''; }); if(w === 'Lv') renderLevels(); if(w === 'Sm') renderSummary(); if(w === 'St') renderStaff(); }
-$('#subTx').onclick = function(){ subTab('Tx'); }; $('#subLv').onclick = function(){ subTab('Lv'); }; $('#subSm').onclick = function(){ subTab('Sm'); }; $('#subSt').onclick = function(){ subTab('St'); };
+$('#subTx').onclick = function(){ subTab('Tx'); }; $('#subSm').onclick = function(){ subTab('Sm'); }; $('#subSt').onclick = function(){ subTab('St'); };
 var STAFF = {staff:[]}, staffSha = null;
 function sha256(t){ return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function(b){ return Array.prototype.map.call(new Uint8Array(b), function(x){ return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 function mkPw(pw){ if(!pw) return Promise.resolve({}); var salt = Math.random().toString(36).slice(2, 10); return sha256(salt + pw).then(function(h){ return {salt:salt, hash:h}; }); }
