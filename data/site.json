@@ -756,7 +756,7 @@
           "servings": "27",
           "price": 2899,
           "mrp": 5299,
-          "stock": "yes",
+          "stock": "no",
           "image": "images/p1794685755349793y.jpg"
         },
         {
@@ -1447,7 +1447,7 @@
           "servings": "9",
           "price": 2999,
           "mrp": 4599,
-          "stock": "yes",
+          "stock": "no",
           "image": "images/p17985776106418duz.jpg"
         },
         {
@@ -6524,6 +6524,10 @@
   "ingredients": [],
   "sections": {},
   "arrivals": [
+    {
+      "k": "71~0",
+      "ts": "2027-01-01T12:05:53.490Z"
+    },
     {
       "k": "55~0",
       "ts": "2026-12-30T09:39:26.276Z"
