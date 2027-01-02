@@ -148,7 +148,7 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .badge{position:absolute;top:8px;left:8px;background:var(--black);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;letter-spacing:.02em}
 .badge.new{background:var(--accent);color:#fff}.badge.off2{top:34px;background:var(--black)}
 .rating .ok{font-style:normal;font-weight:600;font-size:11px;color:var(--muted);margin-left:6px}.save{font-size:11.5px;font-weight:700;color:var(--good)}
-.goaltabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}.goaltabs button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;font-size:13.5px}.goaltabs button[aria-pressed="true"]{background:var(--black);color:#fff;border-color:var(--black)}
+.goaltabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:4px 0 14px}.goaltabs button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:2px}.goaltabs b{font-size:15px}.goaltabs span{font-size:12px;opacity:.7;font-weight:500}.goaltabs button[aria-pressed="true"]{background:var(--black);color:#fff;border-color:var(--black)}
 .amz{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.amz a{font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
 .grab,.dots,.buybar .bp{display:none}
 .badge.out{background:#fff;color:var(--ink);border:1px solid var(--ink)}
@@ -287,7 +287,11 @@ dialog#lb{max-width:none;width:100vw;height:100vh;max-height:100vh;margin:0;bord
 .more{text-align:center;margin-top:18px}
 
 /* certificates */
-.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.certs{display:block}
+.ctrust{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}.ctrust div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:3px}.ctrust i{font-style:normal;font-size:22px}.ctrust b{font-size:15px}.ctrust span{font-size:13px;color:var(--muted)}
+.csel{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.csel>span{font-weight:700;font-size:14px}.csel div{display:flex;gap:8px;flex-wrap:wrap}.csel button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 16px;font-weight:700;font-size:13.5px}.csel button[aria-pressed="true"]{background:var(--black);color:#fff;border-color:var(--black)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}.cert.big .cth{aspect-ratio:3/4}.cwa{margin-top:18px;display:inline-flex}
+@media (max-width:640px){.ctrust{grid-template-columns:1fr}.cgrid{grid-template-columns:repeat(2,1fr);gap:10px}}
 .cert{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:left;padding:0;text-decoration:none;color:inherit}
 .cert:hover{box-shadow:0 8px 22px rgba(10,12,20,.12);border-color:#cfd3dc}
 .cert .cth{aspect-ratio:4/3;background:var(--bg);display:grid;place-items:center;border-bottom:1px solid var(--line);overflow:hidden}
@@ -419,6 +423,8 @@ footer.site a:hover{color:var(--accent)}
 .rc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .rc-img.fb img{object-fit:contain;padding:12px}
 .rcat:hover .rc-img{border-color:var(--accent);transform:translateY(-3px)}
+.rcat small{font-size:12px;color:var(--muted);margin-top:-6px}.rcmore{align-self:center;border:2px solid var(--black);background:#fff;border-radius:99px;padding:10px 18px;font-weight:700}
+#cstat{color:var(--muted);font-size:14px}
 .rcat b{font-family:var(--font-display);font-size:19px;text-transform:uppercase;text-align:center;line-height:1.1;letter-spacing:.02em}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
 .bcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;text-decoration:none;transition:box-shadow .15s,border-color .15s}
@@ -495,7 +501,7 @@ footer.site a:hover{color:var(--accent)}
 
 <section class="sec" id="categories" hidden style="padding-bottom:20px">
   <div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">Browse</span><h2 id="h-categories">Shop by category</h2></div></div>
+    <div class="sec-head"><div><span class="eyebrow">Browse</span><h2 id="h-categories">Shop by category</h2></div><p id="cstat"></p></div>
     <div class="rcats" id="rcats"></div>
   </div>
 </section>
@@ -631,7 +637,7 @@ footer.site a:hover{color:var(--accent)}
   <div class="wrap">
     <div class="sec-head">
       <div><span class="eyebrow">Genuine products</span><h2 id="h-authorised">Authorised dealer</h2></div>
-      <p>Official authorisation certificates from the brands we sell. Tap a certificate to open it.</p>
+      <p>Sourced from the brands and their official importers. Pick a brand to see its certificate.</p>
     </div>
     <div class="certs" id="certs"></div>
   </div>
@@ -709,6 +715,14 @@ const CONFIG = {
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEEP = new Set(["EAA","BCAA","HD","ISO","MCT","CLA","ZMA","BPI","MB","MT","ON","USA","UK","DHA","EPA","GH","PWO","NO2","HMB","ATP","CEE","RTD","XXL","XL","BCAAS","EAAS","TM","BSN","MRP","AAKG","ZMA","L-CARNITINE"]);
+function tidyName(n){
+  n = n.replace(/\s+/g, " ").trim(); const L = n.replace(/[^A-Za-z]/g, "");
+  if(L.length < 5) return n;
+  const up = L.replace(/[^A-Z]/g, "").length / L.length;
+  if(up > 0.7 || up === 0) return n.toLowerCase().replace(/(^|[\s(\-\/])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\b[A-Za-z0-9-]+\b/g, w => KEEP.has(w.toUpperCase()) ? w.toUpperCase() : w);
+  return n;
+}
 const num = v => { const n = parseFloat(String(v ?? "").replace(/[^0-9.]/g, "")); return isNaN(n) ? 0 : n; };
 const money = n => CONFIG.currency + Number(n).toLocaleString("en-IN", {maximumFractionDigits: 2});
 const stars = r => "★".repeat(Math.round(r)) + "☆".repeat(5 - Math.round(r));
@@ -728,7 +742,8 @@ function normProduct(r, i){
   const variants = raw.map((v, j) => {
     const price = num(v.price);
     return {vid: String(v.vid ?? j), size: String(v.size || "").trim(), flavour: String(v.flavour || "").trim(),
-      price, mrp: Math.max(num(v.mrp) || price, price), inStock: !isOut(v.stock), img: v.image || "", servings: String(v.servings || "").trim()};
+      price, mrp: Math.max(num(v.mrp) || price, price), inStock: !isOut(v.stock), img: v.image || "", servings: String(v.servings || "").trim(),
+      asin: String(v.asin || "").trim().toUpperCase(), fsn: String(v.fsn || "").trim().toUpperCase(), asinStatus: String(v.asinStatus || "").toLowerCase(), fsnStatus: String(v.fsnStatus || "").toLowerCase()};
   }).filter(v => v.price > 0);
   if(!r.name || !variants.length) return null;
   const pool = variants.filter(v => v.inStock);
@@ -736,10 +751,9 @@ function normProduct(r, i){
   const cheapest = use.reduce((a, b) => b.price < a.price ? b : a);
   const disc = v => v.mrp > v.price ? Math.round((1 - v.price / v.mrp) * 100) : 0;
   return {
-    id: String(r.id ?? i + 1), name: String(r.name), brand: String(r.brand || "").trim(),
+    id: String(r.id ?? i + 1), name: tidyName(String(r.name)), brand: String(r.brand || "").trim(),
     category: String(r.category || "Other").trim() || "Other", subcategory: String(r.subcategory || "").trim(),
-    description: r.description || "", asin: String(r.asin || "").trim().toUpperCase(), fsn: String(r.fsn || "").trim().toUpperCase(),
-    asinStatus: String(r.asinStatus || "").toLowerCase(), fsnStatus: String(r.fsnStatus || "").toLowerCase(), rating: num(r.rating), featured: ["yes","true","1","y"].includes(String(r.featured || "").toLowerCase()),
+    description: r.description || "", rating: num(r.rating), featured: ["yes","true","1","y"].includes(String(r.featured || "").toLowerCase()),
     images, variants, cheapest,
     sizes: [...new Set(variants.map(v => v.size).filter(Boolean))],
     flavours: [...new Set(variants.map(v => v.flavour).filter(Boolean))],
@@ -913,20 +927,20 @@ function renderShelves(){
   document.querySelectorAll(".strip").forEach(st => { st.addEventListener("scroll", () => stripArrows(st), {passive:true}); stripArrows(st); });
 }
 const GOALS = [
-  ["Build muscle", /whey|isolate|creatine|bcaa|eaa|amino|casein|protein/i, /gainer|mass|bar|snack|cookie|chips/i],
-  ["Gain weight", /gainer|mass|weight gain/i],
-  ["Lose fat", /fat burn|burner|l-?carnitine|cla\b|green tea|thermo|lean|diet|slim/i],
-  ["Energy", /pre.?workout|energy|caffeine|beta|citrulline|arginine/i],
-  ["Health", /vitamin|omega|fish oil|multi|collagen|zinc|magnesium|ashwagandha|probiotic|immun|calcium|biotin|d3|b12/i]
+  ["Build muscle", "Protein, creatine, aminos", /protein|whey|isolate|casein|creatine|amino|bcaa|eaa|muscle|pre.?workout/i],
+  ["Lose fat", "Fat burners and weight control", /fat|burn|weight management|lean|l-?carnitine|cla/i],
+  ["Gain weight", "Mass and weight gainers", /gainer|mass|carb/i],
+  ["Stay healthy", "Vitamins, omega-3, collagen", /vitamin|health|wellness|omega|fish oil|collagen|mineral|herbal|ayurved/i]
 ];
 let goalSel = 0;
-function goalItems(g){ return products.filter(p => !p.allOut && g[1].test([p.name, p.category, p.subcategory].join(" ")) && !(g[2] && g[2].test(p.category + " " + p.subcategory))); }
+const goalItems = g => products.filter(p => !p.allOut && g[2].test(p.category + " " + p.subcategory))
+  .sort((a, b) => (b.rating - a.rating) || (b.maxDisc - a.maxDisc));
 function renderGoals(){
   const tabs = GOALS.map((g, i) => ({g, i, n: goalItems(g).length})).filter(x => x.n);
   $("#goals").hidden = tabs.length < 2; if(tabs.length < 2) return;
   if(!tabs.some(x => x.i === goalSel)) goalSel = tabs[0].i;
-  $("#goalTabs").innerHTML = tabs.map(x => `<button data-goal="${x.i}" aria-pressed="${x.i === goalSel}">${esc(x.g[0])} <small>(${x.n})</small></button>`).join("");
-  $("#goalStrip").innerHTML = goalItems(GOALS[goalSel]).slice(0, 12).map(cardHTML).join("");
+  $("#goalTabs").innerHTML = tabs.map(x => `<button data-goal="${x.i}" aria-pressed="${x.i === goalSel}"><b>${esc(x.g[0])}</b><span>${esc(x.g[1])}</span></button>`).join("");
+  $("#goalStrip").innerHTML = goalItems(GOALS[goalSel]).slice(0, 10).map(cardHTML).join("");
 }
 function stripArrows(st){
   const w = st.parentElement; if(!w) return;
@@ -1066,7 +1080,7 @@ function renderDetail(){
       ${v.servings ? `<div class="meta" style="white-space:normal">Servings: <b>${esc(servTxt(v.servings))}</b>${/^\d+(\.\d+)?$/.test(v.servings) && +v.servings > 0 ? " · about " + money(Math.round(v.price / v.servings * 100) / 100) + " per serving" : ""}</div>` : ""}
       <div class="meta">${v.inStock ? '<b style="color:var(--good)">In stock</b>' : "<b>Sold out</b>"}</div>
       <div class="desc">${esc(p.description)}</div>
-      ${(p.asin && p.asinStatus === "active") || (p.fsn && p.fsnStatus === "active") ? `<div class="amz"><span class="lab" style="align-self:center;font-size:12px;color:var(--muted)">Also available on</span>${p.asin && p.asinStatus === "active" ? `<a target="_blank" rel="noopener" href="https://www.amazon.in/dp/${esc(p.asin)}">Amazon</a>` : ""}${p.fsn && p.fsnStatus === "active" ? `<a target="_blank" rel="noopener" href="https://www.flipkart.com/product/p/itme?pid=${esc(p.fsn)}">Flipkart</a>` : ""}</div>` : ""}
+      ${(v.asin && v.asinStatus === "active") || (v.fsn && v.fsnStatus === "active") ? `<div class="amz"><span class="lab" style="align-self:center;font-size:12px;color:var(--muted)">Also available on</span>${v.asin && v.asinStatus === "active" ? `<a target="_blank" rel="noopener" href="https://www.amazon.in/dp/${esc(v.asin)}">Amazon</a>` : ""}${v.fsn && v.fsnStatus === "active" ? `<a target="_blank" rel="noopener" href="https://www.flipkart.com/product/p/itme?pid=${esc(v.fsn)}">Flipkart</a>` : ""}</div>` : ""}
       <div class="buybar"><div class="bp"><b>${money(v.price)}</b>${v.mrp > v.price ? `<s>${money(v.mrp)}</s>` : ""}</div><button class="btn" data-add="${esc(p.id + "~" + v.vid)}" ${v.inStock ? "" : "disabled"} style="width:100%;margin-top:auto">${v.inStock ? "Add to cart" : "Sold out"}</button></div>
       <div class="share"><span class="lab">Share</span>${navigator.share ? '<button data-share="native">Share photo and details</button>' : ""}<button data-share="wa">WhatsApp</button><button data-share="copy">Copy link</button></div>
       ${CONFIG.whatsappNumber ? `<a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/${esc(CONFIG.whatsappNumber)}?text=${enc(waMsg)}">Ask us about this on WhatsApp</a>` : ""}
@@ -1372,16 +1386,21 @@ async function loadReviews(){
 
 /* ================= certificates ================= */
 let CERT_IMGS = [];
+let certBrand = "";
 function renderCerts(){
   const list = (DATA.certificates || []).filter(c => c && c.file);
   setSec("authorised", !list.length);
-  CERT_IMGS = [];
-  $("#certs").innerHTML = list.map(c => {
-    const label = `<div class="ctx"><b>${esc(c.brand || "Brand")}</b>${c.title ? `<span>${esc(c.title)}</span>` : ""}<em>${c.type === "pdf" ? "Open PDF" : "View certificate"}</em></div>`;
-    if(c.type === "pdf") return `<a class="cert" href="${esc(c.file)}" target="_blank" rel="noopener"><div class="cth pdf">PDF</div>${label}</a>`;
-    CERT_IMGS.push({src: c.file, cap: [c.brand, c.title].filter(Boolean).join(" - ")});
-    return `<button class="cert" data-cert="${CERT_IMGS.length - 1}"><div class="cth"><img src="${esc(c.file)}" alt="${esc((c.brand || "Brand") + " certificate")}" loading="lazy"></div>${label}</button>`;
-  }).join("");
+  CERT_IMGS = []; list.forEach(c => { c._i = c.type === "pdf" ? -1 : CERT_IMGS.push({src: c.file, cap: [c.brand, c.title].filter(Boolean).join(" - ")}) - 1; });
+  const brands = [...new Set(list.map(c => c.brand || "Brand"))];
+  if(!brands.includes(certBrand)) certBrand = brands[0] || "";
+  const wa = CONFIG.whatsappNumber ? `https://wa.me/${esc(CONFIG.whatsappNumber)}?text=${enc("Hi, please share the authenticity proof for " + certBrand + ".")}` : "";
+  $("#certs").innerHTML = `<div class="ctrust"><div><i>✔</i><b>Authorised dealer</b><span>We buy from the brands and their official importers.</span></div><div><i>📄</i><b>Certificates you can open</b><span>Tap any certificate to read it in full size.</span></div><div><i>💬</i><b>Ask us to verify</b><span>Send us the batch number and we confirm it on WhatsApp.</span></div></div>
+    <div class="csel"><span>Select brand:</span><div>${brands.map(b => `<button data-cbrand="${esc(b)}" aria-pressed="${b === certBrand}">${esc(b)}</button>`).join("")}</div></div>
+    <div class="cgrid">${list.filter(c => (c.brand || "Brand") === certBrand).map(c => {
+      const label = `<div class="ctx"><b>${esc(c.brand || "Brand")}</b>${c.title ? `<span>${esc(c.title)}</span>` : ""}<em>${c.type === "pdf" ? "Open PDF" : "Tap to enlarge"}</em></div>`;
+      if(c.type === "pdf") return `<a class="cert big" href="${esc(c.file)}" target="_blank" rel="noopener"><div class="cth pdf">PDF</div>${label}</a>`;
+      return `<button class="cert big" data-cert="${c._i}"><div class="cth"><img src="${esc(c.file)}" alt="${esc((c.brand || "Brand") + " certificate")}" loading="lazy"></div>${label}</button>`;
+    }).join("")}</div>${wa ? `<a class="btn cwa" target="_blank" rel="noopener" href="${wa}">Verify a ${esc(certBrand)} product on WhatsApp</a>` : ""}`;
 }
 
 /* ================= banner, contact, footer, social ================= */
@@ -1514,12 +1533,23 @@ function posterGo(d){
   const i = (Math.round(sl.scrollLeft / sl.clientWidth) + d + n) % n; sl.scrollTo({left: i * sl.clientWidth, behavior: "smooth"});
 }
 const catCfg = n => (DATA.categories || []).find(c => c && String(c.name).toLowerCase() === n.toLowerCase()) || {};
+let catsAll = false;
 function renderRoundCats(){
   const cats = catList(); setSec("categories", !cats.length);
-  $("#rcats").innerHTML = cats.map(c => {
-    const cfg = catCfg(c), first = products.find(p => p.category === c), src = cfg.image || (first ? mainImg(first) : "");
-    return `<a class="rcat" href="#category/${enc(c)}" data-go><span class="rc-img${cfg.image ? "" : " fb"}"><i>${esc(c.charAt(0).toUpperCase())}</i>${src ? `<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</span><b>${esc(c)}</b></a>`;
-  }).join("");
+  const img = ps => { const p = ps.find(x => !x.allOut) || ps[0]; return p ? mainImg(p) : ""; };
+  const tiles = [];
+  cats.forEach(c => {
+    const ps = products.filter(p => p.category === c), cfg = catCfg(c), subs = [...new Set(ps.map(p => p.subcategory).filter(Boolean))];
+    if(subs.length >= 2){
+      subs.forEach(sn => { const sp = ps.filter(p => p.subcategory === sn); tiles.push({label: sn, cat: c, sub: sn, n: sp.length, src: img(sp), cfg: true}); });
+      const rest = ps.filter(p => !p.subcategory); if(rest.length) tiles.push({label: c, cat: c, sub: "__other", n: rest.length, src: img(rest)});
+    } else tiles.push({label: c, cat: c, sub: "", n: ps.length, src: cfg.image || img(ps), cfgImg: !!cfg.image});
+  });
+  const show = catsAll ? tiles : tiles.slice(0, 14);
+  const brands = new Set(products.map(p => p.brand).filter(Boolean)).size;
+  $("#rcats").innerHTML = show.map(t => `<a class="rcat" href="#category/${enc(t.cat)}${t.sub ? "/" + enc(t.sub) : ""}" data-go><span class="rc-img${t.cfgImg ? "" : " fb"}"><i>${esc(t.label.charAt(0).toUpperCase())}</i>${t.src ? `<img src="${esc(t.src)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</span><b>${esc(t.label)}</b><small>${t.n} product${t.n === 1 ? "" : "s"}</small></a>`).join("") +
+    (tiles.length > 14 ? `<button class="rcmore" data-rcmore>${catsAll ? "Show fewer" : "Show all " + tiles.length}</button>` : "");
+  $("#cstat").textContent = `${products.length} products · ${brands} brand${brands === 1 ? "" : "s"} · ${tiles.length} types`;
 }
 const brandCfg = n => (DATA.brands || []).find(b => b && String(b.name).toLowerCase() === n.toLowerCase()) || {};
 function renderBrandCards(){
@@ -1542,6 +1572,8 @@ function openIng(id){
 
 /* ================= events ================= */
 document.addEventListener("click", e => {
+  const rm = e.target.closest("[data-rcmore]"); if(rm){ catsAll = !catsAll; renderRoundCats(); return; }
+  const cb = e.target.closest("[data-cbrand]"); if(cb){ certBrand = cb.dataset.cbrand; renderCerts(); return; }
   const gb = e.target.closest("[data-goal]"); if(gb){ goalSel = +gb.dataset.goal; renderGoals(); return; }
   const t = e.target.closest("[data-cat],[data-sub],[data-open],[data-add],[data-inc],[data-dec],[data-thumb],[data-close],[data-size],[data-flav],[data-g],[data-rmfood],[data-shopcat],[data-shelf],[data-sh],[data-lb],[data-gnav],[data-share],[data-sharelist],[data-back],[data-cert],[data-revmore],[data-go],[data-menulink],[data-pa],[data-pdot],[data-ing],[data-ingshop]"); if(!t) return;
   const d = t.dataset;
