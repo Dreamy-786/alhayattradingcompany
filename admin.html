@@ -69,6 +69,7 @@ details ol{padding-left:18px;margin:8px 0}
 .ivh{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .iv input,.iv select{padding:6px 8px}
 .iv input.chg,.iv select.chg{border-color:var(--accent);background:#fff6f3}
+.vmp{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:-2px 0 12px;padding:6px 10px;background:#f6f7fb;border-radius:8px;font-size:12px;color:var(--muted)}.vmp input{width:130px}.vmp select{width:auto}
 .mprow{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:2px 0 8px;font-size:12px;color:var(--muted)}.mprow input,.mprow select{width:auto;padding:3px 6px;font-size:12px;min-height:0}.mp{display:inline-flex;gap:5px;align-items:center}
 .chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}
 .chip.g{background:#e6f4ec;color:#14633f}.chip.r{background:#fbe9e7;color:#b3261e}.chip.a{background:#fff1d6;color:#8a5a00}.chip.b{background:#e8eefc;color:#27468f}
@@ -190,10 +191,6 @@ details ol{padding-left:18px;margin:8px 0}
         <div><label for="f_brand">Brand</label><input id="f_brand"></div>
         <div><label for="f_category">Category *</label><input id="f_category" list="catlist"><datalist id="catlist"></datalist></div>
         <div><label for="f_subcategory">Sub category</label><input id="f_subcategory"></div>
-        <div><label for="f_asin">Amazon ASIN</label><input id="f_asin" maxlength="12" placeholder="e.g. B0XXXXXXXX" style="text-transform:uppercase"></div>
-        <div><label for="f_asinStatus">ASIN status</label><select id="f_asinStatus"><option value="">Not set (pending)</option><option value="active">Active</option><option value="inactive">Inactive</option><option value="pending">Pending</option></select></div>
-        <div><label for="f_fsn">Flipkart FSN</label><input id="f_fsn" maxlength="20" placeholder="e.g. SPLXXXXXXXXXXXXX" style="text-transform:uppercase"></div>
-        <div><label for="f_fsnStatus">FSN status</label><select id="f_fsnStatus"><option value="">Not set (pending)</option><option value="active">Active</option><option value="inactive">Inactive</option><option value="pending">Pending</option></select></div>
         <div><label for="f_sku">SKU (optional, not shown to customers)</label><input id="f_sku"></div>
         <div><label for="f_rating">Rating (0 to 5)</label><input id="f_rating" type="number" min="0" max="5" step="0.1"></div>
         <div><label for="f_featured">Show first on site</label><select id="f_featured"><option value="">No</option><option value="yes">Yes</option></select></div>
@@ -430,7 +427,7 @@ details ol{padding-left:18px;margin:8px 0}
 var CFG = {owner:'', repo:'', branch:'main', token:''};
 var DATA_PATH = 'data/site.json';
 var data = {settings:{}, products:[], reviews:[], shelves:null, certificates:[]}, STOCK_ON = false, LEDGER = {tx:[]}, ledgerSha = null, catalogSha = null, catalogText = '', UPC = {}, SM = {}, INV = {}, lastSync = null, SITE = '', SH = [], sha = null, editing = null, PH = [], V = [], previews = {}, vcounter = 0;
-var FIELDS = ['name','brand','category','subcategory','asin','asinStatus','fsn','fsnStatus','sku','rating','featured','description'];
+var FIELDS = ['name','brand','category','subcategory','sku','rating','featured','description'];
 var SKEYS = ['firmName','phone','whatsappNumber','email','instagram','announcements','categoryOrder','address','hours','tagline','heroTitle','heroSub','mapsUrl','mapsEmbed','placeId','googleApiKey'];
 
 function $(s){return document.querySelector(s)}
@@ -594,7 +591,7 @@ function deleteImage(path){
 /* ---------- legacy helpers (old products had one size, one flavour, one price) ---------- */
 function imagesOf(p){ return Array.isArray(p.images) ? p.images.slice() : [p.image_url,p.image_2,p.image_3,p.image_4].filter(Boolean); }
 function variantsOf(p){
-  if(Array.isArray(p.variants) && p.variants.length) return p.variants.map(function(v){ return {vid:v.vid, size:v.size||'', flavour:v.flavour||'', servings:v.servings||'', price:v.price, mrp:v.mrp, stock:v.stock||'yes', image:v.image||''}; });
+  if(Array.isArray(p.variants) && p.variants.length) return p.variants.map(function(v){ return {vid:v.vid, size:v.size||'', flavour:v.flavour||'', servings:v.servings||'', price:v.price, mrp:v.mrp, stock:v.stock||'yes', image:v.image||'', asin:v.asin||'', asinStatus:v.asinStatus||'', fsn:v.fsn||'', fsnStatus:v.fsnStatus||'', sku:v.sku||''}; });
   return [{vid:'0', size:p.weight_size||'', flavour:p.flavour||'', servings:'', price:p.price, mrp:p.mrp, stock:p.stock||'yes', image:''}];
 }
 function allImages(p){ return imagesOf(p).concat(variantsOf(p).map(function(v){return v.image}).filter(Boolean)); }
@@ -624,26 +621,26 @@ function invBar(){
   var n = 0; Object.keys(INV).forEach(function(k){ n += Object.keys(INV[k]).length; });
   $('#invBar').hidden = !n; $('#invTxt').textContent = n + (n === 1 ? ' change' : ' changes') + ' not saved yet';
 }
-function mpSt(p, w){ var s = String(p[w + 'Status'] || '').toLowerCase(); return s === 'active' || s === 'inactive' ? s : 'pending'; }
-function mpOk(p, f){ if(!f) return true; var a = f.split('_'); return mpSt(p, a[0]) === a[1]; }
+function mpSt(o, w){ var s = String(o[w + 'Status'] || '').toLowerCase(); return s === 'active' || s === 'inactive' ? s : 'pending'; }
+function mpOk(o, f){ if(!f) return true; var a = f.split('_'); return mpSt(o, a[0]) === a[1]; }
 function isOutV(p, v){ var st = SM[vkey(p, v)]; return st ? st.qty <= 0 : String(v.stock || 'yes').toLowerCase() === 'no'; }
 function hasOut(p){ return variantsOf(p).some(function(v){ return isOutV(p, v); }); }
-function mpBox(p){
-  var o = function(w, cur){ return ['active','inactive','pending'].map(function(x){ return '<option value="' + x + '"' + ((p[w + 'Status'] || '') === x ? ' selected' : '') + '>' + x.charAt(0).toUpperCase() + x.slice(1) + '</option>'; }).join(''); };
-  var row = function(w, lab, id, link){ return '<span class="mp">' + lab + ' <input data-mp="' + w + '" data-pid="' + esc(p.id) + '" value="' + esc(id || '') + '" placeholder="not added" size="13" style="text-transform:uppercase"> <select data-mps="' + w + '" data-pid="' + esc(p.id) + '"><option value="">Not set</option>' + o(w) + '</select>' + (id ? ' <a href="' + link + id + '" target="_blank" rel="noopener" class="hint">check</a>' : '') + '</span>'; };
-  return '<div class="mprow" data-mpbox="' + esc(p.id) + '">' + row('asin', 'ASIN', p.asin, 'https://www.amazon.in/dp/') + row('fsn', 'FSN', p.fsn, 'https://www.flipkart.com/product/p/itme?pid=') + '<button class="btn sm" data-mpsave="' + esc(p.id) + '" hidden>Save</button></div>';
+function mpRow(p, v){
+  var pid = esc(p.id), vid = esc(v.vid == null ? '0' : v.vid);
+  var row = function(w, lab, link){ var id = v[w] || ''; return '<span class="mp">' + lab + ' <input data-mp="' + w + '" data-pid="' + pid + '" data-vid="' + vid + '" value="' + esc(id) + '" placeholder="not added" size="12" style="text-transform:uppercase"> <select data-mps="' + w + '" data-pid="' + pid + '" data-vid="' + vid + '">' + [['', 'Not set'], ['active', 'Active'], ['inactive', 'Inactive'], ['pending', 'Pending']].map(function(o){ return '<option value="' + o[0] + '"' + ((v[w + 'Status'] || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' + (id ? ' <a href="' + link + esc(id) + '" target="_blank" rel="noopener" class="hint">check</a>' : '') + '</span>'; };
+  return '<div class="mprow">' + row('asin', 'ASIN', 'https://www.amazon.in/dp/') + row('fsn', 'FSN', 'https://www.flipkart.com/product/p/itme?pid=') + '</div>';
 }
 function renderList(){
   var q = $('#filter').value.toLowerCase();
   var pf = $('#pfilter').value, oos = $('#oosOnly').checked;
-  var list = data.products.filter(function(p){ return (!q || (p.name + ' ' + p.brand + ' ' + p.category + ' ' + (p.subcategory || '') + ' ' + (p.asin || '') + ' ' + (p.fsn || '')).toLowerCase().indexOf(q) >= 0) && mpOk(p, pf) && (!oos || hasOut(p)); });
+  var list = data.products.filter(function(p){ return (!q || (p.name + ' ' + p.brand + ' ' + p.category + ' ' + (p.subcategory || '') + ' ' + variantsOf(p).map(function(v){ return (v.asin || '') + ' ' + (v.fsn || '') + ' ' + (v.sku || ''); }).join(' ')).toLowerCase().indexOf(q) >= 0) && (!pf || variantsOf(p).some(function(v){ return mpOk(v, pf); })) && (!oos || hasOut(p)); });
   $('#pcount').textContent = data.products.length;
   $('#list').innerHTML = list.length ? list.map(function(p){
     var first = imagesOf(p)[0], vs = variantsOf(p);
     var img = first ? '<img src="' + esc(imgSrc(first)) + '" alt="">' : '<div class="ph"></div>';
     var head = '<div class="ph2">' + img + '<div><strong>' + esc(p.name) + '</strong><div class="meta">' + esc(p.brand) + ' · ' + esc(p.category) + (p.subcategory ? ' › ' + esc(p.subcategory) : '') + '</div></div>' +
       '<div class="acts"><button class="btn alt sm" data-edit="' + esc(p.id) + '">Edit</button> <button class="btn del sm" data-del="' + esc(p.id) + '">Delete</button></div></div>';
-    var rows = '<div class="iv ivh"><span>Option</span><span>Price</span><span>MRP</span><span>' + (STOCK_ON ? 'Quantity' : '') + '</span><span>Status</span></div>' + vs.map(function(v){
+    var rows = '<div class="iv ivh"><span>Option</span><span>Price</span><span>MRP</span><span>' + (STOCK_ON ? 'Quantity' : '') + '</span><span>Status</span></div>' + vs.filter(function(v){ return !pf || mpOk(v, pf); }).map(function(v){
       var k = vkey(p, v), o = origOf(k), ch = INV[k] || {}, st = SM[k];
       var lab = [v.size, v.flavour].filter(Boolean).join(' · ') || 'Standard';
       var val = function(f){ return ch[f] != null ? ch[f] : o[f]; };
@@ -653,9 +650,9 @@ function renderList(){
         : '<select data-k="' + esc(k) + '" data-f="stock" class="' + cls('stock') + '" aria-label="Status"><option value="yes"' + (val('stock') === 'yes' ? ' selected' : '') + '>In stock</option><option value="no"' + (val('stock') === 'no' ? ' selected' : '') + '>Sold out</option></select>';
       return '<div class="iv"><span>' + esc(lab) + (v.servings ? ' <span class="hint">· ' + esc(v.servings) + ' servings</span>' : '') + '</span>' +
         '<input type="number" min="0" step="any" data-k="' + esc(k) + '" data-f="price" class="' + cls('price') + '" value="' + esc(val('price')) + '" aria-label="Price">' +
-        '<input type="number" min="0" step="any" data-k="' + esc(k) + '" data-f="mrp" class="' + cls('mrp') + '" value="' + esc(val('mrp')) + '" aria-label="MRP">' + '<span>' + qty + '</span><span>' + status + '</span></div>';
+        '<input type="number" min="0" step="any" data-k="' + esc(k) + '" data-f="mrp" class="' + cls('mrp') + '" value="' + esc(val('mrp')) + '" aria-label="MRP">' + '<span>' + qty + '</span><span>' + status + '</span></div>' + mpRow(p, v);
     }).join('');
-    return '<div class="prod">' + head + mpBox(p) + rows + '</div>';
+    return '<div class="prod">' + head + rows + '<div style="text-align:right"><button class="btn sm" data-mpsave="' + esc(p.id) + '" hidden>Save ASIN / FSN changes</button></div></div>';
   }).join('') : '<p class="hint">No products yet. Click "Add product" to start.</p>';
   var cats = {}; data.products.forEach(function(p){ if(p.category) cats[p.category] = 1; });
   $('#catlist').innerHTML = Object.keys(cats).map(function(c){ return '<option value="' + esc(c) + '">'; }).join('');
@@ -669,7 +666,7 @@ $('#list').oninput = $('#list').onchange = function(e){
 $('#invCancel').onclick = function(){ INV = {}; renderList(); };
 function ensureVariants(p){
   if(Array.isArray(p.variants) && p.variants.length) return p.variants;
-  var vs = variantsOf(p).map(function(v){ return {vid:String(v.vid == null ? '0' : v.vid), size:v.size, flavour:v.flavour, servings:v.servings || '', price:parseFloat(v.price) || 0, mrp:parseFloat(v.mrp) || parseFloat(v.price) || 0, stock:v.stock || 'yes', image:v.image || ''}; });
+  var vs = variantsOf(p).map(function(v){ return {vid:String(v.vid == null ? '0' : v.vid), size:v.size, flavour:v.flavour, servings:v.servings || '', price:parseFloat(v.price) || 0, mrp:parseFloat(v.mrp) || parseFloat(v.price) || 0, stock:v.stock || 'yes', image:v.image || '', asin:v.asin || '', asinStatus:v.asinStatus || '', fsn:v.fsn || '', fsnStatus:v.fsnStatus || '', sku:v.sku || ''}; });
   p.images = imagesOf(p);
   ['price','mrp','weight_size','size','flavour','stock','image_url','image_2','image_3','image_4'].forEach(function(f){ delete p[f]; });
   p.variants = vs; return vs;
@@ -713,15 +710,17 @@ $('#filter').oninput = renderList; $('#pfilter').onchange = renderList; $('#oosO
 var MPE = {};
 function mpTouch(e){
   var t = e.target, w = t.dataset.mp || t.dataset.mps; if(!w || !t.dataset.pid) return;
-  var m = MPE[t.dataset.pid] = MPE[t.dataset.pid] || {};
-  if(t.dataset.mp) m[w] = t.value.trim().toUpperCase(); else m[w + 'Status'] = t.value;
+  var m = MPE[t.dataset.pid] = MPE[t.dataset.pid] || {}, vv = m[t.dataset.vid] = m[t.dataset.vid] || {};
+  if(t.dataset.mp) vv[w] = t.value.trim().toUpperCase(); else vv[w + 'Status'] = t.value;
   var b = document.querySelector('[data-mpsave="' + t.dataset.pid + '"]'); if(b) b.hidden = false;
 }
 $('#list').addEventListener('input', mpTouch); $('#list').addEventListener('change', mpTouch);
 $('#list').addEventListener('click', function(e){
   var b = e.target.closest('button[data-mpsave]'); if(!b) return;
   var id = b.dataset.mpsave, m = MPE[id], p = data.products.find(function(x){ return String(x.id) === id; }); if(!p || !m) return;
-  Object.keys(m).forEach(function(k){ p[k] = m[k]; }); delete MPE[id]; b.disabled = true;
+  var vs = ensureVariants(p);
+  Object.keys(m).forEach(function(vid){ var rv = vs.find(function(x){ return String(x.vid) === vid; }); if(rv) Object.keys(m[vid]).forEach(function(k){ rv[k] = m[vid][k]; }); });
+  delete MPE[id]; b.disabled = true;
   saveData('Update ASIN / FSN').then(function(){ renderList(); flash('Saved.'); }).catch(function(er){ flash(er.message, true); b.disabled = false; });
 });
 $('#impBtn').onclick = function(){ $('#impFile').click(); };
@@ -742,11 +741,11 @@ $('#impFile').onchange = function(){
       var c = cells(l), st = mapS(c[iS] || ''); if(!st) return;
       [['asin', iA], ['fsn', iF]].forEach(function(w){
         if(w[1] < 0) return; var id = (c[w[1]] || '').toUpperCase(); if(!id) return;
-        var p = data.products.find(function(x){ return String(x[w[0]] || '').toUpperCase() === id; });
-        if(p){ if(p[w[0] + 'Status'] !== st){ p[w[0] + 'Status'] = st; n++; } } else miss++;
+        var hit = null; data.products.forEach(function(x){ ensureVariants(x).forEach(function(v){ if(String(v[w[0]] || '').toUpperCase() === id) hit = v; }); });
+        if(hit){ if(hit[w[0] + 'Status'] !== st){ hit[w[0] + 'Status'] = st; n++; } } else miss++;
       });
     });
-    if(!n){ flash('Nothing to change. ' + (miss ? miss + ' IDs in the file are not on any product yet.' : ''), true); return; }
+    if(!n){ flash('Nothing to change. ' + (miss ? miss + ' IDs in the file are not on any flavour yet.' : ''), true); return; }
     saveData('Import ASIN / FSN status').then(function(){ renderList(); flash(n + ' statuses updated' + (miss ? ', ' + miss + ' IDs not matched' : '') + '.'); }).catch(function(er){ flash(er.message, true); });
   }; rd.readAsText(fl);
 };
@@ -777,7 +776,7 @@ function openForm(id){
   $('#formTitle').textContent = p ? 'Edit product' : 'Add product';
   FIELDS.forEach(function(f){ var v = p ? p[f] : ''; $('#f_' + f).value = v == null ? '' : v; });
   PH = p ? imagesOf(p) : [];
-  V = p ? variantsOf(p).map(function(v){ v.upc = UPC[p.id + '~' + (v.vid == null ? '0' : v.vid)] || ''; return v; }) : [{size:'', flavour:'', servings:'', price:'', mrp:'', stock:'yes', image:'', upc:''}];
+  V = p ? variantsOf(p).map(function(v, ix, arr){ if(arr.length === 1){ v.asin = v.asin || p.asin || ''; v.asinStatus = v.asinStatus || p.asinStatus || ''; v.fsn = v.fsn || p.fsn || ''; v.fsnStatus = v.fsnStatus || p.fsnStatus || ''; } v.upc = UPC[p.id + '~' + (v.vid == null ? '0' : v.vid)] || ''; return v; }) : [{size:'', flavour:'', servings:'', price:'', mrp:'', stock:'yes', image:'', upc:''}];
   ['g_sizes','g_flavs','g_price','g_mrp'].forEach(function(i){ $('#' + i).value = ''; });
   renderSlots(); renderVariants();
   $('#formCard').hidden = false; $('#listCard').hidden = true; window.scrollTo(0,0);
@@ -811,6 +810,7 @@ $('#imgs').onclick = function(e){
 };
 
 /* variants */
+function stSel(i, f, cur){ return '<select data-i="' + i + '" data-f="' + f + '" aria-label="Status">' + [['', 'Not set'], ['active', 'Active'], ['inactive', 'Inactive'], ['pending', 'Pending']].map(function(o){ return '<option value="' + o[0] + '"' + ((cur || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>'; }
 function renderVariants(){
   $('#vlist').innerHTML = V.map(function(v, i){
     return '<div class="vrow">' +
@@ -824,7 +824,10 @@ function renderVariants(){
       '<input data-i="' + i + '" data-f="upc" value="' + esc(v.upc || '') + '" placeholder="Scan or type" aria-label="Barcode">' +
       '<input data-i="' + i + '" data-f="oq" type="number" min="0" step="1" value="' + esc(v.oq || '') + '" placeholder="Qty in hand" title="How many you have right now. Leave empty if none or if already counted." aria-label="Opening stock">' +
       '<label class="vph" title="Photo for this row">' + (v.image ? '<img src="' + esc(imgSrc(v.image)) + '" alt="">' : '+') + '<input type="file" accept="image/*" data-vphoto="' + i + '" hidden></label>' +
-      '<button class="vx" data-vrm="' + i + '" aria-label="Remove row" type="button">✕</button></div>';
+      '<button class="vx" data-vrm="' + i + '" aria-label="Remove row" type="button">✕</button></div>' +
+      '<div class="vmp"><span>Amazon ASIN</span><input data-i="' + i + '" data-f="asin" value="' + esc(v.asin || '') + '" placeholder="B0XXXXXXXX" style="text-transform:uppercase" aria-label="ASIN">' + stSel(i, 'asinStatus', v.asinStatus) +
+      '<span>Flipkart FSN</span><input data-i="' + i + '" data-f="fsn" value="' + esc(v.fsn || '') + '" placeholder="SPLXXXXXXXX" style="text-transform:uppercase" aria-label="FSN">' + stSel(i, 'fsnStatus', v.fsnStatus) +
+      '<span>SKU</span><input data-i="' + i + '" data-f="sku" value="' + esc(v.sku || '') + '" placeholder="optional" aria-label="SKU"></div>';
   }).join('');
 }
 $('#vlist').oninput = function(e){
@@ -865,10 +868,12 @@ $('#saveBtn').onclick = function(){
   FIELDS.forEach(function(f){ p[f] = $('#f_' + f).value.trim(); });
   if(!p.name || !p.category){ flash('Product name and category are required.', true); return; }
   p.rating = p.rating ? parseFloat(p.rating) : '';
-  p.asin = (p.asin || '').toUpperCase(); p.fsn = (p.fsn || '').toUpperCase();
+  var nn = function(x){ return String(x || '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  var twin = data.products.find(function(x){ return String(x.id) !== String(editing) && nn(x.name) === nn(p.name) && nn(x.brand) === nn(p.brand); });
+  if(twin && !confirm('A product called "' + twin.name + '" already exists. Add this one anyway? (Usually you should add the flavour to the existing product instead.)')) return;
   var vrows = V.filter(function(v){ return v.size || v.flavour || v.price; }), ups = vrows.map(function(v){ return String(v.upc || '').trim(); });
   var vs = vrows.map(function(v){
-    return {vid: v.vid, size:String(v.size||'').trim(), flavour:String(v.flavour||'').trim(), servings:String(v.servings||'').trim(), price:parseFloat(v.price), mrp:parseFloat(v.mrp), stock:v.stock || 'yes', image:v.image || ''};
+    return {vid: v.vid, size:String(v.size||'').trim(), flavour:String(v.flavour||'').trim(), servings:String(v.servings||'').trim(), price:parseFloat(v.price), mrp:parseFloat(v.mrp), stock:v.stock || 'yes', image:v.image || '', asin:String(v.asin || '').trim().toUpperCase(), asinStatus:v.asinStatus || '', fsn:String(v.fsn || '').trim().toUpperCase(), fsnStatus:v.fsnStatus || '', sku:String(v.sku || '').trim()};
   });
   if(!vs.length || vs.some(function(v){ return !(v.price > 0); })){ flash('Every row needs a price above 0.', true); return; }
   var seen = {};
@@ -1641,7 +1646,7 @@ function renderStockTab(){
   stockUi(); if(!STOCK_ON) return;
   renderTx(); renderLevels(); if(!$('#paneSm').hidden) renderSummary(); syncInfoText();
 }
-function subTab(w){ ['Tx', 'Sm', 'Lv', 'St'].forEach(function(k){ $('#pane' + k).hidden = k !== w; $('#sub' + k).className = k === w ? 'on' : ''; }); if(w === 'Lv') renderLevels(); if(w === 'Sm') renderSummary(); if(w === 'St') renderStaff(); }
+function subTab(w){ ['Tx', 'Sm', 'Lv', 'St'].forEach(function(k){ var pn = $('#pane' + k), sb = $('#sub' + k); if(pn) pn.hidden = k !== w; if(sb) sb.className = k === w ? 'on' : ''; }); if(w === 'Lv') renderLevels(); if(w === 'Sm') renderSummary(); if(w === 'St') renderStaff(); }
 $('#subTx').onclick = function(){ subTab('Tx'); }; $('#subSm').onclick = function(){ subTab('Sm'); }; $('#subSt').onclick = function(){ subTab('St'); };
 var STAFF = {staff:[]}, staffSha = null;
 function sha256(t){ return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function(b){ return Array.prototype.map.call(new Uint8Array(b), function(x){ return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
