@@ -1451,7 +1451,7 @@
           "servings": "9",
           "price": 2999,
           "mrp": 4599,
-          "stock": "no",
+          "stock": "yes",
           "image": "images/p17985776106418duz.jpg"
         },
         {
@@ -1461,7 +1461,7 @@
           "servings": "9",
           "price": 2999,
           "mrp": 4599,
-          "stock": "yes",
+          "stock": "no",
           "image": "images/p1798577617247si0z.jpg"
         },
         {
